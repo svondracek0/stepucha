@@ -1,0 +1,114 @@
+.venue__showcase {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: var(--space-7);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--c-white);
+  box-shadow: var(--shadow-soft);
+}
+
+.venue__address-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.venue__pin {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-terracotta);
+}
+
+.venue__place {
+  font-size: var(--fs-2xl);
+  color: var(--c-ink);
+}
+
+.venue__address {
+  font-size: var(--fs-lg);
+  color: var(--c-ink-soft);
+}
+
+.venue__directions {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+}
+
+.venue__map-wrap {
+  overflow: hidden;
+  min-height: 280px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  background: var(--c-cream);
+}
+
+.venue__map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  border: 0;
+  filter: sepia(0.14) saturate(0.85) contrast(0.98);
+}
+
+.venue__info-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.venue__info-card {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-5);
+  border: 1px solid var(--c-border);
+  border-top: 2px solid var(--c-olive);
+  border-radius: var(--radius-sm);
+  background: var(--c-white);
+}
+
+.venue__info-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  color: var(--c-terracotta);
+  background: var(--c-paper);
+}
+
+.venue__info-title {
+  font-size: var(--fs-xl);
+  color: var(--c-ink);
+}
+
+.venue__info-text {
+  color: var(--c-ink-soft);
+}
+
+@media (min-width: 720px) {
+  .venue__info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 920px) {
+  .venue__showcase {
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: stretch;
+  }
+
+  .venue__info-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

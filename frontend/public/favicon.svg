@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#fdfaf3" stroke="#9a9b56" stroke-width="2"/>
+  <rect x="3" y="3" width="58" height="58" rx="8" fill="none" stroke="#b85a3a" stroke-width="1"/>
+  <!-- Minimalist chapel on the hill -->
+  <path d="M27 10 V16 M24.5 12.5 H29.5" stroke="#7a3b26" stroke-width="1.6" stroke-linecap="round"/>
+  <polygon points="27,15 22,25 32,25" fill="#b85a3a"/>
+  <rect x="23" y="25" width="8" height="10" fill="#faf0d9" stroke="#7a3b26" stroke-width="1"/>
+  <polygon points="31,27 45,30 43,35 31,35" fill="#b85a3a"/>
+  <rect x="31" y="33" width="12" height="11" fill="#ab5c3e"/>
+  <polygon points="27,29 19,35 21,35 21,44 33,44 33,35 35,35" fill="#faf0d9" stroke="#7a3b26" stroke-width="1"/>
+  <path d="M25 44 V39 A2 2 0 0 1 29 39 V44 Z" fill="#ab5c3e"/>
+  <!-- Olive hill & paths -->
+  <path d="M4 58 Q32 34 60 58 Z" fill="#a39f58"/>
+  <path d="M12 58 Q21 49 26 44" fill="none" stroke="#faf0d9" stroke-width="3"/>
+  <path d="M28 44 Q39 49 52 58" fill="none" stroke="#faf0d9" stroke-width="3"/>
+</svg>

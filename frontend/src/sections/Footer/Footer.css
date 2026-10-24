@@ -1,0 +1,64 @@
+.footer {
+  color: var(--c-ink);
+  background: var(--c-paper);
+}
+
+.footer__inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding-block: var(--space-7);
+}
+
+.footer__bike-wrap {
+  width: 150px;
+  margin-bottom: var(--space-2);
+}
+
+.footer__bike {
+  width: 100%;
+  height: auto;
+}
+
+.footer__names {
+  font-family: var(--f-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--c-ink);
+}
+
+.footer__meta {
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-ink-soft);
+}
+
+.footer__top-link {
+  margin-top: var(--space-3);
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--c-olive);
+  border-radius: var(--radius-sm);
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--c-olive-dark);
+  background: var(--c-white);
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.footer__top-link:hover {
+  color: var(--c-paper);
+  background: var(--c-terracotta);
+  border-color: var(--c-terracotta);
+}

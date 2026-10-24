@@ -1,0 +1,312 @@
+/* ==========================================================================
+   Design tokens – Minimalist Vintage Print (Paper White × Olive Hill × Terracotta)
+   See docs/frontend/design-system.md
+   ========================================================================== */
+:root {
+  /* Surfaces – airy, high-whitespace vintage paper & alabaster */
+  --c-white: #ffffff;
+  --c-paper: #fdfaf3;
+  --c-cream: #f8f2e4;
+  --c-sand: #f1e7d0;
+  --c-sand-600: #d8ccb2;
+
+  /* Ink & borders – warm espresso letterpress */
+  --c-ink: #1e1a14;
+  --c-ink-soft: #5f5547;
+  --c-ink-muted: #8a7e6d;
+  --c-border: #e4dac6;
+  --c-border-strong: #cabca1;
+
+  /* Illustration accents – Olive Hill & Terracotta Chapel */
+  --c-olive: #9a9b56;
+  --c-olive-dark: #646632;
+  --c-olive-tint: #f3f3e6;
+  --c-terracotta: #b85a3a;
+  --c-terracotta-dark: #8c3e24;
+  --c-terracotta-tint: #faeee9;
+  --c-umber: #5e3826;
+
+  /* Semantic aliases */
+  --c-moss: var(--c-olive);
+  --c-forest-700: var(--c-olive-dark);
+  --c-forest-900: var(--c-ink);
+  --c-sun-coral: var(--c-terracotta);
+  --c-sun-orange: var(--c-terracotta);
+  --c-sun-yellow: var(--c-olive);
+  --c-sun-magenta: var(--c-terracotta-dark);
+
+  /* Typography */
+  --f-script: 'Cormorant Garamond', 'Georgia', serif;
+  --f-display: 'Cormorant Garamond', 'Georgia', serif;
+  --f-lcd: 'JetBrains Mono', ui-monospace, monospace;
+  --f-body: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.88rem;
+  --fs-base: 1.02rem;
+  --fs-lg: clamp(1.08rem, 1rem + 0.35vw, 1.22rem);
+  --fs-xl: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
+  --fs-2xl: clamp(2rem, 1.5rem + 2.2vw, 3rem);
+  --fs-hero: clamp(3.1rem, 2rem + 5.2vw, 5.6rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --section-py: clamp(4.5rem, 9vw, 7.5rem);
+
+  /* Minimalist print geometry */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --shadow-print: 4px 4px 0 rgb(154 155 86 / 0.22);
+  --shadow-soft: 0 12px 32px -16px rgb(30 26 20 / 0.08);
+  --focus-ring: 0 0 0 2px var(--c-paper), 0 0 0 4px var(--c-terracotta);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --header-h: 64px;
+  --container: 1060px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--f-body);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--c-ink);
+  background: var(--c-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle cotton print paper grain */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+p {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: var(--c-terracotta-tint);
+  color: var(--c-terracotta-dark);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Layout & Minimalist Print Frame utilities
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-py);
+  background: var(--c-paper);
+}
+
+.section--tinted {
+  background: var(--c-cream);
+}
+
+/* Double-line screenprint registration border (Olive outer + Terracotta offset inner) */
+.print-frame {
+  position: relative;
+  background: var(--c-white);
+  border: 1.5px solid var(--c-olive);
+}
+
+.print-frame::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgb(184 90 58 / 0.55);
+  pointer-events: none;
+}
+
+/* Delicate double-rule divider inspired by the poster border */
+.stripes,
+.print-rule {
+  display: block;
+  height: 5px;
+  border-top: 1.5px solid var(--c-olive);
+  border-bottom: 1px solid rgb(184 90 58 / 0.65);
+  background: transparent;
+}
+
+/* ==========================================================================
+   Buttons – Minimalist retro print style
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 46px;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.btn--primary {
+  color: var(--c-paper);
+  background: var(--c-terracotta);
+  border-color: var(--c-terracotta);
+}
+
+.btn--primary:hover {
+  background: var(--c-terracotta-dark);
+  border-color: var(--c-terracotta-dark);
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 rgb(154 155 86 / 0.35);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn--ghost {
+  color: var(--c-ink);
+  border-color: var(--c-olive);
+  background: var(--c-white);
+}
+
+.btn--ghost:hover {
+  color: var(--c-terracotta-dark);
+  border-color: var(--c-terracotta);
+  background: var(--c-terracotta-tint);
+}
+
+.btn--dark {
+  color: var(--c-ink);
+  background: var(--c-paper);
+  border-color: var(--c-ink);
+}
+
+.btn--dark:hover {
+  color: var(--c-paper);
+  background: var(--c-ink);
+}
+
+/* ==========================================================================
+   Scroll reveal (driven by useRevealOnScroll)
+   ========================================================================== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s ease var(--reveal-delay, 0ms),
+    transform 0.75s var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
