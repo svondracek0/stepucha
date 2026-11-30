@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import blueDatelLogo from '../../assets/blue-datel.webp';
 import { wedding } from '../../content/wedding';
 import './SiteHeader.css';
 
@@ -26,7 +27,13 @@ export function SiteHeader() {
     <header className={`site-header${scrolled || open ? ' site-header--solid' : ''}`}>
       <div className="site-header__inner container">
         <a id="nav-logo" className="site-header__logo" href="#top" onClick={close} aria-label="Zpět nahoru">
-          {wedding.couple.initials}
+          <img
+            src={blueDatelLogo}
+            alt=""
+            className="site-header__logo-img"
+            width={42}
+            height={42}
+          />
         </a>
 
         <button

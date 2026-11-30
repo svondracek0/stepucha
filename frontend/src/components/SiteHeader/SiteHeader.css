@@ -23,23 +23,34 @@
 }
 
 .site-header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   font-family: var(--f-display);
-  font-size: 1.65rem;
+  font-size: 1.45rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   line-height: 1;
   text-decoration: none;
-  color: var(--c-ink);
-  padding: 0.2em 0.3em 0.1em 0;
+  color: var(--c-kct-blue-dark);
+  padding: 0.15em 0.3em 0.15em 0;
 }
 
-/* Delicate olive & terracotta double rule under the header */
+.site-header__logo-img {
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  object-fit: contain;
+  box-shadow: 0 2px 6px rgb(29 78 115 / 0.14);
+}
+
+/* Delicate KČT blue double rule under the header */
 .site-header__stripes {
   position: absolute;
   inset: 100% 0 auto;
   height: 3px;
-  border-top: 1px solid var(--c-olive);
-  border-bottom: 1px solid rgb(184 90 58 / 0.55);
+  border-top: 1px solid var(--c-kct-blue);
+  border-bottom: 1px solid rgb(41 111 160 / 0.45);
   opacity: 0.45;
   transition: opacity 0.35s ease;
 }
@@ -57,10 +68,10 @@
   width: 42px;
   height: 42px;
   padding: 0;
-  border: 1px solid var(--c-olive);
+  border: 1px solid var(--c-kct-blue);
   border-radius: var(--radius-sm);
   background: var(--c-white);
-  color: var(--c-ink);
+  color: var(--c-kct-blue-dark);
   cursor: pointer;
 }
 
@@ -93,7 +104,7 @@
   inset: 100% 0 auto;
   padding: var(--space-5) clamp(1.25rem, 4vw, 2rem) var(--space-6);
   background: var(--c-paper);
-  border-bottom: 1.5px solid var(--c-olive);
+  border-bottom: 1.5px solid var(--c-kct-blue);
   clip-path: inset(0 0 100% 0);
   visibility: hidden;
   transition:
@@ -129,11 +140,11 @@
 }
 
 .site-header__link:hover {
-  color: var(--c-terracotta);
+  color: var(--c-kct-blue);
 }
 
 .site-header__link--cta {
-  color: var(--c-terracotta);
+  color: var(--c-kct-blue);
 }
 
 @media (min-width: 760px) {
@@ -170,7 +181,7 @@
     right: 0;
     bottom: 0;
     height: 1.5px;
-    background: var(--c-terracotta);
+    background: var(--c-kct-blue);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 0.3s var(--ease-out);
@@ -183,10 +194,10 @@
 
   .site-header__link--cta {
     padding: 0.45rem 1.05rem;
-    border: 1px solid var(--c-terracotta);
+    border: 1px solid var(--c-kct-blue);
     border-radius: var(--radius-sm);
-    color: var(--c-paper);
-    background: var(--c-terracotta);
+    color: var(--c-white);
+    background: var(--c-kct-blue);
   }
 
   .site-header__link--cta::after {
@@ -194,8 +205,8 @@
   }
 
   .site-header__link--cta:hover {
-    color: var(--c-paper);
-    background: var(--c-terracotta-dark);
-    border-color: var(--c-terracotta-dark);
+    color: var(--c-white);
+    background: var(--c-kct-blue-dark);
+    border-color: var(--c-kct-blue-dark);
   }
 }

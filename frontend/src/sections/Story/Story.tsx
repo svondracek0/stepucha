@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import storyPoster from '../../assets/story-tandem.webp';
+import kremenecPortrait from '../../assets/kremenec.webp';
 import { SectionHeading } from '../../components/SectionHeading/SectionHeading';
 import { wedding } from '../../content/wedding';
 import './Story.css';
@@ -30,16 +30,16 @@ export function Story() {
           >
             <div className="story__poster-frame">
               <img
-                src={storyPoster}
-                alt={`${wedding.couple.first} a ${wedding.couple.second} jedou na dvou kolech do kopce ke kapličce a společně sjíždějí z kopce na tandemu`}
+                src={kremenecPortrait}
+                alt={`${wedding.couple.first} a ${wedding.couple.second} na vrcholu Kremenec`}
                 className="story__poster-img"
                 loading="lazy"
               />
             </div>
             <figcaption className="story__poster-caption">
-              <span>{wedding.location.region}</span>
+              <span>Kremenec · 1 221 m n. m.</span>
               <span aria-hidden="true">·</span>
-              <span>Dvě kola nahoru, jeden tandem dolů</span>
+              <span>{wedding.couple.first} &amp; {wedding.couple.second}</span>
             </figcaption>
           </figure>
         </div>

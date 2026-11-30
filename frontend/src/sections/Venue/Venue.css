@@ -16,6 +16,20 @@
   padding: var(--space-4);
 }
 
+.venue__brand-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.venue__datel-logo {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgb(29 78 115 / 0.14));
+}
+
 .venue__pin {
   display: inline-flex;
   align-items: center;
@@ -23,9 +37,9 @@
   font-family: var(--f-body);
   font-size: var(--fs-xs);
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--c-terracotta);
+  color: var(--c-kct-blue-dark);
 }
 
 .venue__place {
@@ -46,7 +60,7 @@
 .venue__map-wrap {
   overflow: hidden;
   min-height: 280px;
-  border: 1px solid var(--c-border);
+  border: 1px solid rgb(41 111 160 / 0.32);
   border-radius: var(--radius-sm);
   background: var(--c-cream);
 }
@@ -70,8 +84,8 @@
   gap: var(--space-3);
   align-content: start;
   padding: var(--space-5);
-  border: 1px solid var(--c-border);
-  border-top: 2px solid var(--c-olive);
+  border: 1px solid rgb(41 111 160 / 0.28);
+  border-top: 2.5px solid var(--c-kct-blue);
   border-radius: var(--radius-sm);
   background: var(--c-white);
 }
@@ -81,10 +95,10 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid var(--c-border);
+  border: 1px solid rgb(41 111 160 / 0.3);
   border-radius: var(--radius-sm);
-  color: var(--c-terracotta);
-  background: var(--c-paper);
+  color: var(--c-kct-blue);
+  background: var(--c-kct-blue-tint);
 }
 
 .venue__info-title {

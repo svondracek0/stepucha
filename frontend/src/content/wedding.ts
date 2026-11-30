@@ -51,15 +51,15 @@ export const wedding: WeddingContent = {
   couple: { first: 'Barbora', second: 'Štěpán', initials: 'B&Š' },
   dateISO: '2026-06-05T13:00:00+02:00',
   dateLabel: 'Prolog 4. 6. · Grand Départ 5. 6. 2026',
-  tagline: 'Dvě srdce, dvě kola do kopce a jeden tandem z kopce – přijeďte s námi zahájit naši společnou etapu na Jalovec.',
+  tagline: 'Po modré turistické značce až na Jalovec – dvě kola do kopce a jeden společný tandem z kopce.',
   location: { region: 'Turistické středisko Jalovec · Vysočina', country: 'Česká republika' },
 
   story: {
     title: 'Naše dosavadní jízda',
     paragraphs: [
       'Všechno to začalo píchnutou duší na lesní pěšině a setkáním s někým, kdo měl v brašně náhradní lepení a pumpičku. O jednu záplatu později už jsme šlapali stejným směrem – a od té doby jsme vlastně nezastavili.',
-      'Společně jsme projeli stovky kilometrů po lesních cestách a turistických značkách, dělili se o čaj z termosky a tatranky na vyhlídkách a zjistili, že ty nejkrásnější rozhledy čekají vždycky až na vrcholu stoupání.',
-      'Teď měníme dvě samostatná kola za jeden společný tandem. Už 4. června rozjedeme v Turistickém středisku Jalovec neformální Prolog a 5. června 2026 odstartujeme hlavní etapu – náš Grand Départ.',
+      'Společně jsme projeli stovky kilometrů po lesních cestách a modrých turistických značkách, dělili se o čaj z termosky a tatranky na vyhlídkách a zjistili, že ty nejkrásnější rozhledy čekají vždycky až na vrcholu stoupání.',
+      'Teď měníme dvě samostatná kola za jeden společný tandem. Už 4. června rozjedeme na modré turistické značce v Turistickém středisku Jalovec neformální Prolog a 5. června 2026 odstartujeme hlavní etapu – náš Grand Départ.',
     ],
     stats: [
       { value: '4. 6.', label: 'Prolog na Jalovci' },
@@ -137,17 +137,17 @@ export const wedding: WeddingContent = {
     address: 'Jalovec 42, 675 21 Číchov',
     mapQuery: 'Turistické středisko Jalovec, Číchov',
     description:
-      'Turistické a rekreační středisko Jalovec v Číchově, ukryté v lesích a kopcích Českomoravské vrchoviny nedaleko řeky Jihlavy – naše základna pro Prolog 4. 6. i Grand Départ 5. 6. 2026.',
+      'Turistické a rekreační středisko Jalovec v Číchově leží přímo na modré turistické značce v lesích Českomoravské vrchoviny nedaleko řeky Jihlavy – naše základna pro Prolog 4. 6. i Grand Départ 5. 6. 2026.',
     info: [
       {
         icon: 'bike',
-        title: 'Na kole',
-        text: 'Stojany na kola i pumpička budou připraveny přímo v areálu Turistického střediska Jalovec. Kolem vede malebná cyklostezka údolím řeky Jihlavy.',
+        title: 'Na kole a po modré',
+        text: 'Areál leží přímo na modré turistické značce a u cyklostezky údolím řeky Jihlavy. Stojany na kola i pumpička budou na Jalovci připraveny.',
       },
       {
         icon: 'car',
         title: 'Autem či vlakem',
-        text: 'Parkování je možné přímo v areálu střediska Jalovec (Číchov), případně přijeďte vlakem do zastávky Číchov či Bransouze na trati Jihlava–Třebíč.',
+        text: 'Parkování je možné přímo v areálu střediska Jalovec (Číchov), případně přijeďte vlakem do zastávky Číchov či Bransouze a dojděte k nám po modré značce.',
       },
       {
         icon: 'bed',

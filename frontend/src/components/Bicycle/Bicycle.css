@@ -23,18 +23,18 @@
 }
 
 .bicycle__frame {
-  stroke: var(--c-terracotta);
+  stroke: var(--c-kct-blue);
   stroke-width: 3.2;
 }
 
 .bicycle__saddles {
-  stroke: var(--c-umber);
+  stroke: var(--c-kct-blue-dark);
   stroke-width: 3.6;
 }
 
 .bicycle__dress {
   fill: var(--c-white);
-  stroke: var(--c-umber);
+  stroke: var(--c-kct-blue-dark);
   stroke-width: 1.5;
 }
 

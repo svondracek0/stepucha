@@ -20,18 +20,19 @@
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--c-olive-dark);
+  color: var(--c-kct-blue-dark);
 }
 
-/* Minimalist olive & terracotta trail mark */
+/* Blue KČT tourist trail blaze (white – blue – white) */
 .section-heading__bar {
   width: 18px;
-  height: 11px;
-  border: 1px solid var(--c-olive);
+  height: 12px;
+  border: 1px solid var(--c-kct-blue);
+  border-radius: 1.5px;
   background: linear-gradient(
     180deg,
     var(--c-white) 0 30%,
-    var(--c-terracotta) 30% 70%,
+    var(--c-kct-blue) 30% 70%,
     var(--c-white) 70% 100%
   );
 }

@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import blueDatelLogo from '../../assets/blue-datel.webp';
 import { Icon } from '../../components/Icon/Icon';
 import { SectionHeading } from '../../components/SectionHeading/SectionHeading';
 import { wedding } from '../../content/wedding';
@@ -15,16 +16,24 @@ export function Venue() {
       <div className="container">
         <SectionHeading
           id="venue-heading"
-          eyebrow="Základní tábor · Místo konání"
+          eyebrow="Po modré turistické značce · Místo konání"
           title={venue.name}
           lead={venue.description}
         />
 
         <div className="venue__showcase print-frame" data-reveal>
           <div className="venue__address-card">
-            <div className="venue__pin">
-              <Icon name="pin" size={26} />
-              <span>Cíl etapy &amp; zázemí</span>
+            <div className="venue__brand-row">
+              <img
+                src={blueDatelLogo}
+                alt="Modrá turistická značka Bára a Štěpán se symbolem datla"
+                className="venue__datel-logo"
+                loading="lazy"
+              />
+              <div className="venue__pin">
+                <Icon name="pin" size={20} />
+                <span>Modrá turistická značka · Cíl etapy</span>
+              </div>
             </div>
             <h3 className="venue__place">{venue.name}</h3>
             <p className="venue__address">{venue.address}</p>

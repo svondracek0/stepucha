@@ -1,3 +1,4 @@
+import blueDatelLogo from '../../assets/blue-datel.webp';
 import { HeroLandscape } from '../../components/HeroLandscape/HeroLandscape';
 import { wedding } from '../../content/wedding';
 import './Hero.css';
@@ -10,16 +11,15 @@ export function Hero() {
           <div className="hero__header">
             <p className="hero__kicker">
               <span className="hero__kct" aria-hidden="true" />
-              <span>Svatební oznámení · {wedding.location.region}</span>
+              <span>Po modré turistické značce · {wedding.venue.name}</span>
             </p>
 
-            <h1 id="hero-heading" className="hero__title">
-              <span className="hero__name">{wedding.couple.first}</span>
-              <span className="hero__amp" aria-hidden="true">
-                &amp;
-              </span>
-              <span className="visually-hidden"> a </span>
-              <span className="hero__name">{wedding.couple.second}</span>
+            <h1 id="hero-heading" className="hero__crest">
+              <img
+                src={blueDatelLogo}
+                alt={`${wedding.couple.first} a ${wedding.couple.second}`}
+                className="hero__crest-img"
+              />
             </h1>
 
             <p className="hero__tagline">{wedding.tagline}</p>

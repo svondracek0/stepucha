@@ -7,6 +7,8 @@
 .story__copy {
   display: grid;
   gap: var(--space-4);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--c-kct-blue);
 }
 
 .story__paragraph {
@@ -21,7 +23,7 @@
   font-size: 3.4rem;
   font-weight: 600;
   line-height: 0.88;
-  color: var(--c-terracotta);
+  color: var(--c-kct-blue);
 }
 
 .story__poster {
@@ -73,8 +75,8 @@
   justify-content: space-between;
   gap: var(--space-2);
   padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--c-border);
-  border-top: 2px solid var(--c-olive);
+  border: 1px solid rgb(41 111 160 / 0.28);
+  border-top: 2.5px solid var(--c-kct-blue);
   border-radius: var(--radius-sm);
   background: var(--c-white);
 }
@@ -85,7 +87,7 @@
   font-size: clamp(2.1rem, 3.8vw, 2.8rem);
   font-weight: 600;
   line-height: 1;
-  color: var(--c-terracotta);
+  color: var(--c-kct-blue-dark);
 }
 
 .story__stat-label {
