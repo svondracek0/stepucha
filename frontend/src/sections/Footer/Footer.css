@@ -11,39 +11,6 @@
   padding-block: var(--space-7);
 }
 
-.footer__motifs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-5);
-  margin-bottom: var(--space-2);
-}
-
-.footer__datel {
-  width: 78px;
-  height: 78px;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 10px rgb(29 78 115 / 0.14));
-}
-
-.footer__bike-wrap {
-  width: 146px;
-}
-
-.footer__bike {
-  width: 100%;
-  height: auto;
-}
-
-.footer__names {
-  font-family: var(--f-display);
-  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
-  font-weight: 600;
-  line-height: 1.05;
-  color: var(--c-ink);
-}
-
 .footer__meta {
   font-family: var(--f-body);
   font-size: var(--fs-xs);
@@ -54,7 +21,7 @@
 }
 
 .footer__top-link {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   padding: 0.45rem 1.1rem;
   border: 1px solid var(--c-kct-blue);
   border-radius: var(--radius-sm);

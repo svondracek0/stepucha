@@ -1,5 +1,4 @@
 import blueDatelLogo from '../../assets/blue-datel.webp';
-import { HeroLandscape } from '../../components/HeroLandscape/HeroLandscape';
 import { wedding } from '../../content/wedding';
 import './Hero.css';
 
@@ -8,44 +7,28 @@ export function Hero() {
     <section id="top" className="hero" aria-labelledby="hero-heading">
       <div className="container hero__outer">
         <div className="hero__poster print-frame">
-          <div className="hero__header">
-            <p className="hero__kicker">
-              <span className="hero__kct" aria-hidden="true" />
-              <span>Po modré turistické značce · {wedding.venue.name}</span>
-            </p>
+          <h1 id="hero-heading" className="hero__crest">
+            <img
+              src={blueDatelLogo}
+              alt={`${wedding.couple.first} a ${wedding.couple.second}`}
+              className="hero__crest-img"
+            />
+          </h1>
 
-            <h1 id="hero-heading" className="hero__crest">
-              <img
-                src={blueDatelLogo}
-                alt={`${wedding.couple.first} a ${wedding.couple.second}`}
-                className="hero__crest-img"
-              />
-            </h1>
+          <span className="print-rule hero__rule" aria-hidden="true" />
 
-            <p className="hero__tagline">{wedding.tagline}</p>
+          <div className="hero__details">
+            <p className="hero__date">{wedding.dateLabel}</p>
+            <p className="hero__venue">{wedding.venue.name}</p>
           </div>
 
-          <div className="hero__illustration" aria-hidden="true">
-            <HeroLandscape className="hero__landscape" />
-          </div>
-
-          <div className="hero__footer">
-            <p className="hero__date">
-              <span>{wedding.dateLabel}</span>
-              <span className="hero__dot" aria-hidden="true">
-                ·
-              </span>
-              <span>{wedding.venue.name}</span>
-            </p>
-
-            <div className="hero__actions">
-              <a id="hero-cta-rsvp" className="btn btn--primary" href="#rsvp">
-                Potvrdit účast
-              </a>
-              <a id="hero-cta-route" className="btn btn--ghost" href="#route">
-                Harmonogram dne
-              </a>
-            </div>
+          <div className="hero__actions">
+            <a id="hero-cta-rsvp" className="btn btn--primary" href="#rsvp">
+              Potvrdit účast
+            </a>
+            <a id="hero-cta-venue" className="btn btn--ghost" href="#venue">
+              Místo konání
+            </a>
           </div>
         </div>
       </div>

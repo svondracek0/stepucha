@@ -33,6 +33,5 @@ Change data there – components should never hard-code wedding details.
 
 ## Status
 
-- ✅ Single landing page: Hero, Countdown, Story, Route (schedule), Venue, RSVP, Footer
-- ⏳ RSVP section embeds a Google Form via `rsvp.googleFormUrl` / `VITE_RSVP_GOOGLE_FORM_URL` (see [rsvp-google-form.md](./rsvp-google-form.md) to create and connect the form).
-- ⏳ Content is sample data – replace in `content/wedding.ts`.
+- ✅ Minimal landing page (`main`): Hero (crest + date + venue), Venue (address + Google Maps link), RSVP (embedded Google Form), Footer. Full POC sections live on `develop`.
+- ✅ RSVP section embeds a Google Form via `rsvp.googleFormUrl` / `VITE_RSVP_GOOGLE_FORM_URL` (see [rsvp-google-form.md](./rsvp-google-form.md)).

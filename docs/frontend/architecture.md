@@ -1,4 +1,4 @@
-# Frontend Architecture
+# Frontend Architecture (`main` – Minimal Setup)
 
 ## Folder layout (`frontend/src/`)
 
@@ -10,25 +10,19 @@ src/
 ├── config/
 │   └── env.ts            # Typed dev/prod environment config (VITE_APP_ENV, etc.)
 ├── content/
-│   └── wedding.ts        # ALL wedding data (names, date, venue, schedule, …)
+│   └── wedding.ts        # ALL wedding data (names, date, venue, RSVP, nav)
 ├── hooks/
-│   ├── useCountdown.ts   # Live countdown to a target date
 │   └── useRevealOnScroll.ts  # Adds .is-visible to [data-reveal] elements
 ├── components/           # Reusable UI, one folder per component
-│   ├── Bicycle/          # Animated tandem bike SVG
-│   ├── Countdown/        # "Bike computer" LCD countdown
 │   ├── EnvBadge/         # Subtle dismissible DEV badge (renders null in prod)
-│   ├── HeroLandscape/    # 80s sunset + mountains + pines SVG
 │   ├── Icon/             # Small inline stroke icons
 │   ├── SectionHeading/   # Eyebrow + title + optional lead
 │   └── SiteHeader/       # Sticky nav with mobile menu
 ├── sections/             # Page sections, composed in App.tsx
-│   ├── Hero/
-│   ├── Story/
-│   ├── Route/            # Schedule shown as a cycling stage profile
-│   ├── Venue/
-│   ├── Rsvp/
-│   └── Footer/
+│   ├── Hero/             # Crest logo, date, venue name, primary CTAs
+│   ├── Venue/            # Location name, address, Google Maps link
+│   ├── Rsvp/             # Embedded Google Form (with external fallback link)
+│   └── Footer/           # Date, venue name, back-to-top link
 └── assets/               # Images (prefer .webp), fonts
 ```
 
@@ -38,14 +32,11 @@ Each component/section folder contains `<Name>.tsx` + `<Name>.css`.
 
 `App.tsx` renders, in order:
 
-1. `SiteHeader` – anchors to `#story`, `#route`, `#venue`, `#rsvp`
-2. `Hero` – names, date, landscape, riding tandem
-3. `Countdown` strip
-4. `Story` – text, generated poster, fun stats
-5. `Route` – elevation profile + checkpoint list (schedule)
-6. `Venue` – address, map embed, practical info
-7. `Rsvp` – embedded Google Form (with fallback link & question overview placeholder)
-8. `Footer`
+1. `SiteHeader` – anchors to `#venue`, `#rsvp`
+2. `Hero` – crest logo (`blue-datel.webp`), date, venue name, CTAs
+3. `Venue` – location name, address, Google Maps link
+4. `Rsvp` – embedded Google Form (with external fallback link)
+5. `Footer`
 
 Section `id`s are the navigation anchors – keep them stable.
 
@@ -64,5 +55,6 @@ viewport. Optional `style={{ '--reveal-delay': '120ms' }}` staggers items.
 
 ## Future
 
+- Full POC sections (`Story`, `Route`, `Countdown`, `HeroLandscape`, etc.) live on the `develop` branch and can be brought in later when ready.
 - Optional `backend/` if custom server-side features are needed beyond Google Forms RSVP.
 - Routing (multi-page, e.g. gallery) can be added later with React Router.
