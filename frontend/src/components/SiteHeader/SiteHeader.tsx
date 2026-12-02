@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import blueDatelLogo from '../../assets/blue-datel.webp';
+import signLogo from '../../assets/sign-logo.webp';
 import { wedding } from '../../content/wedding';
 import './SiteHeader.css';
 
@@ -28,7 +28,7 @@ export function SiteHeader() {
       <div className="site-header__inner container">
         <a id="nav-logo" className="site-header__logo" href="#top" onClick={close} aria-label="Zpět nahoru">
           <img
-            src={blueDatelLogo}
+            src={signLogo}
             alt=""
             className="site-header__logo-img"
             width={42}

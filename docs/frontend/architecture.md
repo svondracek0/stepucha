@@ -33,7 +33,7 @@ Each component/section folder contains `<Name>.tsx` + `<Name>.css`.
 `App.tsx` renders, in order:
 
 1. `SiteHeader` – anchors to `#venue`, `#rsvp`
-2. `Hero` – crest logo (`blue-datel.webp`), date, venue name, CTAs
+2. `Hero` – crest logo (`sign-logo.webp`), date, venue name, CTAs
 3. `Venue` – location name, address, Google Maps link
 4. `Rsvp` – embedded Google Form (with external fallback link)
 5. `Footer`

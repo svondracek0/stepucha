@@ -1,4 +1,4 @@
-import blueDatelLogo from '../../assets/blue-datel.webp';
+import signLogo from '../../assets/sign-logo.webp';
 import { wedding } from '../../content/wedding';
 import './Hero.css';
 
@@ -11,7 +11,7 @@ export function Hero() {
 
           <h1 id="hero-heading" className="hero__crest">
             <img
-              src={blueDatelLogo}
+              src={signLogo}
               alt={`${wedding.couple.first} a ${wedding.couple.second}`}
               className="hero__crest-img"
             />
