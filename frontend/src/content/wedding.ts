@@ -8,6 +8,7 @@ export type IconName = 'calendar' | 'flag' | 'pin';
 export type WeddingContent = {
   couple: { first: string; second: string; initials: string };
   subtitle: string;
+  stayTuned: string;
   dateLabel: string;
   venue: {
     name: string;
@@ -31,7 +32,8 @@ export type WeddingContent = {
 
 export const wedding: WeddingContent = {
   couple: { first: 'Barbora', second: 'Štěpán', initials: 'B&Š' },
-  subtitle: 'Have you heard of Brangeline? Now get ready for Štěpucha!',
+  subtitle: 'Have you heard of Brangelina? Now get ready for Štěpucha!',
+  stayTuned: 'Zůstaňte na příjmu!',
   dateLabel: '4.–5. 6. 2026',
 
   venue: {

@@ -17,7 +17,8 @@ src/
 │   ├── EnvBadge/         # Subtle dismissible DEV badge (renders null in prod)
 │   ├── Icon/             # Small inline stroke icons
 │   ├── SectionHeading/   # Eyebrow + title + optional lead
-│   └── SiteHeader/       # Sticky nav with mobile menu
+│   ├── SiteHeader/       # Sticky nav with subtitle quote & mobile menu
+│   └── StayTunedBadge/   # Fixed floating right-side "Zůstaňte na příjmu!" badge
 ├── sections/             # Page sections, composed in App.tsx
 │   ├── Hero/             # Crest logo, date, venue name, primary CTAs
 │   ├── Venue/            # Location name, address, Google Maps link

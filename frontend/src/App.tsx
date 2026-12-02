@@ -1,5 +1,6 @@
 import { EnvBadge } from './components/EnvBadge/EnvBadge';
 import { SiteHeader } from './components/SiteHeader/SiteHeader';
+import { StayTunedBadge } from './components/StayTunedBadge/StayTunedBadge';
 import { useRevealOnScroll } from './hooks/useRevealOnScroll';
 import { Footer } from './sections/Footer/Footer';
 import { Hero } from './sections/Hero/Hero';
@@ -18,6 +19,7 @@ export function App() {
         <Rsvp />
       </main>
       <Footer />
+      <StayTunedBadge />
       <EnvBadge />
     </>
   );
