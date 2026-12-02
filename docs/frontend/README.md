@@ -8,15 +8,18 @@ Agents and humans should read the relevant file **before** changing frontend cod
 | [architecture.md](./architecture.md) | Folder layout, page composition, content file, hooks |
 | [design-system.md](./design-system.md) | Theme (80s × nature × cycling), palette, fonts, motifs, motion |
 | [conventions.md](./conventions.md) | Coding rules for components, CSS, a11y, testing ids |
+| [rsvp-google-form.md](./rsvp-google-form.md) | RSVP Google Form creation script & embed configuration |
+| [../environments.md](../environments.md) | `develop` (dev) / `main` (prod) Vercel setup, env vars & CI |
 
 ## Quick start
 
 ```bash
 cd frontend
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # type-check + production build (run before finishing a task)
-npm run lint     # oxlint
+npm run dev        # http://localhost:5173 (dev environment)
+npm run build      # type-check + production build (run before finishing a task)
+npm run build:dev  # type-check + dev preview build (noindex, DEV badge)
+npm run lint       # oxlint
 ```
 
 > `frontend/.npmrc` sets `legacy-peer-deps=true` (npm 10.8 peer-resolution
@@ -31,6 +34,5 @@ Change data there – components should never hard-code wedding details.
 ## Status
 
 - ✅ Single landing page: Hero, Countdown, Story, Route (schedule), Venue, RSVP, Footer
-- ⏳ RSVP form is **frontend-only** – submission is not sent anywhere until the
-  backend exists (see `TODO(backend)` in `sections/Rsvp/Rsvp.tsx`).
+- ⏳ RSVP section embeds a Google Form via `rsvp.googleFormUrl` / `VITE_RSVP_GOOGLE_FORM_URL` (see [rsvp-google-form.md](./rsvp-google-form.md) to create and connect the form).
 - ⏳ Content is sample data – replace in `content/wedding.ts`.

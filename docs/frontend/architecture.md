@@ -7,6 +7,8 @@ src/
 ├── main.tsx              # React entry
 ├── App.tsx               # Page composition (header → sections → footer)
 ├── index.css             # Design tokens (CSS variables), base styles, utilities
+├── config/
+│   └── env.ts            # Typed dev/prod environment config (VITE_APP_ENV, etc.)
 ├── content/
 │   └── wedding.ts        # ALL wedding data (names, date, venue, schedule, …)
 ├── hooks/
@@ -15,6 +17,7 @@ src/
 ├── components/           # Reusable UI, one folder per component
 │   ├── Bicycle/          # Animated tandem bike SVG
 │   ├── Countdown/        # "Bike computer" LCD countdown
+│   ├── EnvBadge/         # Subtle dismissible DEV badge (renders null in prod)
 │   ├── HeroLandscape/    # 80s sunset + mountains + pines SVG
 │   ├── Icon/             # Small inline stroke icons
 │   ├── SectionHeading/   # Eyebrow + title + optional lead
@@ -41,7 +44,7 @@ Each component/section folder contains `<Name>.tsx` + `<Name>.css`.
 4. `Story` – text, generated poster, fun stats
 5. `Route` – elevation profile + checkpoint list (schedule)
 6. `Venue` – address, map embed, practical info
-7. `Rsvp` – form (frontend-only for now)
+7. `Rsvp` – embedded Google Form (with fallback link & question overview placeholder)
 8. `Footer`
 
 Section `id`s are the navigation anchors – keep them stable.
@@ -61,5 +64,5 @@ viewport. Optional `style={{ '--reveal-delay': '120ms' }}` staggers items.
 
 ## Future
 
-- `backend/` will provide RSVP persistence; the form will POST to it.
+- Optional `backend/` if custom server-side features are needed beyond Google Forms RSVP.
 - Routing (multi-page, e.g. gallery) can be added later with React Router.

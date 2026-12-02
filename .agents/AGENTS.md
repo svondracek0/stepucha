@@ -20,6 +20,7 @@ This file holds only cross-cutting rules. Area-specific details live in `docs/`:
 | Area | Read before working on it |
 | ---- | ------------------------- |
 | Frontend | [`docs/frontend/README.md`](../docs/frontend/README.md) → architecture, design system, conventions |
+| Environments & CI | [`docs/environments.md`](../docs/environments.md) → `develop` (dev) / `main` (prod) Vercel & CI workflow |
 
 Wedding content (names, date, venue, schedule) lives in
 `frontend/src/content/wedding.ts` – never hard-code it in components.
@@ -28,12 +29,13 @@ Wedding content (names, date, venue, schedule) lives in
 
 Run from `frontend/`:
 
-| Task          | Command           |
-| ------------- | ----------------- |
-| Install deps  | `npm install`     |
-| Dev server    | `npm run dev`     |
-| Build         | `npm run build`   |
-| Lint          | `npm run lint`    |
+| Task          | Command             |
+| ------------- | ------------------- |
+| Install deps  | `npm install`       |
+| Dev server    | `npm run dev`       |
+| Prod build    | `npm run build`     |
+| Dev build     | `npm run build:dev` |
+| Lint          | `npm run lint`      |
 
 > `frontend/.npmrc` sets `legacy-peer-deps=true` to work around an npm 10.8
 > peer-resolution crash. Do not remove it.
