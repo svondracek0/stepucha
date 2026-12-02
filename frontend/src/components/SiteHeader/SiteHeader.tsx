@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import signLogo from '../../assets/sign-logo.webp';
 import { wedding } from '../../content/wedding';
+import { CountdownBar } from '../CountdownBar/CountdownBar';
 import './SiteHeader.css';
 
 export function SiteHeader() {
@@ -25,6 +26,7 @@ export function SiteHeader() {
 
   return (
     <header className={`site-header${scrolled || open ? ' site-header--solid' : ''}`}>
+      <CountdownBar />
       <div className="site-header__inner container">
         <a id="nav-logo" className="site-header__logo" href="#top" onClick={close} aria-label="Zpět nahoru">
           <img

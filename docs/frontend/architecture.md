@@ -12,8 +12,10 @@ src/
 ├── content/
 │   └── wedding.ts        # ALL wedding data (names, date, venue, RSVP, nav)
 ├── hooks/
+│   ├── useCountdown.ts       # Live countdown to wedding dateISO
 │   └── useRevealOnScroll.ts  # Adds .is-visible to [data-reveal] elements
 ├── components/           # Reusable UI, one folder per component
+│   ├── CountdownBar/     # TdF-themed "Grand départ à" countdown ribbon in header
 │   ├── EnvBadge/         # Subtle dismissible DEV badge (renders null in prod)
 │   ├── Icon/             # Small inline stroke icons
 │   ├── SectionHeading/   # Eyebrow + title + optional lead

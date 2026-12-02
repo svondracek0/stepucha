@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  padding-block: calc(var(--header-h) + var(--space-6)) var(--space-7);
+  padding-block: calc(var(--header-total-h) + var(--space-6)) var(--space-7);
   color: var(--c-ink);
   background: var(--c-paper);
 }

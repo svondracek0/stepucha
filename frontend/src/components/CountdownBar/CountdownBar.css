@@ -1,0 +1,77 @@
+.tdf-bar {
+  border-bottom: 1.5px solid var(--c-ink);
+  color: var(--c-ink);
+  background: var(--c-tdf-yellow);
+}
+
+.tdf-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
+  min-height: var(--tdf-bar-h);
+  padding-block: 0.28rem;
+}
+
+.tdf-bar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tdf-bar__wheel {
+  flex-shrink: 0;
+}
+
+.tdf-bar__label {
+  font-family: var(--f-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.tdf-bar__chrono {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.22rem;
+  padding: 0.16rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--f-lcd);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--c-tdf-yellow);
+  background: var(--c-ink);
+}
+
+.tdf-bar__unit {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.tdf-bar__suffix {
+  margin-left: 1px;
+  font-size: 0.68rem;
+  opacity: 0.8;
+}
+
+.tdf-bar__sep {
+  margin-left: 0.22rem;
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tdf-bar__wheel {
+    animation: tdf-wheel-spin 18s linear infinite;
+  }
+
+  @keyframes tdf-wheel-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

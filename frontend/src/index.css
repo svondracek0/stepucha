@@ -28,6 +28,8 @@
   --c-kct-blue: #296fa0;
   --c-kct-blue-dark: #1d4e73;
   --c-kct-blue-tint: #edf4f9;
+  --c-tdf-yellow: #f6c915;
+  --c-tdf-yellow-dark: #c99e00;
 
   /* Semantic aliases */
   --c-moss: var(--c-olive);
@@ -72,7 +74,9 @@
   --focus-ring: 0 0 0 2px var(--c-paper), 0 0 0 4px var(--c-kct-blue);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
+  --tdf-bar-h: 36px;
   --header-h: 64px;
+  --header-total-h: calc(var(--header-h) + var(--tdf-bar-h));
   --container: 1060px;
 }
 
@@ -87,7 +91,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--header-h);
+  scroll-padding-top: var(--header-total-h);
   -webkit-text-size-adjust: 100%;
 }
 

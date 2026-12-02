@@ -9,6 +9,9 @@ export type WeddingContent = {
   couple: { first: string; second: string; initials: string };
   subtitle: string;
   stayTuned: string;
+  /** ISO date-time with timezone offset for the top bar countdown */
+  dateISO: string;
+  countdownLabel: string;
   dateLabel: string;
   venue: {
     name: string;
@@ -34,6 +37,8 @@ export const wedding: WeddingContent = {
   couple: { first: 'Barbora', second: 'Štěpán', initials: 'B&Š' },
   subtitle: 'Have you heard of Brangelina? Now get ready for Štěpucha!',
   stayTuned: 'Zůstaňte na příjmu!',
+  dateISO: '2026-06-05T13:00:00+02:00',
+  countdownLabel: 'Grand départ à',
   dateLabel: '4.–5. 6. 2026',
 
   venue: {
