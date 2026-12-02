@@ -19,16 +19,6 @@
   box-shadow: var(--shadow-soft);
 }
 
-.hero__subtitle {
-  max-width: 34rem;
-  font-family: var(--f-script);
-  font-size: var(--fs-xl);
-  font-style: italic;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--c-kct-blue-dark);
-}
-
 .hero__crest {
   margin: 0;
 }

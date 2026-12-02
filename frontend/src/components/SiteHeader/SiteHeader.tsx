@@ -36,6 +36,8 @@ export function SiteHeader() {
           />
         </a>
 
+        {wedding.subtitle && <p className="site-header__subtitle">{wedding.subtitle}</p>}
+
         <button
           id="nav-menu-toggle"
           className={`site-header__toggle${open ? ' is-open' : ''}`}
