@@ -7,6 +7,8 @@ export function Hero() {
     <section id="top" className="hero" aria-labelledby="hero-heading">
       <div className="container hero__outer">
         <div className="hero__poster print-frame">
+          {wedding.subtitle && <p className="hero__subtitle">{wedding.subtitle}</p>}
+
           <h1 id="hero-heading" className="hero__crest">
             <img
               src={blueDatelLogo}
