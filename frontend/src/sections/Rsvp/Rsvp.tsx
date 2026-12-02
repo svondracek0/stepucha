@@ -1,34 +1,46 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { Icon } from '../../components/Icon/Icon';
 import { SectionHeading } from '../../components/SectionHeading/SectionHeading';
+import { env } from '../../config/env';
 import { wedding } from '../../content/wedding';
 import './Rsvp.css';
 
-type Attendance = 'yes' | 'no';
+type ResolvedFormUrls = {
+  embedUrl: string;
+  directUrl: string;
+};
 
-function formatRiders(n: number): string {
-  if (n === 1) return '1 jezdec';
-  if (n >= 2 && n <= 4) return `${n} jezdci`;
-  return `${n} jezdců`;
+function resolveGoogleFormUrls(rawUrl: string): ResolvedFormUrls | null {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return null;
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return null;
+    }
+
+    const embed = new URL(parsed.toString());
+    embed.searchParams.delete('usp');
+    embed.searchParams.set('embedded', 'true');
+
+    const direct = new URL(parsed.toString());
+    direct.searchParams.delete('embedded');
+
+    return {
+      embedUrl: embed.toString(),
+      directUrl: direct.toString(),
+    };
+  } catch {
+    return null;
+  }
 }
 
 export function Rsvp() {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [attending, setAttending] = useState<Attendance>('yes');
-  const [guests, setGuests] = useState(1);
-  const [dietary, setDietary] = useState('');
-  const [song, setSong] = useState('');
-  const [notes, setNotes] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-
-  const guestOptions = Array.from({ length: wedding.rsvp.maxGuests }, (_, i) => i + 1);
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    // TODO(backend): POST RSVP payload to the backend API once available.
-    setSubmitted(true);
-  };
+  const { rsvp } = wedding;
+  const configuredUrl = env.rsvpGoogleFormUrl || rsvp.googleFormUrl;
+  const formUrls = resolveGoogleFormUrls(configuredUrl);
+  const [iframeLoaded, setIframeLoaded] = useState(false);
 
   return (
     <section id="rsvp" className="section rsvp" aria-labelledby="rsvp-heading">
@@ -37,182 +49,105 @@ export function Rsvp() {
       <div className="container rsvp__container">
         <SectionHeading
           id="rsvp-heading"
-          eyebrow={`Startovní lístek · Do ${wedding.rsvp.deadlineLabel}`}
+          eyebrow={`Startovní lístek · Do ${rsvp.deadlineLabel}`}
           title="Potvrzení účasti"
-          lead={wedding.rsvp.lead}
+          lead={rsvp.lead}
         />
 
-        {submitted ? (
-          <div className="rsvp__card print-frame rsvp__confirmation" role="status" aria-live="polite">
-            <span className="rsvp__confirmation-icon">
-              <Icon name="flag" size={26} />
-            </span>
-            <h3 className="rsvp__confirmation-title">
-              {attending === 'yes' ? 'Startovní číslo přiděleno!' : 'Budeme na vás myslet v pelotonu!'}
-            </h3>
-            <p className="rsvp__confirmation-text">
-              Děkujeme, <strong>{name}</strong>. Váš startovní lístek byl potvrzen
-              {attending === 'yes' ? ` (${formatRiders(guests)})` : ''}.
-            </p>
-            <button
-              id="rsvp-edit-button"
-              type="button"
-              className="btn btn--ghost"
-              onClick={() => setSubmitted(false)}
-            >
-              Upravit startovní lístek
-            </button>
-          </div>
-        ) : (
-          <form id="rsvp-form" className="rsvp__card print-frame rsvp__form" onSubmit={handleSubmit} data-reveal>
-            <div className="rsvp__row">
-              <div className="rsvp__field">
-                <label htmlFor="rsvp-name" className="rsvp__label">
-                  Jméno a příjmení *
-                </label>
-                <input
-                  id="rsvp-name"
-                  name="name"
-                  type="text"
-                  required
-                  autoComplete="name"
-                  placeholder="Barbora a Štěpán"
-                  className="rsvp__input"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
-              </div>
-
-              <div className="rsvp__field">
-                <label htmlFor="rsvp-email" className="rsvp__label">
-                  E-mail *
-                </label>
-                <input
-                  id="rsvp-email"
-                  name="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  placeholder="zavodnik@example.cz"
-                  className="rsvp__input"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
+        {formUrls ? (
+          <div className="rsvp__card print-frame rsvp__embed-card" data-reveal>
+            <div className="rsvp__toolbar">
+              <p className="rsvp__deadline">Prosíme o vyplnění do {rsvp.deadlineLabel}</p>
+              <a
+                id="rsvp-open-external"
+                className="btn btn--ghost rsvp__external-btn"
+                href={formUrls.directUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Otevřít v novém okně
+              </a>
             </div>
 
-            <fieldset className="rsvp__fieldset">
-              <legend className="rsvp__label">Postavíte se s námi na start? *</legend>
-              <div className="rsvp__choices">
-                <label
-                  htmlFor="rsvp-attending-yes"
-                  className={`rsvp__choice${attending === 'yes' ? ' is-selected' : ''}`}
-                >
-                  <input
-                    id="rsvp-attending-yes"
-                    type="radio"
-                    name="attending"
-                    value="yes"
-                    checked={attending === 'yes'}
-                    onChange={() => setAttending('yes')}
-                  />
-                  <span>Ano! Jedu s pelotonem</span>
-                </label>
-
-                <label
-                  htmlFor="rsvp-attending-no"
-                  className={`rsvp__choice${attending === 'no' ? ' is-selected' : ''}`}
-                >
-                  <input
-                    id="rsvp-attending-no"
-                    type="radio"
-                    name="attending"
-                    value="no"
-                    checked={attending === 'no'}
-                    onChange={() => setAttending('no')}
-                  />
-                  <span>Bohužel to nevyjde, fandím na dálku</span>
-                </label>
-              </div>
-            </fieldset>
-
-            {attending === 'yes' && (
-              <>
-                <div className="rsvp__row">
-                  <div className="rsvp__field">
-                    <label htmlFor="rsvp-guests" className="rsvp__label">
-                      Počet jezdců
-                    </label>
-                    <select
-                      id="rsvp-guests"
-                      name="guests"
-                      className="rsvp__input"
-                      value={guests}
-                      onChange={(e) => setGuests(Number(e.target.value))}
-                    >
-                      {guestOptions.map((n) => (
-                        <option key={n} value={n}>
-                          {formatRiders(n)}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="rsvp__field">
-                    <label htmlFor="rsvp-song" className="rsvp__label">
-                      Písnička na gramofon nebo k táboráku
-                    </label>
-                    <input
-                      id="rsvp-song"
-                      name="song"
-                      type="text"
-                      placeholder="Olympic – Dynamit / Bratři Ebenové"
-                      className="rsvp__input"
-                      value={song}
-                      onChange={(e) => setSong(e.target.value)}
-                    />
-                  </div>
+            <div
+              className={`rsvp__frame-wrap${iframeLoaded ? ' is-loaded' : ''}`}
+              aria-busy={!iframeLoaded}
+            >
+              {!iframeLoaded && (
+                <div className="rsvp__loading" role="status" aria-live="polite">
+                  <span className="rsvp__loading-icon">
+                    <Icon name="flag" size={22} />
+                  </span>
+                  <p className="rsvp__loading-text">Načítáme svatební dotazník…</p>
                 </div>
+              )}
 
-                <div className="rsvp__field">
-                  <label htmlFor="rsvp-dietary" className="rsvp__label">
-                    Stravovací omezení / alergie
-                  </label>
-                  <input
-                    id="rsvp-dietary"
-                    name="dietary"
-                    type="text"
-                    placeholder="Vegetarián, bez lepku, …"
-                    className="rsvp__input"
-                    value={dietary}
-                    onChange={(e) => setDietary(e.target.value)}
-                  />
-                </div>
-              </>
-            )}
-
-            <div className="rsvp__field">
-              <label htmlFor="rsvp-notes" className="rsvp__label">
-                Vzkaz pro organizační výbor
-              </label>
-              <textarea
-                id="rsvp-notes"
-                name="notes"
-                rows={3}
-                placeholder="Dorazíme už 4. 6. na Prolog, budeme spát v chatce na Jalovci, …"
-                className="rsvp__input rsvp__textarea"
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-              />
+              <iframe
+                id="rsvp-google-form"
+                className="rsvp__iframe"
+                title="Svatební dotazník – potvrzení účasti"
+                src={formUrls.embedUrl}
+                height={rsvp.iframeHeight}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                onLoad={() => setIframeLoaded(true)}
+              >
+                Načítání formuláře…
+              </iframe>
             </div>
 
             <div className="rsvp__footer">
-              <p className="rsvp__deadline">Prosíme o potvrzení účasti do {wedding.rsvp.deadlineLabel}</p>
-              <button id="rsvp-submit" type="submit" className="btn btn--primary">
-                Potvrdit a odeslat
-              </button>
+              <p className="rsvp__fallback-note">
+                Nezobrazuje se formulář správně?{' '}
+                <a
+                  id="rsvp-open-external-footer"
+                  className="rsvp__fallback-link"
+                  href={formUrls.directUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Otevřete jej přímo v Google Formulářích
+                </a>
+                .
+              </p>
             </div>
-          </form>
+          </div>
+        ) : (
+          <div className="rsvp__card print-frame rsvp__placeholder" data-reveal>
+            <div className="rsvp__placeholder-header">
+              <span className="rsvp__placeholder-icon">
+                <Icon name="flag" size={24} />
+              </span>
+              <div className="rsvp__placeholder-intro">
+                <h3 className="rsvp__placeholder-title">Svatební Google Formulář připraven k propojení</h3>
+                <p className="rsvp__placeholder-text">
+                  Jakmile dotazník spustíte přes připravený skript a doplníte jeho odkaz do konfigurace,
+                  zobrazí se zde přímo vložený formulář s těmito otázkami:
+                </p>
+              </div>
+            </div>
+
+            <ol className="rsvp__question-list">
+              {rsvp.questions.map((question, index) => (
+                <li key={question.id} className="rsvp__question-item">
+                  <span className="rsvp__question-index" aria-hidden="true">
+                    {String.fromCharCode(97 + index)})
+                  </span>
+                  <div className="rsvp__question-body">
+                    <p className="rsvp__question-label">{question.label}</p>
+                    <p className="rsvp__question-desc">{question.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="rsvp__footer">
+              <p className="rsvp__deadline">Termín potvrzení účasti: {rsvp.deadlineLabel}</p>
+              <p className="rsvp__config-hint">
+                Nastavení odkazu: <code>rsvp.googleFormUrl</code> nebo <code>VITE_RSVP_GOOGLE_FORM_URL</code>
+              </p>
+            </div>
+          </div>
         )}
       </div>
     </section>

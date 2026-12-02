@@ -27,6 +27,12 @@ export type Stat = {
   label: string;
 };
 
+export type RsvpQuestion = {
+  id: string;
+  label: string;
+  description: string;
+};
+
 export type WeddingContent = {
   couple: { first: string; second: string; initials: string };
   /** ISO date-time with timezone offset of the Grand Départ ceremony */
@@ -43,7 +49,20 @@ export type WeddingContent = {
     description: string;
     info: InfoCard[];
   };
-  rsvp: { deadlineLabel: string; lead: string; maxGuests: number };
+  rsvp: {
+    deadlineLabel: string;
+    lead: string;
+    /**
+     * Public Google Form URL (`/viewform` or `/viewform?embedded=true`).
+     * Can also be provided via `VITE_RSVP_GOOGLE_FORM_URL` in `frontend/.env`.
+     * Leave empty while the Google Form is being set up.
+     */
+    googleFormUrl: string;
+    /** Recommended desktop iframe height in pixels */
+    iframeHeight: number;
+    /** Overview of attendee questions collected in the Google Form */
+    questions: RsvpQuestion[];
+  };
   nav: { id: string; label: string }[];
 };
 
@@ -164,8 +183,51 @@ export const wedding: WeddingContent = {
 
   rsvp: {
     deadlineLabel: '30. dubna 2026',
-    lead: 'Dejte nám prosím vědět, zda dorazíte už 4. 6. na Prolog, nebo 5. 6. na samotný Grand Départ v Turistickém středisku Jalovec.',
-    maxGuests: 4,
+    lead: 'Dejte nám prosím vědět přes formulář níže, zda dorazíte už 4. 6. na Prolog, nebo 5. 6. na samotný Grand Départ v Turistickém středisku Jalovec.',
+    googleFormUrl: '',
+    iframeHeight: 1550,
+    questions: [
+      {
+        id: 'name',
+        label: 'Jméno a příjmení',
+        description: 'Vaše jméno (případně jména spolucestujících).',
+      },
+      {
+        id: 'guests',
+        label: 'Počet doprovodu',
+        description: 'Kolik dalších hostů berete s sebou (0 = dorazíte sami).',
+      },
+      {
+        id: 'requirements',
+        label: 'Speciální požadavky',
+        description: 'Bezbariérový přístup, dětská postýlka, místo na kolo či další poznámky.',
+      },
+      {
+        id: 'day-before',
+        label: 'Příjezd už den předem (4. 6.)',
+        description: 'Zda se k nám přidáte už ve čtvrtek na podvečerní Prolog.',
+      },
+      {
+        id: 'accommodation',
+        label: 'Vlastní ubytování / nocleh na Jalovci',
+        description: 'Vlastní ubytování mimo areál, pokoj či chatka na Jalovci, nebo stan.',
+      },
+      {
+        id: 'diets',
+        label: 'Speciální diety a alergie',
+        description: 'Vegetariánská, veganská, bezlepková, bez laktózy nebo jiné alergie.',
+      },
+      {
+        id: 'contact',
+        label: 'Telefon (WhatsApp) / e-mail',
+        description: 'Kontakt pro svatební newsletter a organizační WhatsApp skupinu.',
+      },
+      {
+        id: 'bus',
+        label: 'Společná autobusová doprava',
+        description: 'Zájem o společný autobus (tam, zpět, oba směry nebo vlastní doprava).',
+      },
+    ],
   },
 
   nav: [

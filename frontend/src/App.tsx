@@ -1,4 +1,5 @@
 import { Countdown } from './components/Countdown/Countdown';
+import { EnvBadge } from './components/EnvBadge/EnvBadge';
 import { SiteHeader } from './components/SiteHeader/SiteHeader';
 import { useRevealOnScroll } from './hooks/useRevealOnScroll';
 import { Footer } from './sections/Footer/Footer';
@@ -23,6 +24,7 @@ export function App() {
         <Rsvp />
       </main>
       <Footer />
+      <EnvBadge />
     </>
   );
 }
