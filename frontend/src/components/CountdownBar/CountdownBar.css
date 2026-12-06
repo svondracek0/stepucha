@@ -1,7 +1,7 @@
 .tdf-bar {
-  border-bottom: 1.5px solid var(--c-ink);
-  color: var(--c-ink);
-  background: var(--c-tdf-yellow);
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-text-soft);
+  background: rgb(112 48 66 / 0.52);
 }
 
 .tdf-bar__inner {
@@ -22,30 +22,32 @@
 
 .tdf-bar__wheel {
   flex-shrink: 0;
+  color: var(--c-grass-green-bright);
 }
 
 .tdf-bar__label {
   font-family: var(--f-display);
-  font-size: 1.05rem;
-  font-style: italic;
-  font-weight: 700;
+  font-size: 1.04rem;
+  font-weight: 400;
   letter-spacing: 0.02em;
   line-height: 1;
+  color: var(--c-text-soft);
 }
 
 .tdf-bar__chrono {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.22rem;
-  padding: 0.16rem 0.65rem;
-  border-radius: var(--radius-sm);
+  gap: 0.26rem;
+  padding: 0.14rem 0.7rem;
+  border-radius: var(--radius-pill);
   font-family: var(--f-lcd);
   font-size: var(--fs-xs);
-  font-weight: 500;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-  color: var(--c-tdf-yellow);
-  background: var(--c-ink);
+  letter-spacing: 0.03em;
+  border: 1px solid rgb(253 248 242 / 0.26);
+  color: var(--c-text-light);
+  background: var(--c-surface-veil);
 }
 
 .tdf-bar__unit {
@@ -55,23 +57,11 @@
 
 .tdf-bar__suffix {
   margin-left: 1px;
-  font-size: 0.68rem;
-  opacity: 0.8;
+  font-size: 0.78rem;
+  opacity: 0.85;
 }
 
 .tdf-bar__sep {
   margin-left: 0.22rem;
-  opacity: 0.45;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .tdf-bar__wheel {
-    animation: tdf-wheel-spin 18s linear infinite;
-  }
-
-  @keyframes tdf-wheel-spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
+  opacity: 0.55;
 }

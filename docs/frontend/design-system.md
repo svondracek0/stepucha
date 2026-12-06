@@ -1,55 +1,71 @@
-# Design System – "Minimalist Vintage Screenprint · Hill, Chapel & Tandem"
+# Design System – Vintage Pink Canvas, Dominant Flowers & Louisville Script
 
-Inspired by a minimalist mid-century wedding screenprint poster: generous warm
-off-white paper, a double-lined olive-and-terracotta registration frame, a
-rounded sage-olive hill with a little white-and-terracotta chapel at the summit,
-two bicycles climbing up the left slope (bride & groom on individual bikes),
-and one terracotta tandem bicycle riding down the right slope together.
+The wedding site uses a rich dusty **vintage pink** main canvas (`--c-bg-pink`)
+paired with **warm cream light text** (`--c-text-light`) and **grass green**
+botanical accents. Content flows openly on the pink background without boxy
+white cards, separated only by delicate grass-green and cream hairlines.
+Prominent climbing floral garlands (`FloralBackground`) frame both sides of the
+viewport, and handwritten script typography inspired by **Louisville Script**
+(`Courgette` + `Kalam` with full Czech `latin-ext` support) sets a warm,
+personal invitation tone.
 
 All tokens live in `frontend/src/index.css` under `:root`. **Never hard-code
 colours or fonts in component CSS – use the variables.**
 
 ## Palette
 
-| Token | Hex | Use |
-| ----- | --- | --- |
-| `--c-white` | `#ffffff` | Crisp poster & card surface |
-| `--c-paper` | `#fdfaf3` | Primary warm paper-white page background |
-| `--c-cream` | `#f8f2e4` | Alternating soft ivory section tint |
-| `--c-sand` | `#f1e7d0` | Road path & subtle badge surface |
-| `--c-ink` | `#1e1a14` | Warm espresso letterpress ink for headings, body & bicycle wheels |
-| `--c-ink-soft` | `#5f5547` | Secondary copy |
-| `--c-ink-muted` | `#8a7e6d` | Captions and subtle metadata |
-| `--c-border` | `#e4dac6` | Hairline card borders |
-| `--c-olive` | `#9a9b56` | Hill sage-olive green, outer print registration border |
-| `--c-olive-dark` | `#646632` | High-contrast olive text & eyebrows |
-| `--c-terracotta` | `#b85a3a` | Chapel roof/walls, bicycle frames, path borders, primary buttons |
-| `--c-terracotta-dark` | `#8c3e24` | Button hover & deep terracotta accents |
-| `--c-umber` | `#5e3826` | Chapel architectural linework & warm structural strokes |
+| Token | Value | Use |
+| ----- | ----- | --- |
+| `--c-bg-pink` | `#8c4156` | Primary rich vintage-pink page background |
+| `--c-bg-pink-deep` | `#703042` | Deeper vintage-pink surface (scrolled header, mobile menu, overlays) |
+| `--c-surface-veil` | `rgb(253 248 242 / 0.08)` | Subtle translucent veil for ghost buttons and pills |
+| `--c-text-light` | `#fdf8f2` | Primary warm cream text & headings (WCAG AA on `--c-bg-pink`) |
+| `--c-text-soft` | `#f7e9ed` | Secondary body copy |
+| `--c-text-muted` | `#ecd5dc` | Subtle metadata and captions |
+| `--c-border` | `rgb(253 248 242 / 0.26)` | Soft cream hairline divider |
+| `--c-border-strong` | `rgb(196 224 156 / 0.58)` | Botanical grass-green section/item divider |
+| `--c-grass-green` | `#8eb463` | Botanical stems, leaves, and double-rule accents |
+| `--c-grass-green-dark` | `#3f5c2a` | High-contrast grass-green primary buttons & badges |
+| `--c-grass-green-bright` | `#d7ebb8` | Legible light grass-green eyebrows, links, and focus ring |
+| `--c-flower-cream` | `#fdf8f2` | Primary wild-rose petals |
+| `--c-flower-blush` | `#f7cbd8` | Inner blush-pink flower petals |
+| `--c-flower-pollen` | `#f0d27a` | Warm golden flower centers |
 
-## Typography (Google Fonts, `latin-ext` / Czech diacritics)
+## Typography (Louisville-inspired handwritten script, `latin-ext` / Czech diacritics)
 
-| Token | Font | Use |
-| ----- | ---- | --- |
-| `--f-display` | **Cormorant Garamond** | Editorial serif headings, couple names, tabular countdown/checkpoint figures |
-| `--f-script` | **Cormorant Garamond (Italic)** | Ampersands and delicate calligraphic accents |
-| `--f-body` | **Space Grotesk** | Clean minimalist body copy, small-caps eyebrows, buttons & forms |
-| `--f-lcd` | **JetBrains Mono** | Minimalist technical stage timings |
+| Token | Font stack | Use |
+| ----- | ---------- | --- |
+| `--f-display` | `'Louisville Script', 'Courgette', 'Kalam', cursive` | Handwritten calligraphic headings, dates, and display accents |
+| `--f-script` | `'Louisville Script', 'Courgette', 'Kalam', cursive` | Header quote & romantic script details |
+| `--f-body` | `'Louisville Script', 'Kalam', cursive` | Handwritten body copy, navigation, and pill buttons |
+| `--f-lcd` | `'Louisville Script', 'Kalam', cursive` | Tabular countdown & item numbers harmonized with the script theme |
 
-## Visual Components (from the Wedding Poster)
+> **Typography convention:** Avoid `text-transform: uppercase` and wide
+> `letter-spacing` (`> 0.05em`), which break the natural cursive flow of
+> Louisville-style script fonts.
 
-- **Offset Print Registration Frame (`.print-frame`)** – thin outer olive border (`1.5px solid var(--c-olive)`) with an inset terracotta hairline (`1px solid rgb(184 90 58 / 0.55)`) framing the Hero poster, Story artwork, Route chart, Venue card, and RSVP card.
-- **Hill & Chapel Hero Illustration (`HeroLandscape`)** – minimalist vector screenprint of the sage-olive hill, the white-and-terracotta chapel at the summit, the bride and groom climbing up two parallel paths on individual terracotta bicycles, and the newlyweds descending the right slope on one tandem bicycle.
-- **Newlyweds' Terracotta Tandem (`Bicycle`)** – standalone SVG of the terracotta tandem bicycle with black spoked wheels, the bride in her flowing white gown on the stoker seat, and the groom in his black suit and bow tie on the captain seat.
-- **Hill Stage Profile (`Route`)** – elevation chart shaded in soft olive green with a terracotta path line and white checkpoint cards.
+## Visual Components & Layout Conventions
+
+- **Open Cardless Layout** – `.section`, `.section--tinted`, and `.print-frame`
+  stay `background: transparent` with no white boxes; sections use generous
+  whitespace and botanical hairlines (`--c-border-strong`, `.stripes`).
+- **Tree Trunk & Ivy Side Borders (`FloralBackground`)** – woodland tree stems
+  (`--c-bark`, `--c-bark-dark`, `--c-bark-light`) frame both left and right edges,
+  stamped with the unmirrored `BARBUCHA / ŠTĚPISKO` KČT trail-sign favicon
+  (`sign-logo.webp` on a `--c-bark-blaze` carved patch) and wrapped with climbing
+  grass-green ivy vines and palmate leaves.
+- **SectionHeading Floret** – eyebrows pair `--c-grass-green-bright` text with a
+  small inline two-leaf + cream blossom SVG motif.
+- **CountdownBar** – tucked quietly at the top of the sticky vintage-pink header
+  using translucent cream/green accents rather than loud contrasting banners.
 
 ## Motion
 
-- Subtle and purposeful: reveal-on-scroll, gentle wheel spoke rotation, and bridal veil flutter.
+- Subtle and purposeful: reveal-on-scroll (`[data-reveal]`) and smooth hover lifts.
 - Everything is disabled under `prefers-reduced-motion: reduce`.
 
 ## Accessibility
 
-- High contrast espresso ink (`#1e1a14`) on warm white (`#fdfaf3` / `#ffffff`).
-- Decorative SVGs get `aria-hidden="true"`; meaningful images get `alt`.
-- Visible focus ring: `--focus-ring` (terracotta).
+- High-contrast warm cream ink (`#fdf8f2`, ~6.6:1 contrast) on rich vintage pink (`#8c4156`).
+- Decorative SVGs get `aria-hidden="true"` and `focusable="false"`; meaningful images get `alt`.
+- Visible focus ring: `--focus-ring` (`--c-grass-green-bright` halo).
