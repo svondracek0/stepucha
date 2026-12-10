@@ -47,13 +47,15 @@ function TopicMediaSide({ images, side }: MediaSideProps) {
       }`}
     >
       {images.map((img) => (
-        <figure key={img.file} className="practical-info__figure">
-          <img
-            src={img.src}
-            alt={img.alt}
-            className="practical-info__img"
-            loading="lazy"
-          />
+        <figure key={img.file} className="practical-info__figure practical-info__instax">
+          <span className="practical-info__photo-window">
+            <img
+              src={img.src}
+              alt={img.alt}
+              className="practical-info__img"
+              loading="lazy"
+            />
+          </span>
         </figure>
       ))}
     </div>

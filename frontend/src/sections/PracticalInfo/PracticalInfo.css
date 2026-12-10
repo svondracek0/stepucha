@@ -41,7 +41,7 @@
 }
 
 .practical-info__number {
-  color: var(--c-grass-green-bright);
+  color: var(--c-grass-green-dark);
   font-family: var(--f-display);
   font-size: var(--fs-lg);
   letter-spacing: 0.04em;
@@ -49,11 +49,11 @@
 
 .practical-info__title {
   font-size: var(--fs-xl);
-  color: var(--c-text-light);
+  color: var(--c-ink);
 }
 
 .practical-info__text {
-  color: var(--c-text-soft);
+  color: var(--c-ink-soft);
   font-size: var(--fs-base);
   line-height: 1.68;
 }
@@ -68,26 +68,62 @@
   align-content: center;
   gap: var(--space-3);
   width: 100%;
-  max-width: 205px;
+  max-width: 215px;
   margin-inline: auto;
 }
 
+/* Classic Instax Mini instant-film paper frame */
 .practical-info__figure {
+  position: relative;
   margin: 0;
   width: 100%;
-  padding: 5px;
-  border: 1.5px solid var(--c-grass-green-bright);
-  border-radius: calc(var(--radius-md) + 4px);
-  background: var(--c-surface-veil);
-  box-shadow: 0 14px 30px -12px rgb(38 10 20 / 0.48);
+  padding: clamp(9px, 1.1vw, 11px) clamp(9px, 1.1vw, 11px) clamp(30px, 3.6vw, 38px);
+  border: 1px solid var(--c-instax-edge);
+  border-radius: 3px;
+  background: linear-gradient(
+    162deg,
+    #ffffff 0%,
+    var(--c-instax-paper) 58%,
+    var(--c-instax-paper-shade) 100%
+  );
+  box-shadow:
+    0 1px 2px rgb(60 33 42 / 0.12),
+    0 12px 26px -10px rgb(60 33 42 / 0.24),
+    0 4px 10px -4px rgb(60 33 42 / 0.14);
+}
+
+.practical-info__photo-window {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 1.5px;
+  background: var(--c-instax-paper-shade);
+}
+
+.practical-info__photo-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 3px rgb(40 20 26 / 0.22),
+    inset 0 0 0 1px rgb(60 33 42 / 0.08);
 }
 
 .practical-info__media--left .practical-info__figure {
-  transform: rotate(-2.2deg);
+  transform: rotate(-2.8deg);
 }
 
 .practical-info__media--right .practical-info__figure {
-  transform: rotate(2.2deg);
+  transform: rotate(2.6deg);
+}
+
+.practical-info__item:nth-child(even) .practical-info__media--left .practical-info__figure {
+  transform: rotate(1.9deg);
+}
+
+.practical-info__item:nth-child(even) .practical-info__media--right .practical-info__figure {
+  transform: rotate(-2.4deg);
 }
 
 .practical-info__media--multi .practical-info__figure {
@@ -109,7 +145,23 @@
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  border-radius: var(--radius-md);
+  border-radius: 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .practical-info__figure {
+    transition:
+      transform 0.35s var(--ease-out),
+      box-shadow 0.35s var(--ease-out);
+  }
+
+  .practical-info__figure:hover {
+    transform: translateY(-4px) rotate(0deg);
+    box-shadow:
+      0 2px 4px rgb(60 33 42 / 0.14),
+      0 18px 34px -10px rgb(60 33 42 / 0.28),
+      0 6px 14px -4px rgb(60 33 42 / 0.16);
+  }
 }
 
 @media (min-width: 780px) {
@@ -119,16 +171,16 @@
   }
 
   .practical-info__item--both {
-    grid-template-columns: minmax(150px, 200px) minmax(0, 1fr) minmax(150px, 200px);
+    grid-template-columns: minmax(160px, 215px) minmax(0, 1fr) minmax(160px, 215px);
     align-items: center;
     gap: var(--space-6);
   }
 
   .practical-info__item--left {
-    grid-template-columns: minmax(160px, 210px) minmax(0, 1fr);
+    grid-template-columns: minmax(170px, 220px) minmax(0, 1fr);
     align-items: center;
     gap: var(--space-6);
-    max-width: 760px;
+    max-width: 780px;
     width: 100%;
     margin-inline: auto;
   }
@@ -140,10 +192,10 @@
   }
 
   .practical-info__item--right {
-    grid-template-columns: minmax(0, 1fr) minmax(160px, 210px);
+    grid-template-columns: minmax(0, 1fr) minmax(170px, 220px);
     align-items: center;
     gap: var(--space-6);
-    max-width: 760px;
+    max-width: 780px;
     width: 100%;
     margin-inline: auto;
   }

@@ -34,17 +34,17 @@
   font-size: var(--fs-base);
   font-weight: 700;
   letter-spacing: 0.03em;
-  color: var(--c-grass-green-bright);
+  color: var(--c-grass-green-dark);
 }
 
 .venue__place {
   font-size: var(--fs-2xl);
-  color: var(--c-text-light);
+  color: var(--c-ink);
 }
 
 .venue__address {
   font-size: var(--fs-lg);
-  color: var(--c-text-soft);
+  color: var(--c-ink-soft);
 }
 
 .venue__directions {

@@ -1,48 +1,48 @@
 /* ==========================================================================
-   Design tokens – Vintage Pink Canvas, Dominant Meadow Flowers & Grass Green
+   Design tokens – Light Vintage Blush Canvas, Realistic Trees & Instax Prints
    See docs/frontend/design-system.md
    ========================================================================== */
 :root {
-  /* Vintage pink canvas & soft translucent surfaces */
-  --c-bg-pink: #8c4156;
-  --c-bg-pink-deep: #703042;
-  --c-surface-veil: rgb(253 248 242 / 0.08);
-  --c-surface-veil-strong: rgb(253 248 242 / 0.15);
+  /* Light vintage blush-pink canvas & soft translucent surfaces */
+  --c-bg-pink: #f1dce2;
+  --c-bg-pink-deep: #e7c9d2;
+  --c-surface-veil: rgb(255 251 249 / 0.52);
+  --c-surface-veil-strong: rgb(255 251 249 / 0.8);
 
-  /* Light cream ink & hairlines on vintage pink */
-  --c-text-light: #fdf8f2;
-  --c-text-soft: #f7e9ed;
-  --c-text-muted: #ecd5dc;
-  --c-border: rgb(253 248 242 / 0.26);
-  --c-border-strong: rgb(196 224 156 / 0.58);
+  /* Deep warm plum ink & hairlines on light vintage pink */
+  --c-ink: #3c212a;
+  --c-ink-soft: #593742;
+  --c-ink-muted: #76505c;
+  --c-text-on-dark: #fdf9f5;
+  --c-border: rgb(60 33 42 / 0.16);
+  --c-border-strong: rgb(72 104 47 / 0.42);
+
+  /* Instax instant-film frame paper */
+  --c-instax-paper: #fdfcf9;
+  --c-instax-paper-shade: #f4f1ea;
+  --c-instax-edge: rgb(60 33 42 / 0.11);
 
   /* Grass green & floral accents */
-  --c-grass-green: #8eb463;
-  --c-grass-green-dark: #3f5c2a;
-  --c-grass-green-hover: #4d6f34;
-  --c-grass-green-bright: #d7ebb8;
-  --c-grass-green-tint: rgb(142 180 99 / 0.22);
-  --c-vintage-pink: #efaec0;
-  --c-vintage-pink-dark: #652639;
-  --c-vintage-pink-tint: #f8d5df;
-  --c-flower-cream: #fdf8f2;
+  --c-grass-green: #698f44;
+  --c-grass-green-dark: #385525;
+  --c-grass-green-hover: #476a30;
+  --c-grass-green-bright: #b6d48e;
+  --c-grass-green-tint: rgb(105 143 68 / 0.16);
+  --c-vintage-pink: #dfa3b5;
+  --c-vintage-pink-dark: #7a3c4f;
+  --c-vintage-pink-tint: #f8e8ed;
+  --c-flower-cream: #fffcf8;
   --c-flower-blush: #f7cbd8;
-  --c-flower-rose: #e593ab;
-  --c-flower-pollen: #f0d27a;
-
-  /* Woodland tree bark & carved sign blaze */
-  --c-bark: #5d3f2e;
-  --c-bark-dark: #3d261a;
-  --c-bark-light: #78543e;
-  --c-bark-blaze: #9c7a5e;
+  --c-flower-rose: #d988a0;
+  --c-flower-pollen: #e5be58;
 
   /* Compatibility aliases */
-  --c-white: #fdf8f2;
+  --c-white: #fffcf8;
   --c-paper: var(--c-bg-pink);
   --c-cream: var(--c-bg-pink-deep);
-  --c-ink: var(--c-text-light);
-  --c-ink-soft: var(--c-text-soft);
-  --c-ink-muted: var(--c-text-muted);
+  --c-text-light: var(--c-text-on-dark);
+  --c-text-soft: var(--c-ink-soft);
+  --c-text-muted: var(--c-ink-muted);
 
   /* Louisville-inspired handwritten script typography (with Czech latin-ext) */
   --f-script: 'Louisville Script', 'Courgette', 'Kalam', cursive;
@@ -74,9 +74,9 @@
   --radius-md: 14px;
   --radius-lg: 22px;
   --radius-pill: 999px;
-  --shadow-print: 0 6px 18px rgb(52 16 27 / 0.24);
-  --shadow-soft: 0 14px 34px -14px rgb(46 14 24 / 0.32);
-  --focus-ring: 0 0 0 2px var(--c-bg-pink), 0 0 0 4px var(--c-grass-green-bright);
+  --shadow-print: 0 6px 18px rgb(60 33 42 / 0.14);
+  --shadow-soft: 0 14px 34px -14px rgb(60 33 42 / 0.18);
+  --focus-ring: 0 0 0 2px var(--c-bg-pink), 0 0 0 4px var(--c-grass-green-dark);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --tdf-bar-h: 38px;
@@ -106,7 +106,7 @@ body {
   font-family: var(--f-body);
   font-size: var(--fs-base);
   line-height: 1.68;
-  color: var(--c-text-light);
+  color: var(--c-ink);
   background: var(--c-bg-pink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -151,8 +151,8 @@ textarea {
 }
 
 ::selection {
-  background: var(--c-grass-green-bright);
-  color: var(--c-grass-green-dark);
+  background: var(--c-grass-green-dark);
+  color: var(--c-text-on-dark);
 }
 
 .visually-hidden {
@@ -198,13 +198,13 @@ main,
   border: 0;
 }
 
-/* Delicate botanical double-rule divider in grass green & cream */
+/* Delicate botanical double-rule divider in grass green & soft rose */
 .stripes,
 .print-rule {
   display: block;
   height: 5px;
   border-top: 1.5px solid var(--c-grass-green);
-  border-bottom: 1px solid rgb(253 248 242 / 0.36);
+  border-bottom: 1px solid rgb(60 33 42 / 0.15);
   background: transparent;
 }
 
@@ -235,17 +235,17 @@ main,
 }
 
 .btn--primary {
-  color: var(--c-text-light);
+  color: var(--c-text-on-dark);
   background: var(--c-grass-green-dark);
-  border-color: var(--c-grass-green-bright);
-  box-shadow: 0 6px 16px rgb(34 52 21 / 0.28);
+  border-color: var(--c-grass-green-dark);
+  box-shadow: 0 6px 16px rgb(56 85 37 / 0.22);
 }
 
 .btn--primary:hover {
   background: var(--c-grass-green-hover);
-  border-color: var(--c-text-light);
+  border-color: var(--c-grass-green-hover);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgb(34 52 21 / 0.36);
+  box-shadow: 0 8px 20px rgb(56 85 37 / 0.28);
 }
 
 .btn--primary:active {
@@ -254,27 +254,27 @@ main,
 }
 
 .btn--ghost {
-  color: var(--c-text-light);
-  border-color: rgb(253 248 242 / 0.62);
+  color: var(--c-ink);
+  border-color: rgb(56 85 37 / 0.42);
   background: var(--c-surface-veil);
 }
 
 .btn--ghost:hover {
-  color: var(--c-text-light);
-  border-color: var(--c-grass-green-bright);
+  color: var(--c-grass-green-dark);
+  border-color: var(--c-grass-green-dark);
   background: var(--c-surface-veil-strong);
 }
 
 .btn--dark {
-  color: var(--c-text-light);
+  color: var(--c-text-on-dark);
   background: var(--c-grass-green-dark);
-  border-color: var(--c-grass-green-bright);
+  border-color: var(--c-grass-green-dark);
 }
 
 .btn--dark:hover {
-  color: var(--c-text-light);
+  color: var(--c-text-on-dark);
   background: var(--c-grass-green-hover);
-  border-color: var(--c-text-light);
+  border-color: var(--c-grass-green-hover);
 }
 
 /* ==========================================================================

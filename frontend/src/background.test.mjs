@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const sourceDir = new URL('.', import.meta.url);
@@ -22,10 +22,10 @@ function rule(selector) {
   return match[1];
 }
 
-test('page uses a rich vintage-pink background with light text', () => {
+test('page uses a light vintage blush-pink background with high-contrast dark plum ink', () => {
   const bodyRule = rule('body');
   assert.match(bodyRule, /background:\s*var\(--c-bg-pink\)/);
-  assert.match(bodyRule, /color:\s*var\(--c-text-light\)/);
+  assert.match(bodyRule, /color:\s*var\(--c-ink\)/);
   assert.doesNotMatch(globalStyles, /body::after/);
 });
 
@@ -43,8 +43,20 @@ test('sections and frames stay open on the pink background without white card bo
   assert.match(rule('.print-frame'), /background:\s*transparent/);
 });
 
-test('the app renders side tree trunks stamped with the unmirrored favicon sign and wrapped with ivy', () => {
+test('the app renders realistic photographic side tree trunks stamped with the unmirrored favicon sign', () => {
+  assert.equal(
+    existsSync(new URL('assets/tree-left.webp', sourceDir)),
+    true,
+    'Expected src/assets/tree-left.webp to exist',
+  );
+  assert.equal(
+    existsSync(new URL('assets/tree-right.webp', sourceDir)),
+    true,
+    'Expected src/assets/tree-right.webp to exist',
+  );
   assert.match(app, /<FloralBackground\s*\/>/);
+  assert.match(floralComponent, /tree-left\.webp/);
+  assert.match(floralComponent, /tree-right\.webp/);
   assert.match(floralComponent, /floral-background__trunk/);
   assert.match(floralComponent, /sign-logo\.webp/);
   assert.match(floralComponent, /floral-background__sign/);

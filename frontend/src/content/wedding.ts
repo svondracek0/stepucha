@@ -35,21 +35,15 @@ export type WeddingContent = {
   rsvp: {
     deadlineLabel: string;
     lead: string;
-    /**
-     * Public Google Form URL (`/viewform` or `/viewform?embedded=true`).
-     * Can also be provided via `VITE_RSVP_GOOGLE_FORM_URL` in `frontend/.env`.
-     * Leave empty while the Google Form is being set up.
-     */
-    googleFormUrl: string;
-    /** Recommended desktop iframe height in pixels */
-    iframeHeight: number;
+    confirmationAttending: string;
+    confirmationDeclining: string;
   };
   nav: { id: string; label: string }[];
 };
 
 export const wedding: WeddingContent = {
   couple: { first: 'Barbora', second: 'Štěpán', initials: 'B&Š' },
-  subtitle: 'Have you heard of Brangelina? Now get ready for Štěpucha!',
+  subtitle: 'Brangelina nevyšla, přichází Štěpucha!',
   dateISO: '2027-06-05T13:00:00+02:00',
   countdownLabel: 'Grand départ à',
   dateLabel: '4.–5. 6. 2027',
@@ -109,9 +103,11 @@ export const wedding: WeddingContent = {
 
   rsvp: {
     deadlineLabel: '31. března 2027',
-    lead: 'Prosíme o vyplnění dotazníku o potvrzení účasti na našich webovkách.',
-    googleFormUrl: '',
-    iframeHeight: 1550,
+    lead: 'Prosíme o vyplnění dotazníku níže, abychom pro Vás mohli včas zajistit ubytování, jídlo i společný autobus.',
+    confirmationAttending:
+      'Děkujeme za vyplnění! Vaše startovní číslo v našem svatebním pelotonu je potvrzeno. Těšíme se na Vás na Jalovci!',
+    confirmationDeclining:
+      'Děkujeme, že jste nám dali vědět. Bude nám líto, že se nepotkáme, ale moc si vážíme zprávy!',
   },
 
   nav: [

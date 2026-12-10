@@ -1,7 +1,7 @@
 .tdf-bar {
   border-bottom: 1px solid var(--c-border);
-  color: var(--c-text-soft);
-  background: rgb(112 48 66 / 0.52);
+  color: var(--c-ink-soft);
+  background: rgb(231 201 210 / 0.62);
 }
 
 .tdf-bar__inner {
@@ -22,7 +22,7 @@
 
 .tdf-bar__wheel {
   flex-shrink: 0;
-  color: var(--c-grass-green-bright);
+  color: var(--c-grass-green-dark);
 }
 
 .tdf-bar__label {
@@ -31,7 +31,7 @@
   font-weight: 400;
   letter-spacing: 0.02em;
   line-height: 1;
-  color: var(--c-text-soft);
+  color: var(--c-ink-soft);
 }
 
 .tdf-bar__chrono {
@@ -45,8 +45,8 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.03em;
-  border: 1px solid rgb(253 248 242 / 0.26);
-  color: var(--c-text-light);
+  border: 1px solid var(--c-border);
+  color: var(--c-ink);
   background: var(--c-surface-veil);
 }
 
