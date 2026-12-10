@@ -10,23 +10,24 @@ src/
 ├── config/
 │   └── env.ts            # Typed dev/prod environment config (VITE_APP_ENV, etc.)
 ├── content/
-│   └── wedding.ts        # ALL wedding data (names, date, venue, RSVP, nav)
+│   └── wedding.ts        # ALL wedding data (names, date, venue, practical info, RSVP, nav)
 ├── hooks/
 │   ├── useCountdown.ts       # Live countdown to wedding dateISO
 │   └── useRevealOnScroll.ts  # Adds .is-visible to [data-reveal] elements
 ├── components/           # Reusable UI, one folder per component
-│   ├── CountdownBar/     # TdF-themed "Grand départ à" countdown ribbon in header
+│   ├── CountdownBar/     # Subtle wedding countdown in the header
 │   ├── EnvBadge/         # Subtle dismissible DEV badge (renders null in prod)
+│   ├── FloralBackground/ # Side tree stems stamped with trail sign & wrapped in ivy
 │   ├── Icon/             # Small inline stroke icons
-│   ├── SectionHeading/   # Eyebrow + title + optional lead
+│   ├── SectionHeading/   # Floret + eyebrow + title + optional lead
 │   ├── SiteHeader/       # Sticky nav with subtitle quote & mobile menu
-│   └── StayTunedBadge/   # Fixed floating right-side "Zůstaňte na příjmu!" badge
-├── sections/             # Page sections, composed in App.tsx
-│   ├── Hero/             # Crest logo, date, venue name, primary CTAs
+├── sections/             # Page sections, composed in App.tsx (open layout on pink)
+│   ├── Hero/             # Couple names, main couple photo (main.jpeg), date, venue, CTAs
 │   ├── Venue/            # Location name, address, Google Maps link
+│   ├── PracticalInfo/    # Vertical list of 5 wedding topics with side-embedded photos
 │   ├── Rsvp/             # Embedded Google Form (with external fallback link)
 │   └── Footer/           # Date, venue name, back-to-top link
-└── assets/               # Images (prefer .webp), fonts
+└── assets/               # Images (main.jpeg, sign-logo.webp, practical/*.{jpg,jpeg}), fonts
 ```
 
 Each component/section folder contains `<Name>.tsx` + `<Name>.css`.
@@ -35,18 +36,20 @@ Each component/section folder contains `<Name>.tsx` + `<Name>.css`.
 
 `App.tsx` renders, in order:
 
-1. `SiteHeader` – anchors to `#venue`, `#rsvp`
-2. `Hero` – crest logo (`sign-logo.webp`), date, venue name, CTAs
+1. `SiteHeader` – subtle favicon mark (`sign-logo.webp`), quote, anchors to `#venue`, `#practical-info`, `#rsvp`
+2. `Hero` – couple names (`<h1>`), main portrait (`main.jpeg`), date, venue name, CTAs
 3. `Venue` – location name, address, Google Maps link
-4. `Rsvp` – embedded Google Form (with external fallback link)
-5. `Footer`
+4. `PracticalInfo` – ordered list (`<ol>`) of five wedding-day topics with matching side photos from `assets/practical/` (gracefully omitted when a topic has no photo yet)
+5. `Rsvp` – embedded Google Form (with external fallback link)
+6. `Footer`
 
 Section `id`s are the navigation anchors – keep them stable.
 
 ## Content model
 
-`content/wedding.ts` exports a typed `wedding` object (`WeddingContent`).
-Components import from it directly; no props drilling of global content.
+`content/wedding.ts` exports a typed `wedding` object (`WeddingContent`),
+including the practical-information cards. Components import from it directly;
+no props drilling of global content.
 When adding a new section, add its data + types there first.
 
 ## Scroll reveal

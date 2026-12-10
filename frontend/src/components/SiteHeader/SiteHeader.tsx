@@ -33,8 +33,8 @@ export function SiteHeader() {
             src={signLogo}
             alt=""
             className="site-header__logo-img"
-            width={42}
-            height={42}
+            width={26}
+            height={26}
           />
         </a>
 

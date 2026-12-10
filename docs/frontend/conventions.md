@@ -20,7 +20,9 @@
 
 - Vanilla CSS, **no Tailwind** unless explicitly agreed.
 - Use tokens from `src/index.css` (`var(--c-…)`, `var(--f-…)`, `var(--space-…)`).
-- Class naming: block-element (BEM-lite), e.g. `.route__card`, `.route__card--active`.
+- Keep sections open on the `--c-bg-pink` canvas with `--c-text-light` / `--c-text-soft` copy and grass-green dividers rather than opaque white card boxes.
+- Preserve natural handwritten casing (avoid `text-transform: uppercase` and wide `letter-spacing`) so the Louisville-inspired script fonts stay legible and organic.
+- Class naming: block-element (BEM-lite), e.g. `.practical-info__card`, `.site-header--solid`.
 - Mobile-first: base styles for phones, then `@media (min-width: 720px)` /
   `(min-width: 1024px)` for larger screens.
 - Wrap animations in `@media (prefers-reduced-motion: no-preference)` or

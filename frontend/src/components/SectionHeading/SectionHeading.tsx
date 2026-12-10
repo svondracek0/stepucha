@@ -14,7 +14,14 @@ export function SectionHeading({ id, eyebrow, title, lead, tone = 'light', align
   return (
     <header className={`section-heading section-heading--${tone} section-heading--${align}`} data-reveal>
       <p className="section-heading__eyebrow">
-        <span className="section-heading__bar" aria-hidden="true" />
+        <svg className="section-heading__floret" viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+          <path
+            d="M2 14 C7 6, 13 6, 14 13 C9 15, 5 15, 2 14 Z M26 14 C21 6, 15 6, 14 13 C19 15, 23 15, 26 14 Z"
+            fill="var(--c-grass-green)"
+          />
+          <circle cx="14" cy="7" r="4.5" fill="var(--c-flower-cream)" />
+          <circle cx="14" cy="7" r="2" fill="var(--c-flower-pollen)" />
+        </svg>
         {eyebrow}
       </p>
       <h2 id={id} className="section-heading__title">

@@ -33,5 +33,5 @@ Change data there – components should never hard-code wedding details.
 
 ## Status
 
-- ✅ Minimal landing page (`main`): Hero (crest + date + venue), Venue (address + Google Maps link), RSVP (embedded Google Form), Footer. Full POC sections live on `develop`.
+- ✅ Minimal landing page (`main`): Hero (crest + date + venue), Venue (address + Google Maps link), Practical info (transport, food, accommodation, gifts, RSVP and Friday prep), RSVP (embedded Google Form), Footer.
 - ✅ RSVP section embeds a Google Form via `rsvp.googleFormUrl` / `VITE_RSVP_GOOGLE_FORM_URL` (see [rsvp-google-form.md](./rsvp-google-form.md)).

@@ -11,7 +11,7 @@ A ready-to-run Google Apps Script is provided in [`scripts/google-form/create-rs
 3. Select `createWeddingRsvpForm` in the top toolbar and click **Run**.
 4. Review and grant permissions (Google Forms & Google Sheets) when prompted.
 5. Check the **Execution log** at the bottom – it prints:
-   - **Edit Form URL** – open this to tweak wording or theme color (tip: use KČT Blue `#296fa0` with `#fdfaf3` background to match the site).
+   - **Edit Form URL** – open this to tweak wording or theme color (tip: use vintage pink `#8c4156` with `#fdf8f2` background to match the site).
    - **Responses Sheet URL** – Google Sheet where every submission lands automatically.
    - **Embed URL** – full `https://docs.google.com/forms/d/e/.../viewform?embedded=true` URL.
 

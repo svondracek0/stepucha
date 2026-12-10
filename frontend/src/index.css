@@ -1,58 +1,62 @@
 /* ==========================================================================
-   Design tokens – Minimalist Vintage Print (Paper White × Olive Hill × Terracotta)
+   Design tokens – Vintage Pink Canvas, Dominant Meadow Flowers & Grass Green
    See docs/frontend/design-system.md
    ========================================================================== */
 :root {
-  /* Surfaces – airy, high-whitespace vintage paper & alabaster */
-  --c-white: #ffffff;
-  --c-paper: #fdfaf3;
-  --c-cream: #f8f2e4;
-  --c-sand: #f1e7d0;
-  --c-sand-600: #d8ccb2;
+  /* Vintage pink canvas & soft translucent surfaces */
+  --c-bg-pink: #8c4156;
+  --c-bg-pink-deep: #703042;
+  --c-surface-veil: rgb(253 248 242 / 0.08);
+  --c-surface-veil-strong: rgb(253 248 242 / 0.15);
 
-  /* Ink & borders – warm espresso letterpress */
-  --c-ink: #1e1a14;
-  --c-ink-soft: #5f5547;
-  --c-ink-muted: #8a7e6d;
-  --c-border: #e4dac6;
-  --c-border-strong: #cabca1;
+  /* Light cream ink & hairlines on vintage pink */
+  --c-text-light: #fdf8f2;
+  --c-text-soft: #f7e9ed;
+  --c-text-muted: #ecd5dc;
+  --c-border: rgb(253 248 242 / 0.26);
+  --c-border-strong: rgb(196 224 156 / 0.58);
 
-  /* Illustration accents – Olive Hill, Terracotta Chapel & KČT Blue Trail */
-  --c-olive: #9a9b56;
-  --c-olive-dark: #646632;
-  --c-olive-tint: #f3f3e6;
-  --c-terracotta: #b85a3a;
-  --c-terracotta-dark: #8c3e24;
-  --c-terracotta-tint: #faeee9;
-  --c-umber: #5e3826;
-  --c-kct-blue: #296fa0;
-  --c-kct-blue-dark: #1d4e73;
-  --c-kct-blue-tint: #edf4f9;
-  --c-tdf-yellow: #f6c915;
-  --c-tdf-yellow-dark: #c99e00;
+  /* Grass green & floral accents */
+  --c-grass-green: #8eb463;
+  --c-grass-green-dark: #3f5c2a;
+  --c-grass-green-hover: #4d6f34;
+  --c-grass-green-bright: #d7ebb8;
+  --c-grass-green-tint: rgb(142 180 99 / 0.22);
+  --c-vintage-pink: #efaec0;
+  --c-vintage-pink-dark: #652639;
+  --c-vintage-pink-tint: #f8d5df;
+  --c-flower-cream: #fdf8f2;
+  --c-flower-blush: #f7cbd8;
+  --c-flower-rose: #e593ab;
+  --c-flower-pollen: #f0d27a;
 
-  /* Semantic aliases */
-  --c-moss: var(--c-olive);
-  --c-forest-700: var(--c-olive-dark);
-  --c-forest-900: var(--c-ink);
-  --c-sun-coral: var(--c-terracotta);
-  --c-sun-orange: var(--c-terracotta);
-  --c-sun-yellow: var(--c-olive);
-  --c-sun-magenta: var(--c-terracotta-dark);
+  /* Woodland tree bark & carved sign blaze */
+  --c-bark: #5d3f2e;
+  --c-bark-dark: #3d261a;
+  --c-bark-light: #78543e;
+  --c-bark-blaze: #9c7a5e;
 
-  /* Typography */
-  --f-script: 'Cormorant Garamond', 'Georgia', serif;
-  --f-display: 'Cormorant Garamond', 'Georgia', serif;
-  --f-lcd: 'JetBrains Mono', ui-monospace, monospace;
-  --f-body: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Compatibility aliases */
+  --c-white: #fdf8f2;
+  --c-paper: var(--c-bg-pink);
+  --c-cream: var(--c-bg-pink-deep);
+  --c-ink: var(--c-text-light);
+  --c-ink-soft: var(--c-text-soft);
+  --c-ink-muted: var(--c-text-muted);
 
-  --fs-xs: 0.75rem;
-  --fs-sm: 0.88rem;
-  --fs-base: 1.02rem;
-  --fs-lg: clamp(1.08rem, 1rem + 0.35vw, 1.22rem);
-  --fs-xl: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
-  --fs-2xl: clamp(2rem, 1.5rem + 2.2vw, 3rem);
-  --fs-hero: clamp(3.1rem, 2rem + 5.2vw, 5.6rem);
+  /* Louisville-inspired handwritten script typography (with Czech latin-ext) */
+  --f-script: 'Louisville Script', 'Courgette', 'Kalam', cursive;
+  --f-display: 'Louisville Script', 'Courgette', 'Kalam', cursive;
+  --f-body: 'Louisville Script', 'Kalam', cursive;
+  --f-lcd: 'Louisville Script', 'Kalam', cursive;
+
+  --fs-xs: 0.92rem;
+  --fs-sm: 1.02rem;
+  --fs-base: 1.14rem;
+  --fs-lg: clamp(1.2rem, 1.08rem + 0.4vw, 1.38rem);
+  --fs-xl: clamp(1.5rem, 1.28rem + 0.9vw, 1.95rem);
+  --fs-2xl: clamp(2.2rem, 1.7rem + 2.3vw, 3.25rem);
+  --fs-hero: clamp(3rem, 2.1rem + 4.8vw, 5.2rem);
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -63,21 +67,22 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4.5rem;
-  --section-py: clamp(4.5rem, 9vw, 7.5rem);
+  --section-py: clamp(4rem, 8vw, 6.5rem);
 
-  /* Minimalist print geometry */
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --shadow-print: 4px 4px 0 rgb(41 111 160 / 0.16);
-  --shadow-soft: 0 12px 32px -16px rgb(29 78 115 / 0.1);
-  --focus-ring: 0 0 0 2px var(--c-paper), 0 0 0 4px var(--c-kct-blue);
+  /* Organic invitation geometry */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-print: 0 6px 18px rgb(52 16 27 / 0.24);
+  --shadow-soft: 0 14px 34px -14px rgb(46 14 24 / 0.32);
+  --focus-ring: 0 0 0 2px var(--c-bg-pink), 0 0 0 4px var(--c-grass-green-bright);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  --tdf-bar-h: 36px;
-  --header-h: 64px;
+  --tdf-bar-h: 38px;
+  --header-h: 66px;
   --header-total-h: calc(var(--header-h) + var(--tdf-bar-h));
-  --container: 1060px;
+  --container: 960px;
 }
 
 /* ==========================================================================
@@ -100,22 +105,11 @@ body {
   min-height: 100svh;
   font-family: var(--f-body);
   font-size: var(--fs-base);
-  line-height: 1.65;
-  color: var(--c-ink);
-  background: var(--c-paper);
+  line-height: 1.68;
+  color: var(--c-text-light);
+  background: var(--c-bg-pink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-/* Subtle cotton print paper grain */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 h1,
@@ -124,8 +118,8 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 600;
-  line-height: 1.12;
+  font-weight: 400;
+  line-height: 1.2;
 }
 
 p {
@@ -157,8 +151,8 @@ textarea {
 }
 
 ::selection {
-  background: var(--c-kct-blue-tint);
-  color: var(--c-kct-blue-dark);
+  background: var(--c-grass-green-bright);
+  color: var(--c-grass-green-dark);
 }
 
 .visually-hidden {
@@ -171,52 +165,51 @@ textarea {
 }
 
 /* ==========================================================================
-   Layout & Minimalist Print Frame utilities
+   Open layout & botanical dividers (no boxy cards)
    ========================================================================== */
 .container {
   width: 100%;
   max-width: var(--container);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2.25rem);
+  padding-inline: clamp(1.35rem, 5vw, 3rem);
 }
 
 .section {
   position: relative;
+  z-index: 1;
   padding-block: var(--section-py);
-  background: var(--c-paper);
+  background: transparent;
 }
 
 .section--tinted {
-  background: var(--c-cream);
+  background: transparent;
 }
 
-/* Double-line screenprint registration border (KČT Blue outer + inner) */
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Open layout surface – kept transparent so content lives directly on vintage pink */
 .print-frame {
   position: relative;
-  background: var(--c-white);
-  border: 1.5px solid var(--c-kct-blue);
+  background: transparent;
+  border: 0;
 }
 
-.print-frame::before {
-  content: '';
-  position: absolute;
-  inset: 3px;
-  border: 1px solid rgb(41 111 160 / 0.42);
-  pointer-events: none;
-}
-
-/* Delicate double-rule divider in KČT blue */
+/* Delicate botanical double-rule divider in grass green & cream */
 .stripes,
 .print-rule {
   display: block;
   height: 5px;
-  border-top: 1.5px solid var(--c-kct-blue);
-  border-bottom: 1px solid rgb(41 111 160 / 0.45);
+  border-top: 1.5px solid var(--c-grass-green);
+  border-bottom: 1px solid rgb(253 248 242 / 0.36);
   background: transparent;
 }
 
 /* ==========================================================================
-   Buttons – Minimalist KČT blue style
+   Buttons – grass green & soft cream handwritten pills
    ========================================================================== */
 .btn {
   display: inline-flex;
@@ -224,14 +217,13 @@ textarea {
   justify-content: center;
   gap: var(--space-2);
   min-height: 46px;
-  padding: 0.75rem 1.5rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  padding: 0.65rem 1.65rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
   font-family: var(--f-body);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -243,16 +235,17 @@ textarea {
 }
 
 .btn--primary {
-  color: var(--c-white);
-  background: var(--c-kct-blue);
-  border-color: var(--c-kct-blue);
+  color: var(--c-text-light);
+  background: var(--c-grass-green-dark);
+  border-color: var(--c-grass-green-bright);
+  box-shadow: 0 6px 16px rgb(34 52 21 / 0.28);
 }
 
 .btn--primary:hover {
-  background: var(--c-kct-blue-dark);
-  border-color: var(--c-kct-blue-dark);
+  background: var(--c-grass-green-hover);
+  border-color: var(--c-text-light);
   transform: translateY(-1px);
-  box-shadow: 3px 3px 0 rgb(41 111 160 / 0.28);
+  box-shadow: 0 8px 20px rgb(34 52 21 / 0.36);
 }
 
 .btn--primary:active {
@@ -261,27 +254,27 @@ textarea {
 }
 
 .btn--ghost {
-  color: var(--c-kct-blue-dark);
-  border-color: var(--c-kct-blue);
-  background: var(--c-white);
+  color: var(--c-text-light);
+  border-color: rgb(253 248 242 / 0.62);
+  background: var(--c-surface-veil);
 }
 
 .btn--ghost:hover {
-  color: var(--c-kct-blue-dark);
-  border-color: var(--c-kct-blue-dark);
-  background: var(--c-kct-blue-tint);
+  color: var(--c-text-light);
+  border-color: var(--c-grass-green-bright);
+  background: var(--c-surface-veil-strong);
 }
 
 .btn--dark {
-  color: var(--c-white);
-  background: var(--c-kct-blue);
-  border-color: var(--c-kct-blue);
+  color: var(--c-text-light);
+  background: var(--c-grass-green-dark);
+  border-color: var(--c-grass-green-bright);
 }
 
 .btn--dark:hover {
-  color: var(--c-white);
-  background: var(--c-kct-blue-dark);
-  border-color: var(--c-kct-blue-dark);
+  color: var(--c-text-light);
+  background: var(--c-grass-green-hover);
+  border-color: var(--c-text-light);
 }
 
 /* ==========================================================================

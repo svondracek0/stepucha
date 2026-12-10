@@ -1,6 +1,6 @@
 .footer {
-  color: var(--c-ink);
-  background: var(--c-paper);
+  color: var(--c-text-light);
+  background: transparent;
 }
 
 .footer__inner {
@@ -12,27 +12,25 @@
 }
 
 .footer__meta {
-  font-family: var(--f-body);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--c-ink-soft);
+  font-family: var(--f-display);
+  font-size: var(--fs-lg);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--c-text-soft);
 }
 
 .footer__top-link {
   margin-top: var(--space-2);
-  padding: 0.45rem 1.1rem;
-  border: 1px solid var(--c-kct-blue);
-  border-radius: var(--radius-sm);
+  padding: 0.48rem 1.35rem;
+  border: 1.5px solid rgb(253 248 242 / 0.55);
+  border-radius: var(--radius-pill);
   font-family: var(--f-body);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-decoration: none;
-  color: var(--c-kct-blue-dark);
-  background: var(--c-white);
+  color: var(--c-text-light);
+  background: var(--c-surface-veil);
   transition:
     color 0.2s,
     background-color 0.2s,
@@ -40,7 +38,7 @@
 }
 
 .footer__top-link:hover {
-  color: var(--c-white);
-  background: var(--c-kct-blue);
-  border-color: var(--c-kct-blue);
+  color: var(--c-text-light);
+  background: var(--c-grass-green-dark);
+  border-color: var(--c-grass-green-bright);
 }
