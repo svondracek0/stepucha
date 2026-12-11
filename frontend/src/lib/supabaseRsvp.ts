@@ -86,8 +86,13 @@ export type RsvpFormValues = {
   website: string;
 };
 
+export type RsvpTableName = 'rsvp_responses_dev' | 'rsvp_responses_prod';
+
+export function getRsvpTableName(appEnv: AppEnv): RsvpTableName {
+  return appEnv === 'dev' ? 'rsvp_responses_dev' : 'rsvp_responses_prod';
+}
+
 export type RsvpInsertRow = {
-  environment: AppEnv;
   attending: boolean;
   full_name: string;
   contact: string;
@@ -168,7 +173,7 @@ export function validateRsvpForm(values: RsvpFormValues): RsvpFieldErrors {
   return errors;
 }
 
-export function buildRsvpPayload(values: RsvpFormValues, environment: AppEnv): RsvpInsertRow {
+export function buildRsvpPayload(values: RsvpFormValues): RsvpInsertRow {
   const trimOrNull = (value: string, maxLen: number): string | null => {
     const trimmed = value.trim();
     return trimmed ? trimmed.slice(0, maxLen) : null;
@@ -176,7 +181,6 @@ export function buildRsvpPayload(values: RsvpFormValues, environment: AppEnv): R
 
   if (!values.attending) {
     return {
-      environment,
       attending: false,
       full_name: values.fullName.trim().slice(0, 200),
       contact: values.contact.trim().slice(0, 200),
@@ -194,7 +198,6 @@ export function buildRsvpPayload(values: RsvpFormValues, environment: AppEnv): R
   const parsedGuests = Number.parseInt(values.guestsCount.trim(), 10);
 
   return {
-    environment,
     attending: true,
     full_name: values.fullName.trim().slice(0, 200),
     contact: values.contact.trim().slice(0, 200),
@@ -227,7 +230,8 @@ export async function submitRsvpToSupabase(
     );
   }
 
-  const payload = buildRsvpPayload(values, config.appEnv);
+  const tableName = getRsvpTableName(config.appEnv);
+  const payload = buildRsvpPayload(values);
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     apikey: anonKey,
@@ -245,7 +249,7 @@ export async function submitRsvpToSupabase(
 
   try {
     const fetchFn = config.fetchImpl ?? fetch;
-    const response = await fetchFn(`${url}/rest/v1/rsvp_responses`, {
+    const response = await fetchFn(`${url}/rest/v1/${tableName}`, {
       method: 'POST',
       headers,
       body: JSON.stringify(payload),

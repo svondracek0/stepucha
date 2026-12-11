@@ -1,62 +1,70 @@
 /* ==========================================================================
-   Design tokens – Light Vintage Blush Canvas, Realistic Trees & Instax Prints
+   Design tokens – Vintage Linen Scrapbook, Typewriter & Pressed Botanicals
    See docs/frontend/design-system.md
    ========================================================================== */
 :root {
-  /* Light vintage blush-pink canvas & soft translucent surfaces */
-  --c-bg-pink: #f1dce2;
-  --c-bg-pink-deep: #e7c9d2;
-  --c-surface-veil: rgb(255 251 249 / 0.52);
-  --c-surface-veil-strong: rgb(255 251 249 / 0.8);
+  /* Warm vintage linen-parchment canvas & soft translucent paper surfaces */
+  --c-bg-pink: #f2ebe1;
+  --c-bg-pink-deep: #e6dacb;
+  --c-surface-veil: rgb(255 252 246 / 0.58);
+  --c-surface-veil-strong: rgb(255 252 246 / 0.86);
 
-  /* Deep warm plum ink & hairlines on light vintage pink */
-  --c-ink: #3c212a;
-  --c-ink-soft: #593742;
-  --c-ink-muted: #76505c;
-  --c-text-on-dark: #fdf9f5;
-  --c-border: rgb(60 33 42 / 0.16);
-  --c-border-strong: rgb(72 104 47 / 0.42);
+  /* Deep espresso-charcoal ink & warm scrapbook hairlines */
+  --c-ink: #2f241e;
+  --c-ink-soft: #52433a;
+  --c-ink-muted: #756459;
+  --c-text-on-dark: #fdfaf5;
+  --c-border: rgb(74 56 45 / 0.18);
+  --c-border-strong: rgb(146 96 66 / 0.42);
 
-  /* Instax instant-film frame paper */
-  --c-instax-paper: #fdfcf9;
-  --c-instax-paper-shade: #f4f1ea;
-  --c-instax-edge: rgb(60 33 42 / 0.11);
+  /* Kraft highlighter tape, scotch tape & Instax instant-film paper */
+  --c-tape-warm: #e2c2a3;
+  --c-tape-kraft: #cfb08d;
+  --c-tape-terracotta: #b54a36;
+  --c-scotch-tape: rgb(255 252 242 / 0.58);
+  --c-instax-paper: #fdfcf8;
+  --c-instax-paper-shade: #f4efe6;
+  --c-instax-edge: rgb(47 36 30 / 0.12);
 
-  /* Grass green & floral accents */
-  --c-grass-green: #698f44;
-  --c-grass-green-dark: #385525;
-  --c-grass-green-hover: #476a30;
-  --c-grass-green-bright: #b6d48e;
-  --c-grass-green-tint: rgb(105 143 68 / 0.16);
-  --c-vintage-pink: #dfa3b5;
-  --c-vintage-pink-dark: #7a3c4f;
-  --c-vintage-pink-tint: #f8e8ed;
-  --c-flower-cream: #fffcf8;
-  --c-flower-blush: #f7cbd8;
-  --c-flower-rose: #d988a0;
-  --c-flower-pollen: #e5be58;
+  /* Pressed botanical olive, woodland moss & unified vintage pink accents */
+  --c-grass-green: #74844c;
+  --c-grass-green-dark: #4a5a2c;
+  --c-grass-green-hover: #5b6d38;
+  --c-grass-green-bright: #c5cfa4;
+  --c-grass-green-tint: rgb(116 132 76 / 0.16);
+  --c-vintage-pink: #cfa0a6;
+  --c-vintage-pink-soft: #e8cbd0;
+  --c-vintage-pink-dark: #a35a67;
+  --c-vintage-pink-hover: #8f4a57;
+  --c-vintage-pink-tint: #f4e2e5;
+  --c-trail-blue: #2f65ad;
+  --c-burgundy: #751b22;
+  --c-flower-cream: #fdf8ee;
+  --c-flower-blush: #ecc8b6;
+  --c-flower-rose: #b94e3c;
+  --c-flower-pollen: #d9ac4b;
 
   /* Compatibility aliases */
-  --c-white: #fffcf8;
+  --c-white: #fdfcf8;
   --c-paper: var(--c-bg-pink);
   --c-cream: var(--c-bg-pink-deep);
   --c-text-light: var(--c-text-on-dark);
   --c-text-soft: var(--c-ink-soft);
   --c-text-muted: var(--c-ink-muted);
 
-  /* Louisville-inspired handwritten script typography (with Czech latin-ext) */
-  --f-script: 'Louisville Script', 'Courgette', 'Kalam', cursive;
-  --f-display: 'Louisville Script', 'Courgette', 'Kalam', cursive;
-  --f-body: 'Louisville Script', 'Kalam', cursive;
-  --f-lcd: 'Louisville Script', 'Kalam', cursive;
+  /* Flowing wedding script titles paired with warm handwritten body (Czech latin-ext) */
+  --f-script: 'Dancing Script', cursive;
+  --f-display: 'Dancing Script', cursive;
+  --f-body: 'Shadows Into Light Two', cursive;
+  --f-lcd: 'Shadows Into Light Two', cursive;
 
-  --fs-xs: 0.92rem;
-  --fs-sm: 1.02rem;
-  --fs-base: 1.14rem;
-  --fs-lg: clamp(1.2rem, 1.08rem + 0.4vw, 1.38rem);
-  --fs-xl: clamp(1.5rem, 1.28rem + 0.9vw, 1.95rem);
-  --fs-2xl: clamp(2.2rem, 1.7rem + 2.3vw, 3.25rem);
-  --fs-hero: clamp(3rem, 2.1rem + 4.8vw, 5.2rem);
+  --fs-xs: 0.9rem;
+  --fs-sm: 1rem;
+  --fs-base: 1.12rem;
+  --fs-lg: clamp(1.16rem, 1.08rem + 0.3vw, 1.3rem);
+  --fs-xl: clamp(2.15rem, 1.8rem + 1.3vw, 2.85rem);
+  --fs-2xl: clamp(2.75rem, 2.15rem + 2.4vw, 3.95rem);
+  --fs-hero: clamp(3.6rem, 2.5rem + 5.1vw, 5.5rem);
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -67,22 +75,22 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4.5rem;
-  --section-py: clamp(4rem, 8vw, 6.5rem);
+  --section-py: clamp(3.75rem, 7vw, 6rem);
 
-  /* Organic invitation geometry */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
-  --radius-pill: 999px;
-  --shadow-print: 0 6px 18px rgb(60 33 42 / 0.14);
-  --shadow-soft: 0 14px 34px -14px rgb(60 33 42 / 0.18);
-  --focus-ring: 0 0 0 2px var(--c-bg-pink), 0 0 0 4px var(--c-grass-green-dark);
+  /* Analog scrapbook paper geometry */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-pill: 3px;
+  --shadow-print: 0 4px 14px rgb(47 36 30 / 0.12);
+  --shadow-soft: 0 14px 32px -14px rgb(47 36 30 / 0.2);
+  --focus-ring: 0 0 0 2px var(--c-bg-pink), 0 0 0 4px var(--c-vintage-pink-dark);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  --tdf-bar-h: 38px;
-  --header-h: 66px;
+  --tdf-bar-h: 36px;
+  --header-h: 64px;
   --header-total-h: calc(var(--header-h) + var(--tdf-bar-h));
-  --container: 960px;
+  --container: 980px;
 }
 
 /* ==========================================================================
@@ -105,9 +113,22 @@ body {
   min-height: 100svh;
   font-family: var(--f-body);
   font-size: var(--fs-base);
-  line-height: 1.68;
+  line-height: 1.72;
   color: var(--c-ink);
   background: var(--c-bg-pink);
+  background-image:
+    /* Delicate folded-booklet crease down the center like vintage stationery */
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 48.5%,
+      rgb(122 98 78 / 0.055) 49.8%,
+      rgb(255 253 248 / 0.28) 50.2%,
+      transparent 51.5%,
+      transparent 100%
+    ),
+    radial-gradient(circle at 20% 18%, rgb(255 251 244 / 0.45) 0%, transparent 48%),
+    radial-gradient(circle at 82% 72%, rgb(224 202 182 / 0.26) 0%, transparent 52%);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -119,7 +140,7 @@ h4 {
   margin: 0;
   font-family: var(--f-display);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 p {
@@ -151,8 +172,8 @@ textarea {
 }
 
 ::selection {
-  background: var(--c-grass-green-dark);
-  color: var(--c-text-on-dark);
+  background: var(--c-tape-warm);
+  color: var(--c-ink);
 }
 
 .visually-hidden {
@@ -165,7 +186,7 @@ textarea {
 }
 
 /* ==========================================================================
-   Open layout & botanical dividers (no boxy cards)
+   Open scrapbook layout & delicate dividers
    ========================================================================== */
 .container {
   width: 100%;
@@ -191,39 +212,54 @@ main,
   z-index: 1;
 }
 
-/* Open layout surface – kept transparent so content lives directly on vintage pink */
+/* Open layout surface – kept transparent so content lives directly on vintage linen */
 .print-frame {
   position: relative;
   background: transparent;
   border: 0;
 }
 
-/* Delicate botanical double-rule divider in grass green & soft rose */
+/* Delicate botanical/kraft double-rule divider */
 .stripes,
 .print-rule {
   display: block;
   height: 5px;
-  border-top: 1.5px solid var(--c-grass-green);
-  border-bottom: 1px solid rgb(60 33 42 / 0.15);
+  border-top: 1px solid var(--c-border-strong);
+  border-bottom: 1px solid rgb(116 132 76 / 0.32);
   background: transparent;
 }
 
+/* Kraft highlighter strip utility (like taped date/label strips in scrapbook templates) */
+.tape-tag {
+  display: inline-block;
+  padding: 0.22rem 0.72rem;
+  background: var(--c-tape-warm);
+  color: var(--c-ink);
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgb(47 36 30 / 0.08);
+}
+
 /* ==========================================================================
-   Buttons – grass green & soft cream handwritten pills
+   Buttons – unified vintage pink invitation tags
    ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 46px;
-  padding: 0.65rem 1.65rem;
-  border: 1.5px solid transparent;
-  border-radius: var(--radius-pill);
+  min-height: 44px;
+  padding: 0.62rem 1.55rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   font-family: var(--f-body);
-  font-size: var(--fs-base);
+  font-size: var(--fs-sm);
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -234,47 +270,40 @@ main,
     color 0.2s;
 }
 
-.btn--primary {
+.btn--primary,
+.btn--dark {
   color: var(--c-text-on-dark);
-  background: var(--c-grass-green-dark);
-  border-color: var(--c-grass-green-dark);
-  box-shadow: 0 6px 16px rgb(56 85 37 / 0.22);
+  background: var(--c-vintage-pink-dark);
+  border-color: var(--c-vintage-pink-dark);
+  box-shadow: 0 5px 14px rgb(143 74 87 / 0.22);
 }
 
-.btn--primary:hover {
-  background: var(--c-grass-green-hover);
-  border-color: var(--c-grass-green-hover);
+.btn--primary:hover,
+.btn--dark:hover {
+  color: var(--c-text-on-dark);
+  background: var(--c-vintage-pink-hover);
+  border-color: var(--c-vintage-pink-hover);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgb(56 85 37 / 0.28);
+  box-shadow: 0 7px 18px rgb(143 74 87 / 0.3);
 }
 
-.btn--primary:active {
+.btn--primary:active,
+.btn--dark:active {
   transform: translateY(0);
   box-shadow: none;
 }
 
 .btn--ghost {
   color: var(--c-ink);
-  border-color: rgb(56 85 37 / 0.42);
-  background: var(--c-surface-veil);
+  border-color: var(--c-vintage-pink);
+  background: var(--c-vintage-pink-soft);
 }
 
 .btn--ghost:hover {
-  color: var(--c-grass-green-dark);
-  border-color: var(--c-grass-green-dark);
-  background: var(--c-surface-veil-strong);
-}
-
-.btn--dark {
-  color: var(--c-text-on-dark);
-  background: var(--c-grass-green-dark);
-  border-color: var(--c-grass-green-dark);
-}
-
-.btn--dark:hover {
-  color: var(--c-text-on-dark);
-  background: var(--c-grass-green-hover);
-  border-color: var(--c-grass-green-hover);
+  color: var(--c-ink);
+  border-color: var(--c-vintage-pink-dark);
+  background: var(--c-vintage-pink);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
@@ -282,7 +311,7 @@ main,
    ========================================================================== */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(18px);
   transition:
     opacity 0.65s ease var(--reveal-delay, 0ms),
     transform 0.75s var(--ease-out) var(--reveal-delay, 0ms);

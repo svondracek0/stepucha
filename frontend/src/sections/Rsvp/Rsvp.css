@@ -57,10 +57,12 @@
 
 .rsvp__label,
 .rsvp__legend {
-  font-family: var(--f-display);
-  font-size: var(--fs-lg);
-  font-weight: 400;
-  line-height: 1.3;
+  font-family: var(--f-body);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
   color: var(--c-ink);
   padding: 0;
 }
@@ -77,7 +79,7 @@
 }
 
 .rsvp__req {
-  color: var(--c-grass-green-dark);
+  color: var(--c-vintage-pink-dark);
   font-weight: 700;
 }
 
@@ -114,7 +116,7 @@
 .rsvp__input:focus,
 .rsvp__textarea:focus {
   outline: none;
-  border-color: var(--c-grass-green-dark);
+  border-color: var(--c-vintage-pink-dark);
   box-shadow: var(--focus-ring);
 }
 
@@ -174,7 +176,7 @@
 }
 
 .rsvp__choice:hover {
-  border-color: var(--c-grass-green);
+  border-color: var(--c-vintage-pink);
   background: var(--c-surface-veil-strong);
 }
 
@@ -183,10 +185,10 @@
 }
 
 .rsvp__choice.is-selected {
-  border-color: var(--c-grass-green-dark);
+  border-color: var(--c-vintage-pink-dark);
   background: var(--c-instax-paper);
   color: var(--c-ink);
-  box-shadow: 0 3px 10px -4px rgb(56 85 37 / 0.28);
+  box-shadow: 0 3px 10px -4px rgb(163 90 103 / 0.28);
 }
 
 .rsvp__choice--pill {
@@ -197,7 +199,8 @@
 }
 
 .rsvp__choice--pill.is-selected {
-  background: var(--c-grass-green-dark);
+  background: var(--c-vintage-pink-dark);
+  border-color: var(--c-vintage-pink-dark);
   color: var(--c-text-on-dark);
 }
 
@@ -220,7 +223,7 @@
   height: 18px;
   flex-shrink: 0;
   margin: 0;
-  accent-color: var(--c-grass-green-dark);
+  accent-color: var(--c-vintage-pink-dark);
   cursor: pointer;
 }
 

@@ -205,7 +205,7 @@ export function Rsvp() {
             <div className="rsvp__row">
               <div className="rsvp__field">
                 <label className="rsvp__label" htmlFor="rsvp-full-name">
-                  Jméno a příjmení <span className="rsvp__req" aria-hidden="true">*</span>
+                  Jméno a příjmení&nbsp;<span className="rsvp__req" aria-hidden="true">*</span>
                 </label>
                 <p id="rsvp-full-name-help" className="rsvp__help">
                   Pokud vyplňujete za pár nebo rodinu, můžete uvést i jména doprovodu.
@@ -235,7 +235,7 @@ export function Rsvp() {
 
               <div className="rsvp__field">
                 <label className="rsvp__label" htmlFor="rsvp-contact">
-                  Telefon (WhatsApp) a/nebo e-mail <span className="rsvp__req" aria-hidden="true">*</span>
+                  Telefon (WhatsApp) a/nebo e-mail&nbsp;<span className="rsvp__req" aria-hidden="true">*</span>
                 </label>
                 <p id="rsvp-contact-help" className="rsvp__help">
                   Pro WhatsApp skupinu a důležité organizační novinky před svatbou.
@@ -269,7 +269,7 @@ export function Rsvp() {
                 {/* Number of additional guests */}
                 <div className="rsvp__field rsvp__field--compact">
                   <label className="rsvp__label" htmlFor="rsvp-guests-count">
-                    Počet hostů, které berete s sebou <span className="rsvp__req" aria-hidden="true">*</span>
+                    Počet hostů, které berete s sebou&nbsp;<span className="rsvp__req" aria-hidden="true">*</span>
                   </label>
                   <p id="rsvp-guests-count-help" className="rsvp__help">
                     Kolik dalších osob dorazí s Vámi (partner/ka, děti apod.)? Zadejte 0, pokud přijedete sami.
@@ -349,7 +349,7 @@ export function Rsvp() {
                   aria-describedby={fieldErrors.accommodation ? 'rsvp-accommodation-error' : undefined}
                 >
                   <legend className="rsvp__legend">
-                    Ubytování na Jalovci nebo vlastní? <span className="rsvp__req" aria-hidden="true">*</span>
+                    Ubytování na Jalovci nebo vlastní?&nbsp;<span className="rsvp__req" aria-hidden="true">*</span>
                   </legend>
                   <p className="rsvp__help">
                     Přímo v areálu jsou chatky s povlečenými lůžkovinami i louka pro vlastní stany a obytňáky.

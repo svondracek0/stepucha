@@ -1,7 +1,7 @@
 .tdf-bar {
   border-bottom: 1px solid var(--c-border);
   color: var(--c-ink-soft);
-  background: rgb(231 201 210 / 0.62);
+  background: rgb(230 218 203 / 0.72);
 }
 
 .tdf-bar__inner {
@@ -26,10 +26,11 @@
 }
 
 .tdf-bar__label {
-  font-family: var(--f-display);
-  font-size: 1.04rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   line-height: 1;
   color: var(--c-ink-soft);
 }
@@ -38,13 +39,13 @@
   display: inline-flex;
   align-items: baseline;
   gap: 0.26rem;
-  padding: 0.14rem 0.7rem;
-  border-radius: var(--radius-pill);
+  padding: 0.14rem 0.65rem;
+  border-radius: var(--radius-sm);
   font-family: var(--f-lcd);
   font-size: var(--fs-xs);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   border: 1px solid var(--c-border);
   color: var(--c-ink);
   background: var(--c-surface-veil);

@@ -29,12 +29,12 @@ test('page uses a light vintage blush-pink background with high-contrast dark pl
   assert.doesNotMatch(globalStyles, /body::after/);
 });
 
-test('typography uses Louisville-inspired handwritten script fonts for headings and body', () => {
+test('typography pairs Dancing Script titles with Shadows Into Light Two body copy', () => {
   const rootRule = rule(':root');
-  assert.match(rootRule, /--f-display:[^;]*Louisville Script[^;]*Courgette/);
-  assert.match(rootRule, /--f-body:[^;]*Louisville Script[^;]*Kalam/);
-  assert.match(indexHtml, /family=Courgette/);
-  assert.match(indexHtml, /family=Kalam/);
+  assert.match(rootRule, /--f-display:[^;]*Dancing Script/);
+  assert.match(rootRule, /--f-body:[^;]*Shadows Into Light Two/);
+  assert.match(indexHtml, /family=Dancing\+Script/);
+  assert.match(indexHtml, /family=Shadows\+Into\+Light\+Two/);
 });
 
 test('sections and frames stay open on the pink background without white card boxes', () => {
@@ -43,24 +43,25 @@ test('sections and frames stay open on the pink background without white card bo
   assert.match(rule('.print-frame'), /background:\s*transparent/);
 });
 
-test('the app renders realistic photographic side tree trunks stamped with the unmirrored favicon sign', () => {
+test('the app renders the custom unmirrored stepucha_tree.png on both sides', () => {
   assert.equal(
-    existsSync(new URL('assets/tree-left.webp', sourceDir)),
+    existsSync(new URL('assets/stepucha_tree.png', sourceDir)),
     true,
-    'Expected src/assets/tree-left.webp to exist',
-  );
-  assert.equal(
-    existsSync(new URL('assets/tree-right.webp', sourceDir)),
-    true,
-    'Expected src/assets/tree-right.webp to exist',
+    'Expected src/assets/stepucha_tree.png to exist',
   );
   assert.match(app, /<FloralBackground\s*\/>/);
-  assert.match(floralComponent, /tree-left\.webp/);
-  assert.match(floralComponent, /tree-right\.webp/);
+  assert.match(floralComponent, /stepucha_tree\.png/);
   assert.match(floralComponent, /floral-background__trunk/);
-  assert.match(floralComponent, /sign-logo\.webp/);
-  assert.match(floralComponent, /floral-background__sign/);
   assert.match(floralComponent, /floral-background__ivy/);
   assert.doesNotMatch(floralStyles, /scaleX\(-1\)/);
   assert.doesNotMatch(floralStyles, /display:\s*none/);
+});
+
+test('all button variants share the unified vintage pink palette without green or red mixes', () => {
+  const primaryAndDark = rule('.btn--primary,\n.btn--dark');
+  const ghost = rule('.btn--ghost');
+  assert.match(primaryAndDark, /background:\s*var\(--c-vintage-pink-dark\)/);
+  assert.doesNotMatch(primaryAndDark, /--c-grass-green|--c-burgundy/);
+  assert.match(ghost, /background:\s*var\(--c-vintage-pink-soft\)/);
+  assert.match(ghost, /border-color:\s*var\(--c-vintage-pink\)/);
 });

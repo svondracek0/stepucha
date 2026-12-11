@@ -25,8 +25,10 @@ test('RSVP section renders a native Czech form backed by Supabase instead of a G
   assert.doesNotMatch(rsvpComponent, /googleFormUrl/);
 });
 
-test('Supabase client uses INSERT-only Prefer: return=minimal and never references SUPABASE_PASSWORD', () => {
-  assert.match(rsvpClient, /\/rest\/v1\/rsvp_responses/);
+test('Supabase client routes dev/prod to dedicated tables, uses INSERT-only Prefer: return=minimal, and never references SUPABASE_PASSWORD', () => {
+  assert.match(rsvpClient, /rsvp_responses_dev/);
+  assert.match(rsvpClient, /rsvp_responses_prod/);
+  assert.match(rsvpClient, /\/rest\/v1\/\$\{tableName\}/);
   assert.match(rsvpClient, /Prefer:\s*'return=minimal'/);
   assert.match(rsvpClient, /apikey:\s*anonKey/);
   assert.doesNotMatch(rsvpClient, /SUPABASE_PASSWORD/);
@@ -34,12 +36,14 @@ test('Supabase client uses INSERT-only Prefer: return=minimal and never referenc
   assert.match(envConfig, /https:\/\/dlexwyhyiruppuqwisky\.supabase\.co/);
 });
 
-test('SQL migration creates public.rsvp_responses with INSERT-only Row Level Security', () => {
+test('SQL migration creates public.rsvp_responses_dev and public.rsvp_responses_prod with INSERT-only Row Level Security', () => {
   assert.equal(existsSync(migrationUrl), true);
-  assert.match(migrationSql, /create table if not exists public\.rsvp_responses/i);
-  assert.match(migrationSql, /enable row level security/i);
-  assert.match(migrationSql, /revoke all on table public\.rsvp_responses from anon, authenticated/i);
-  assert.match(migrationSql, /grant insert on table public\.rsvp_responses to anon, authenticated/i);
+  for (const table of ['rsvp_responses_dev', 'rsvp_responses_prod']) {
+    assert.match(migrationSql, new RegExp(`create table if not exists public\\.${table}`, 'i'));
+    assert.match(migrationSql, new RegExp(`alter table public\\.${table} enable row level security`, 'i'));
+    assert.match(migrationSql, new RegExp(`revoke all on table public\\.${table} from anon, authenticated`, 'i'));
+    assert.match(migrationSql, new RegExp(`grant insert on table public\\.${table} to anon, authenticated`, 'i'));
+  }
   assert.match(migrationSql, /for insert/i);
   assert.doesNotMatch(migrationSql, /for select\s+to\s+anon/i);
 });

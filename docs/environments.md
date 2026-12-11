@@ -24,7 +24,8 @@ All frontend env vars are read in one place: [`frontend/src/config/env.ts`](../f
 | Variable | Required | Dev (Preview) | Prod (Production) | Purpose |
 | -------- | -------- | ------------- | ----------------- | ------- |
 | `VITE_APP_ENV` | Optional | `dev` | `prod` | Explicit environment flag. Auto-detected from Vercel's `VERCEL_ENV` (`preview` → `dev`, `production` → `prod`) or Vite `mode` when omitted. |
-| `VITE_RSVP_GOOGLE_FORM_URL` | Optional | Test Google Form URL | Live Google Form URL | Overrides `rsvp.googleFormUrl` in `wedding.ts` so dev tests do not pollute the real guest RSVP sheet. |
+| `VITE_SUPABASE_URL` | Optional | `https://dlexwyhyiruppuqwisky.supabase.co` | `https://dlexwyhyiruppuqwisky.supabase.co` | Public Supabase project URL (defaults to Stepucha's Supabase project when omitted). |
+| `VITE_SUPABASE_ANON_KEY` | Yes (for RSVP) | Supabase Publishable/Anon key | Supabase Publishable/Anon key | Public browser key paired with INSERT-only RLS on `public.rsvp_responses_dev` (dev) and `public.rsvp_responses_prod` (prod). |
 
 ### Dev-only safeguards (automatic in `vite.config.ts`)
 
@@ -47,9 +48,8 @@ When the resolved environment is `dev`:
    - `VITE_APP_ENV`:
      - **Production**: `prod`
      - **Preview** (or branch `develop`): `dev`
-   - `VITE_RSVP_GOOGLE_FORM_URL`:
-     - **Production**: live wedding Google Form `/viewform?embedded=true` URL
-     - **Preview** (or branch `develop`): separate test Google Form URL (so test submissions never land in the real RSVP sheet)
+   - `VITE_SUPABASE_URL`: `https://dlexwyhyiruppuqwisky.supabase.co`
+   - `VITE_SUPABASE_ANON_KEY`: your Supabase Publishable / Anon key (safe for browser use with INSERT-only RLS; never store `SUPABASE_PASSWORD` in `VITE_*` variables)
 4. **Optional GitHub branch protection** (*GitHub Repo Settings → Branches*):
    - Protect `main` so changes must go through a PR from `develop` and pass the `Frontend (lint, typecheck, dev & prod build)` CI check.
 

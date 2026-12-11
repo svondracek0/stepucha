@@ -11,6 +11,8 @@ src/
 │   └── env.ts            # Typed dev/prod environment config (VITE_APP_ENV, etc.)
 ├── content/
 │   └── wedding.ts        # ALL wedding data (names, date, venue, practical info, RSVP, nav)
+├── lib/
+│   └── supabaseRsvp.ts   # Typed RSVP validation & Supabase REST client (INSERT-only RLS)
 ├── hooks/
 │   ├── useCountdown.ts       # Live countdown to wedding dateISO
 │   └── useRevealOnScroll.ts  # Adds .is-visible to [data-reveal] elements
@@ -24,10 +26,10 @@ src/
 ├── sections/             # Page sections, composed in App.tsx (open layout on pink)
 │   ├── Hero/             # Couple names, main couple photo (main.jpeg), date, venue, CTAs
 │   ├── Venue/            # Location name, address, Google Maps link
-│   ├── PracticalInfo/    # Vertical list of 5 wedding topics with side-embedded photos
-│   ├── Rsvp/             # Embedded Google Form (with external fallback link)
+│   ├── PracticalInfo/    # Vertical list of 5 wedding topics with Instax-framed side photos
+│   ├── Rsvp/             # Native Czech RSVP form submitting to Supabase
 │   └── Footer/           # Date, venue name, back-to-top link
-└── assets/               # Images (main.jpeg, sign-logo.webp, practical/*.{jpg,jpeg}), fonts
+└── assets/               # Images (main.jpeg, sign-logo.webp, tree-*.webp, practical/*.{jpg,jpeg})
 ```
 
 Each component/section folder contains `<Name>.tsx` + `<Name>.css`.
@@ -40,7 +42,7 @@ Each component/section folder contains `<Name>.tsx` + `<Name>.css`.
 2. `Hero` – couple names (`<h1>`), main portrait (`main.jpeg`), date, venue name, CTAs
 3. `Venue` – location name, address, Google Maps link
 4. `PracticalInfo` – ordered list (`<ol>`) of five wedding-day topics with matching side photos from `assets/practical/` (gracefully omitted when a topic has no photo yet)
-5. `Rsvp` – embedded Google Form (with external fallback link)
+5. `Rsvp` – native Czech RSVP form submitting to Supabase `public.rsvp_responses_dev` (dev) / `public.rsvp_responses_prod` (prod)
 6. `Footer`
 
 Section `id`s are the navigation anchors – keep them stable.

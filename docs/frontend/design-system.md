@@ -1,13 +1,17 @@
-# Design System – Vintage Pink Canvas, Dominant Flowers & Louisville Script
+# Design System – Vintage Linen Scrapbook, Typewriter & Pressed Botanicals
 
-The wedding site uses a rich dusty **vintage pink** main canvas (`--c-bg-pink`)
-paired with **warm cream light text** (`--c-text-light`) and **grass green**
-botanical accents. Content flows openly on the pink background without boxy
-white cards, separated only by delicate grass-green and cream hairlines.
-Prominent climbing floral garlands (`FloralBackground`) frame both sides of the
-viewport, and handwritten script typography inspired by **Louisville Script**
-(`Courgette` + `Kalam` with full Czech `latin-ext` support) sets a warm,
-personal invitation tone.
+The wedding site uses a warm **vintage linen-parchment** paper canvas
+(`--c-bg-pink: #f2ebe1`) with a subtle folded-booklet center crease, paired with
+**deep espresso-charcoal ink** (`--c-ink: #2f241e`), **warm kraft highlighter
+tape strips** (`--c-tape-warm`), **unified vintage pink** interactive buttons
+and accents (`--c-vintage-pink-dark: #a35a67` / `--c-vintage-pink-soft: #e8cbd0`),
+and **pressed olive** botanical accents. Content flows openly on the paper
+without boxy cards. Custom ivy-wrapped oak tree trunks with the painted
+`B + Š = ♡` trail marker (`stepucha_tree.png` in `FloralBackground`) frame both
+sides of the viewport, photos sit in taped **Polaroid / Instax** paper frames
+tucked with real pressed dried flowers and olive leaf sprigs, and typography
+pairs flowing wedding script titles (`Dancing Script`) with warm handwritten body
+copy (`Shadows Into Light Two`, full Czech `latin-ext` support).
 
 All tokens live in `frontend/src/index.css` under `:root`. **Never hard-code
 colours or fonts in component CSS – use the variables.**
@@ -16,56 +20,61 @@ colours or fonts in component CSS – use the variables.**
 
 | Token | Value | Use |
 | ----- | ----- | --- |
-| `--c-bg-pink` | `#8c4156` | Primary rich vintage-pink page background |
-| `--c-bg-pink-deep` | `#703042` | Deeper vintage-pink surface (scrolled header, mobile menu, overlays) |
-| `--c-surface-veil` | `rgb(253 248 242 / 0.08)` | Subtle translucent veil for ghost buttons and pills |
-| `--c-text-light` | `#fdf8f2` | Primary warm cream text & headings (WCAG AA on `--c-bg-pink`) |
-| `--c-text-soft` | `#f7e9ed` | Secondary body copy |
-| `--c-text-muted` | `#ecd5dc` | Subtle metadata and captions |
-| `--c-border` | `rgb(253 248 242 / 0.26)` | Soft cream hairline divider |
-| `--c-border-strong` | `rgb(196 224 156 / 0.58)` | Botanical grass-green section/item divider |
-| `--c-grass-green` | `#8eb463` | Botanical stems, leaves, and double-rule accents |
-| `--c-grass-green-dark` | `#3f5c2a` | High-contrast grass-green primary buttons & badges |
-| `--c-grass-green-bright` | `#d7ebb8` | Legible light grass-green eyebrows, links, and focus ring |
-| `--c-flower-cream` | `#fdf8f2` | Primary wild-rose petals |
-| `--c-flower-blush` | `#f7cbd8` | Inner blush-pink flower petals |
-| `--c-flower-pollen` | `#f0d27a` | Warm golden flower centers |
+| `--c-bg-pink` | `#f2ebe1` | Primary warm vintage linen-parchment page background |
+| `--c-bg-pink-deep` | `#e6dacb` | Warm toasted oat-linen surface (scrolled header, mobile menu, countdown bar) |
+| `--c-surface-veil` | `rgb(255 252 246 / 0.58)` | Translucent warm cream surface for form choices & tags |
+| `--c-ink` | `#2f241e` | Primary deep espresso-charcoal text & headings (WCAG AAA on `--c-bg-pink`) |
+| `--c-ink-soft` | `#52433a` | Secondary typewriter body copy |
+| `--c-ink-muted` | `#756459` | Subtle helper text and metadata |
+| `--c-text-on-dark` | `#fdfaf5` | Warm cream text on solid vintage pink buttons |
+| `--c-tape-warm` | `#e2c2a3` | Kraft-apricot highlighter tape strips behind eyebrows & dates |
+| `--c-tape-kraft` | `#cfb08d` | Deeper kraft tape border tone |
+| `--c-scotch-tape` | `rgb(255 252 242 / 0.58)` | Translucent matte scotch tape holding Polaroid/Instax prints |
+| `--c-vintage-pink` | `#cfa0a6` | Muted antique vintage pink borders & ghost button hover |
+| `--c-vintage-pink-soft` | `#e8cbd0` | Soft vintage pink surface for secondary/ghost buttons |
+| `--c-vintage-pink-dark` | `#a35a67` | Unified vintage pink for primary buttons, header CTA, mobile toggle, active pills & footer band |
+| `--c-vintage-pink-hover` | `#8f4a57` | Deeper vintage rose hover state for solid buttons |
+| `--c-vintage-pink-tint` | `#f4e2e5` | Delicate vintage pink alert & selection tint |
+| `--c-trail-blue` | `#2f65ad` | Czech KČT trail-sign blue (sampled from `stepucha_tree.png`) for rotating practical-info wheels |
+| `--c-grass-green` | `#74844c` | Pressed olive botanical accents & venue underline |
+| `--c-instax-paper` | `#fdfcf8` | Crisp warm-ivory Instax/Polaroid frame border & form inputs |
 
-## Typography (Louisville-inspired handwritten script, `latin-ext` / Czech diacritics)
+## Typography (Wedding Script × Handwritten Body, `latin-ext`)
 
 | Token | Font stack | Use |
 | ----- | ---------- | --- |
-| `--f-display` | `'Louisville Script', 'Courgette', 'Kalam', cursive` | Handwritten calligraphic headings, dates, and display accents |
-| `--f-script` | `'Louisville Script', 'Courgette', 'Kalam', cursive` | Header quote & romantic script details |
-| `--f-body` | `'Louisville Script', 'Kalam', cursive` | Handwritten body copy, navigation, and pill buttons |
-| `--f-lcd` | `'Louisville Script', 'Kalam', cursive` | Tabular countdown & item numbers harmonized with the script theme |
+| `--f-display` | `'Dancing Script', cursive` | Flowing calligraphic couple names, section headings & topic titles |
+| `--f-script` | `'Dancing Script', cursive` | Header quote & romantic script accents |
+| `--f-body` | `'Shadows Into Light Two', cursive` | Warm handwritten body copy, dates, navigation, kraft-tape tags & form labels |
+| `--f-lcd` | `'Shadows Into Light Two', cursive` | Countdown chrono & metadata |
 
-> **Typography convention:** Avoid `text-transform: uppercase` and wide
-> `letter-spacing` (`> 0.05em`), which break the natural cursive flow of
-> Louisville-style script fonts.
+> **Typography convention:** Keep script headings (`--f-display`, `--f-script`)
+> in natural casing with tight letter-spacing; reserve uppercase + wide tracking
+> strictly for metadata, eyebrows, and button tags (`--f-body`).
 
 ## Visual Components & Layout Conventions
 
-- **Open Cardless Layout** – `.section`, `.section--tinted`, and `.print-frame`
-  stay `background: transparent` with no white boxes; sections use generous
-  whitespace and botanical hairlines (`--c-border-strong`, `.stripes`).
-- **Tree Trunk & Ivy Side Borders (`FloralBackground`)** – woodland tree stems
-  (`--c-bark`, `--c-bark-dark`, `--c-bark-light`) frame both left and right edges,
-  stamped with the unmirrored `BARBUCHA / ŠTĚPISKO` KČT trail-sign favicon
-  (`sign-logo.webp` on a `--c-bark-blaze` carved patch) and wrapped with climbing
-  grass-green ivy vines and palmate leaves.
-- **SectionHeading Floret** – eyebrows pair `--c-grass-green-bright` text with a
-  small inline two-leaf + cream blossom SVG motif.
-- **CountdownBar** – tucked quietly at the top of the sticky vintage-pink header
-  using translucent cream/green accents rather than loud contrasting banners.
+- **Scrapbook Hero Spread (`Hero`)** – two-column desktop spread pairing a
+  tilted scotch-taped Polaroid collage (tucked with pressed dried cream/crimson
+  flowers, olive sprig, and a vintage note scrap) alongside monoline script
+  couple names, a hand-drawn looping arrow, and kraft-taped date/venue strips.
+- **Ruled Editorial Venue (`Venue`)** – script heading with an olive underline
+  beside clean horizontal terracotta-ruled typewriter metadata rows.
+- **Taped Instax Collages (`PracticalInfo`)** – side-embedded topic photos in
+  Instax Mini frames held by alternating matte scotch and terracotta tape strips
+  with curated pressed botanical accents (`botanical-cream.webp`,
+  `botanical-crimson.webp`, `botanical-leaf.webp`), topped by a smoothly
+  rotating trail-sign blue (`--c-trail-blue`) bicycle wheel icon per topic.
+- **Custom Tree Trunk & Ivy Side Borders (`FloralBackground`)** – renders the
+  custom unmirrored `stepucha_tree.png` (oak bark wrapped in ivy with the
+  painted `B + Š = ♡` Czech trail marker) along both viewport edges.
+- **Typewriter RSVP Reply Card (`Rsvp`)** – native Czech form styled on the
+  open linen canvas submitting to Supabase `public.rsvp_responses_dev` / `public.rsvp_responses_prod`.
 
-## Motion
+## Motion & Accessibility
 
-- Subtle and purposeful: reveal-on-scroll (`[data-reveal]`) and smooth hover lifts.
-- Everything is disabled under `prefers-reduced-motion: reduce`.
-
-## Accessibility
-
-- High-contrast warm cream ink (`#fdf8f2`, ~6.6:1 contrast) on rich vintage pink (`#8c4156`).
-- Decorative SVGs get `aria-hidden="true"` and `focusable="false"`; meaningful images get `alt`.
-- Visible focus ring: `--focus-ring` (`--c-grass-green-bright` halo).
+- Subtle reveal-on-scroll (`[data-reveal]`) and gentle hover lifts on buttons
+  and Instax frames; all disabled under `prefers-reduced-motion: reduce`.
+- High-contrast espresso ink (`#2f241e`, ~12.5:1 contrast) on `#f2ebe1`.
+- Decorative images and SVGs get `alt=""` / `aria-hidden="true"` and
+  `focusable="false"`; meaningful images get `alt`.
