@@ -52,11 +52,20 @@
   width: 32px;
   height: 32px;
   animation: practical-wheel-spin 11s linear infinite;
-  transform-origin: center;
+  transform-origin: 50% 50%;
+  will-change: transform;
 }
 
-.practical-info__item:hover .practical-info__wheel {
-  animation-duration: 4.5s;
+.practical-info__wheel-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .practical-info__item:hover .practical-info__wheel {
+    animation-duration: 4.5s;
+  }
 }
 
 @keyframes practical-wheel-spin {

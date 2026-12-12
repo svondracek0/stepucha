@@ -45,7 +45,7 @@ export const wedding: WeddingContent = {
   couple: { first: 'Barbora', second: 'Štěpán', initials: 'B&Š' },
   subtitle: 'Brangelina nevyšla, přichází Štěpucha!',
   dateISO: '2027-06-05T13:00:00+02:00',
-  countdownLabel: 'Grand départ à',
+  countdownLabel: 'Grand départ dans',
   dateLabel: '4.–5. 6. 2027',
 
   venue: {

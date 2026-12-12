@@ -15,7 +15,7 @@
 .footer__meta {
   font-family: var(--f-display);
   font-size: var(--fs-xl);
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.1;
   color: var(--c-ink-soft);
 }

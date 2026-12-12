@@ -52,9 +52,9 @@
   --c-text-soft: var(--c-ink-soft);
   --c-text-muted: var(--c-ink-muted);
 
-  /* Flowing wedding script titles paired with warm handwritten body (Czech latin-ext) */
-  --f-script: 'Dancing Script', cursive;
-  --f-display: 'Dancing Script', cursive;
+  /* Bold handwritten titles paired with warm handwritten body (Czech latin-ext) */
+  --f-script: 'Kalam', cursive;
+  --f-display: 'Kalam', cursive;
   --f-body: 'Shadows Into Light Two', cursive;
   --f-lcd: 'Shadows Into Light Two', cursive;
 
@@ -139,7 +139,7 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.18;
 }
 
