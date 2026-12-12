@@ -105,7 +105,6 @@ export function PracticalInfo() {
       <div className="container practical-info__container">
         <SectionHeading
           id="practical-info-heading"
-          eyebrow="Svatební tahák"
           title="Praktické informace"
           lead={practicalInfo.intro}
         />
@@ -156,25 +155,27 @@ export function PracticalInfo() {
 
                 <div className="practical-info__content">
                   <span className="practical-info__wheel-badge" aria-hidden="true">
-                    <svg
-                      className="practical-info__wheel"
-                      width="32"
-                      height="32"
-                      viewBox="0 0 32 32"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      aria-hidden="true"
-                      focusable="false"
-                    >
-                      <circle cx="16" cy="16" r="13.5" strokeWidth="1.9" />
-                      <circle cx="16" cy="16" r="10.8" strokeWidth="0.9" opacity="0.55" />
-                      <circle cx="16" cy="16" r="2.2" fill="currentColor" strokeWidth="1" />
-                      <path
-                        strokeWidth="1.15"
-                        d="M16 5.2v8.6M16 18.2v8.6M5.2 16h8.6M18.2 16h8.6M8.4 8.4l6 6M17.6 17.6l6 6M23.6 8.4l-6 6M14.4 17.6l-6 6"
-                      />
-                    </svg>
+                    <span className="practical-info__wheel">
+                      <svg
+                        className="practical-info__wheel-svg"
+                        width="32"
+                        height="32"
+                        viewBox="0 0 32 32"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="16" cy="16" r="13.5" strokeWidth="1.9" />
+                        <circle cx="16" cy="16" r="10.8" strokeWidth="0.9" opacity="0.55" />
+                        <circle cx="16" cy="16" r="2.2" fill="currentColor" strokeWidth="1" />
+                        <path
+                          strokeWidth="1.15"
+                          d="M16 5.2v8.6M16 18.2v8.6M5.2 16h8.6M18.2 16h8.6M8.4 8.4l6 6M17.6 17.6l6 6M23.6 8.4l-6 6M14.4 17.6l-6 6"
+                        />
+                      </svg>
+                    </span>
                   </span>
                   <h3 className="practical-info__title">{item.title}</h3>
                   <p className="practical-info__text">{item.text}</p>
