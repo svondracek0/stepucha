@@ -33,11 +33,28 @@
 }
 
 .section-heading__title {
+  position: relative;
   font-family: var(--f-display);
   font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.06;
   color: var(--c-ink);
+  padding-bottom: 0.25rem;
+}
+
+.section-heading__title::after {
+  content: '';
+  display: block;
+  width: 65%;
+  height: 4px;
+  margin: 0.25rem auto 0;
+  border-radius: 2px;
+  background: var(--c-trail-blue);
+  opacity: 0.72;
+}
+
+.section-heading--left .section-heading__title::after {
+  margin-inline: 0;
 }
 
 .section-heading__lead {
