@@ -22,6 +22,7 @@ export type WeddingContent = {
     name: string;
     address: string;
     mapQuery: string;
+    coordinates: { lat: number; lng: number };
   };
   practicalInfo: {
     intro: string;
@@ -45,13 +46,14 @@ export const wedding: WeddingContent = {
   couple: { first: 'Barbora', second: 'Štěpán', initials: 'B&Š' },
   subtitle: 'Brangelina nevyšla, přichází Štěpucha!',
   dateISO: '2027-06-05T13:00:00+02:00',
-  countdownLabel: 'Grand départ dans',
+  countdownLabel: 'Startujeme za',
   dateLabel: '4.–5. 6. 2027',
 
   venue: {
     name: 'Turistické středisko Jalovec',
     address: 'Jalovec 42, 675 21 Číchov',
     mapQuery: 'Turistické středisko Jalovec, Číchov',
+    coordinates: { lat: 49.2748426, lng: 15.7517947 },
   },
 
   practicalInfo: {

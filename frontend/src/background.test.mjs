@@ -29,11 +29,11 @@ test('page uses a light vintage blush-pink background with high-contrast dark pl
   assert.doesNotMatch(globalStyles, /body::after/);
 });
 
-test('typography pairs Kalam 700 titles with Shadows Into Light Two body copy', () => {
+test('typography pairs Lemon Tuesday titles with Shadows Into Light Two body copy', () => {
   const rootRule = rule(':root');
-  assert.match(rootRule, /--f-display:[^;]*Kalam/);
+  assert.match(rootRule, /--f-display:[^;]*Lemon Tuesday/);
   assert.match(rootRule, /--f-body:[^;]*Shadows Into Light Two/);
-  assert.match(indexHtml, /family=Kalam:wght@700/);
+  assert.match(globalStyles, /@font-face\s*\{[^}]*Lemon Tuesday/);
   assert.match(indexHtml, /family=Shadows\+Into\+Light\+Two/);
 });
 

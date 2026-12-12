@@ -2,6 +2,14 @@
    Design tokens – Vintage Linen Scrapbook, Typewriter & Pressed Botanicals
    See docs/frontend/design-system.md
    ========================================================================== */
+@font-face {
+  font-family: 'Lemon Tuesday';
+  src: url('./assets/fonts/lemon-tuesday.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Warm vintage linen-parchment canvas & soft translucent paper surfaces */
   --c-bg-pink: #f2ebe1;
@@ -52,9 +60,9 @@
   --c-text-soft: var(--c-ink-soft);
   --c-text-muted: var(--c-ink-muted);
 
-  /* Bold handwritten titles paired with warm handwritten body (Czech latin-ext) */
-  --f-script: 'Kalam', cursive;
-  --f-display: 'Kalam', cursive;
+  /* Brush script titles paired with warm handwritten body (Czech latin-ext) */
+  --f-script: 'Lemon Tuesday', cursive;
+  --f-display: 'Lemon Tuesday', cursive;
   --f-body: 'Shadows Into Light Two', cursive;
   --f-lcd: 'Shadows Into Light Two', cursive;
 
@@ -139,7 +147,7 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.18;
 }
 

@@ -10,7 +10,7 @@ without boxy cards. Custom ivy-wrapped oak tree trunks with the painted
 `B + Š = ♡` trail marker (`stepucha_tree.png` in `FloralBackground`) frame both
 sides of the viewport, photos sit in taped **Polaroid / Instax** paper frames
 tucked with real pressed dried flowers and olive leaf sprigs, and typography
-pairs bold handwritten titles (`Kalam` 700) with warm handwritten body
+pairs brush script titles (`Lemon Tuesday`, self-hosted SIL OFL) with warm handwritten body
 copy (`Shadows Into Light Two`, full Czech `latin-ext` support).
 
 All tokens live in `frontend/src/index.css` under `:root`. **Never hard-code
@@ -39,12 +39,12 @@ colours or fonts in component CSS – use the variables.**
 | `--c-grass-green` | `#74844c` | Pressed olive botanical accents |
 | `--c-instax-paper` | `#fdfcf8` | Crisp warm-ivory Instax/Polaroid frame border & form inputs |
 
-## Typography (Handwritten Titles × Handwritten Body, `latin-ext`)
+## Typography (Brush Script × Handwritten Body, `latin-ext`)
 
 | Token | Font stack | Use |
 | ----- | ---------- | --- |
-| `--f-display` | `'Kalam', cursive` | Bold (`700`) handwritten couple names, section headings & topic titles |
-| `--f-script` | `'Kalam', cursive` | Header quote & handwritten accents |
+| `--f-display` | `'Lemon Tuesday', cursive` | Brush script couple names, section headings & topic titles (self-hosted `@font-face`) |
+| `--f-script` | `'Lemon Tuesday', cursive` | Header quote & brush script accents |
 | `--f-body` | `'Shadows Into Light Two', cursive` | Warm handwritten body copy, dates, navigation, kraft-tape tags & form labels |
 | `--f-lcd` | `'Shadows Into Light Two', cursive` | Countdown chrono & metadata |
 
