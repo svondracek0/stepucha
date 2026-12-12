@@ -10,7 +10,7 @@ without boxy cards. Custom ivy-wrapped oak tree trunks with the painted
 `B + Š = ♡` trail marker (`stepucha_tree.png` in `FloralBackground`) frame both
 sides of the viewport, photos sit in taped **Polaroid / Instax** paper frames
 tucked with real pressed dried flowers and olive leaf sprigs, and typography
-pairs flowing wedding script titles (`Dancing Script`) with warm handwritten body
+pairs bold handwritten titles (`Kalam` 700) with warm handwritten body
 copy (`Shadows Into Light Two`, full Czech `latin-ext` support).
 
 All tokens live in `frontend/src/index.css` under `:root`. **Never hard-code
@@ -35,16 +35,16 @@ colours or fonts in component CSS – use the variables.**
 | `--c-vintage-pink-dark` | `#a35a67` | Unified vintage pink for primary buttons, header CTA, mobile toggle, active pills & footer band |
 | `--c-vintage-pink-hover` | `#8f4a57` | Deeper vintage rose hover state for solid buttons |
 | `--c-vintage-pink-tint` | `#f4e2e5` | Delicate vintage pink alert & selection tint |
-| `--c-trail-blue` | `#2f65ad` | Czech KČT trail-sign blue (sampled from `stepucha_tree.png`) for rotating practical-info wheels |
-| `--c-grass-green` | `#74844c` | Pressed olive botanical accents & venue underline |
+| `--c-trail-blue` | `#2f65ad` | Czech KČT trail-sign blue (sampled from `stepucha_tree.png`) for rotating practical-info wheels & venue underline |
+| `--c-grass-green` | `#74844c` | Pressed olive botanical accents |
 | `--c-instax-paper` | `#fdfcf8` | Crisp warm-ivory Instax/Polaroid frame border & form inputs |
 
-## Typography (Wedding Script × Handwritten Body, `latin-ext`)
+## Typography (Handwritten Titles × Handwritten Body, `latin-ext`)
 
 | Token | Font stack | Use |
 | ----- | ---------- | --- |
-| `--f-display` | `'Dancing Script', cursive` | Flowing calligraphic couple names, section headings & topic titles |
-| `--f-script` | `'Dancing Script', cursive` | Header quote & romantic script accents |
+| `--f-display` | `'Kalam', cursive` | Bold (`700`) handwritten couple names, section headings & topic titles |
+| `--f-script` | `'Kalam', cursive` | Header quote & handwritten accents |
 | `--f-body` | `'Shadows Into Light Two', cursive` | Warm handwritten body copy, dates, navigation, kraft-tape tags & form labels |
 | `--f-lcd` | `'Shadows Into Light Two', cursive` | Countdown chrono & metadata |
 
@@ -58,7 +58,7 @@ colours or fonts in component CSS – use the variables.**
   tilted scotch-taped Polaroid collage (tucked with pressed dried cream/crimson
   flowers, olive sprig, and a vintage note scrap) alongside monoline script
   couple names, a hand-drawn looping arrow, and kraft-taped date/venue strips.
-- **Ruled Editorial Venue (`Venue`)** – script heading with an olive underline
+- **Ruled Editorial Venue (`Venue`)** – script heading with a trail-blue underline
   beside clean horizontal terracotta-ruled typewriter metadata rows.
 - **Taped Instax Collages (`PracticalInfo`)** – side-embedded topic photos in
   Instax Mini frames held by alternating matte scotch and terracotta tape strips
