@@ -20,8 +20,8 @@
 
 - Vanilla CSS, **no Tailwind** unless explicitly agreed.
 - Use tokens from `src/index.css` (`var(--c-…)`, `var(--f-…)`, `var(--space-…)`).
-- Keep sections open on the `--c-bg-pink` canvas with `--c-text-light` / `--c-text-soft` copy and grass-green dividers rather than opaque white card boxes.
-- Preserve natural handwritten casing (avoid `text-transform: uppercase` and wide `letter-spacing`) so the Louisville-inspired script fonts stay legible and organic.
+- Keep sections open on the `--c-bg-pink` canvas with `--c-ink` / `--c-ink-soft` copy and grass-green dividers rather than opaque white card boxes (exception: tactile Instax instant-film photo frames in `PracticalInfo`).
+- Keep script headings (`--f-display`, `--f-script`) in natural casing without wide letter-spacing; uppercase tracking is reserved for `--f-body` typewriter tags, labels, and buttons.
 - Class naming: block-element (BEM-lite), e.g. `.practical-info__card`, `.site-header--solid`.
 - Mobile-first: base styles for phones, then `@media (min-width: 720px)` /
   `(min-width: 1024px)` for larger screens.

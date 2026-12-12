@@ -39,3 +39,18 @@ test('PracticalInfo renders a vertical list with optional side-embedded images p
   assert.match(styles, /\.practical-info__list\s*\{/);
   assert.doesNotMatch(styles, /repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
 });
+
+test('side-embedded practical-info images are wrapped in Instax-style photo frames', () => {
+  assert.match(component, /practical-info__instax/);
+  assert.match(component, /practical-info__photo-window/);
+  assert.match(styles, /--c-instax-paper/);
+  assert.match(styles, /\.practical-info__photo-window::after/);
+});
+
+test('practical-info topics display a rotating trail-blue bicycle wheel animation instead of numbers', () => {
+  assert.doesNotMatch(component, /practical-info__number/);
+  assert.match(component, /practical-info__wheel/);
+  assert.match(styles, /color:\s*var\(--c-trail-blue\)/);
+  assert.match(styles, /@keyframes\s+practical-wheel-spin/);
+  assert.match(styles, /animation:\s*practical-wheel-spin/);
+});

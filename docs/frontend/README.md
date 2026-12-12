@@ -8,7 +8,8 @@ Agents and humans should read the relevant file **before** changing frontend cod
 | [architecture.md](./architecture.md) | Folder layout, page composition, content file, hooks |
 | [design-system.md](./design-system.md) | Theme (80s × nature × cycling), palette, fonts, motifs, motion |
 | [conventions.md](./conventions.md) | Coding rules for components, CSS, a11y, testing ids |
-| [rsvp-google-form.md](./rsvp-google-form.md) | RSVP Google Form creation script & embed configuration |
+| [rsvp-supabase.md](./rsvp-supabase.md) | Native RSVP form & Supabase database migration + RLS setup |
+| [rsvp-google-form.md](./rsvp-google-form.md) | Legacy Google Form script (replaced by Supabase) |
 | [../environments.md](../environments.md) | `develop` (dev) / `main` (prod) Vercel setup, env vars & CI |
 
 ## Quick start
@@ -33,5 +34,5 @@ Change data there – components should never hard-code wedding details.
 
 ## Status
 
-- ✅ Minimal landing page (`main`): Hero (crest + date + venue), Venue (address + Google Maps link), Practical info (transport, food, accommodation, gifts, RSVP and Friday prep), RSVP (embedded Google Form), Footer.
-- ✅ RSVP section embeds a Google Form via `rsvp.googleFormUrl` / `VITE_RSVP_GOOGLE_FORM_URL` (see [rsvp-google-form.md](./rsvp-google-form.md)).
+- ✅ Minimal landing page (`main`): Hero (crest + date + venue), Venue (address + Google Maps link), Practical info (transport, food, accommodation, gifts, Friday prep), RSVP (native Czech form backed by Supabase), Footer.
+- ✅ RSVP section submits directly to Supabase `public.rsvp_responses_dev` / `public.rsvp_responses_prod` with INSERT-only RLS (see [rsvp-supabase.md](./rsvp-supabase.md)).

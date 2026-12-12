@@ -11,26 +11,38 @@ export function Venue() {
     <section id="venue" className="section venue" aria-labelledby="venue-heading">
       <div className="container venue__container">
         <div className="venue__card print-frame" data-reveal>
-          <div className="venue__body">
-            <p className="venue__eyebrow">
-              <Icon name="pin" size={18} />
-              <span>Místo konání</span>
+          <div className="venue__intro">
+            <p className="venue__eyebrow tape-tag">
+              <Icon name="pin" size={14} />
+              <span>Kde se potkáme</span>
             </p>
             <h2 id="venue-heading" className="venue__place">
               {venue.name}
             </h2>
-            <p className="venue__address">{venue.address}</p>
           </div>
 
-          <a
-            id="venue-directions-link"
-            className="btn btn--dark venue__directions"
-            href={mapDirectionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Otevřít v Google Mapách
-          </a>
+          <div className="venue__details">
+            <dl className="venue__list">
+              <div className="venue__row">
+                <dt className="venue__term">Termín</dt>
+                <dd className="venue__val">{wedding.dateLabel}</dd>
+              </div>
+              <div className="venue__row">
+                <dt className="venue__term">Adresa</dt>
+                <dd className="venue__val">{venue.address}</dd>
+              </div>
+            </dl>
+
+            <a
+              id="venue-directions-link"
+              className="btn btn--primary venue__directions"
+              href={mapDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Otevřít v Google Mapách
+            </a>
+          </div>
         </div>
       </div>
     </section>

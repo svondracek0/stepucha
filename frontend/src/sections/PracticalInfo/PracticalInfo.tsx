@@ -1,3 +1,6 @@
+import botanicalCream from '../../assets/botanical-cream.webp';
+import botanicalCrimson from '../../assets/botanical-crimson.webp';
+import botanicalLeaf from '../../assets/botanical-leaf.webp';
 import { SectionHeading } from '../../components/SectionHeading/SectionHeading';
 import type { PracticalInfoImage } from '../../content/wedding';
 import { wedding } from '../../content/wedding';
@@ -8,6 +11,20 @@ type ResolvedImage = {
   src: string;
   alt: string;
 };
+
+type BotanicalAccent = {
+  src: string;
+  variant: 'cream' | 'crimson' | 'leaf';
+  side: 'left' | 'right';
+};
+
+const TOPIC_BOTANICALS: BotanicalAccent[] = [
+  { src: botanicalLeaf, variant: 'leaf', side: 'left' },
+  { src: botanicalCream, variant: 'cream', side: 'right' },
+  { src: botanicalCrimson, variant: 'crimson', side: 'left' },
+  { src: botanicalLeaf, variant: 'leaf', side: 'right' },
+  { src: botanicalCream, variant: 'cream', side: 'left' },
+];
 
 const practicalImageModules = import.meta.glob<string>(
   '../../assets/practical/*.{jpg,jpeg,png,webp}',
@@ -37,9 +54,11 @@ function resolveTopicImages(images?: PracticalInfoImage[]): ResolvedImage[] {
 type MediaSideProps = {
   images: ResolvedImage[];
   side: 'left' | 'right';
+  tapeStyle: 'scotch' | 'kraft';
+  botanical?: BotanicalAccent;
 };
 
-function TopicMediaSide({ images, side }: MediaSideProps) {
+function TopicMediaSide({ images, side, tapeStyle, botanical }: MediaSideProps) {
   return (
     <div
       className={`practical-info__media practical-info__media--${side}${
@@ -47,15 +66,29 @@ function TopicMediaSide({ images, side }: MediaSideProps) {
       }`}
     >
       {images.map((img) => (
-        <figure key={img.file} className="practical-info__figure">
-          <img
-            src={img.src}
-            alt={img.alt}
-            className="practical-info__img"
-            loading="lazy"
+        <figure key={img.file} className="practical-info__figure practical-info__instax">
+          <span
+            className={`practical-info__tape practical-info__tape--${tapeStyle}`}
+            aria-hidden="true"
           />
+          <span className="practical-info__photo-window">
+            <img
+              src={img.src}
+              alt={img.alt}
+              className="practical-info__img"
+              loading="lazy"
+            />
+          </span>
         </figure>
       ))}
+      {botanical && (
+        <img
+          src={botanical.src}
+          alt=""
+          aria-hidden="true"
+          className={`practical-info__botanical practical-info__botanical--${botanical.variant} practical-info__botanical--${side}`}
+        />
+      )}
     </div>
   );
 }
@@ -104,17 +137,44 @@ export function PracticalInfo() {
                     ? 'right'
                     : 'none';
 
+            const botanical = TOPIC_BOTANICALS[index % TOPIC_BOTANICALS.length];
+
             return (
               <li
                 key={item.title}
                 className={`practical-info__item practical-info__item--${variant} print-frame`}
                 data-reveal
               >
-                {leftImages.length > 0 && <TopicMediaSide images={leftImages} side="left" />}
+                {leftImages.length > 0 && (
+                  <TopicMediaSide
+                    images={leftImages}
+                    side="left"
+                    tapeStyle={index % 2 === 0 ? 'scotch' : 'kraft'}
+                    botanical={botanical?.side === 'left' ? botanical : undefined}
+                  />
+                )}
 
                 <div className="practical-info__content">
-                  <span className="practical-info__number" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
+                  <span className="practical-info__wheel-badge" aria-hidden="true">
+                    <svg
+                      className="practical-info__wheel"
+                      width="32"
+                      height="32"
+                      viewBox="0 0 32 32"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle cx="16" cy="16" r="13.5" strokeWidth="1.9" />
+                      <circle cx="16" cy="16" r="10.8" strokeWidth="0.9" opacity="0.55" />
+                      <circle cx="16" cy="16" r="2.2" fill="currentColor" strokeWidth="1" />
+                      <path
+                        strokeWidth="1.15"
+                        d="M16 5.2v8.6M16 18.2v8.6M5.2 16h8.6M18.2 16h8.6M8.4 8.4l6 6M17.6 17.6l6 6M23.6 8.4l-6 6M14.4 17.6l-6 6"
+                      />
+                    </svg>
                   </span>
                   <h3 className="practical-info__title">{item.title}</h3>
                   <p className="practical-info__text">{item.text}</p>
@@ -129,7 +189,14 @@ export function PracticalInfo() {
                   )}
                 </div>
 
-                {rightImages.length > 0 && <TopicMediaSide images={rightImages} side="right" />}
+                {rightImages.length > 0 && (
+                  <TopicMediaSide
+                    images={rightImages}
+                    side="right"
+                    tapeStyle={index % 2 === 0 ? 'kraft' : 'scotch'}
+                    botanical={botanical?.side === 'right' ? botanical : undefined}
+                  />
+                )}
               </li>
             );
           })}

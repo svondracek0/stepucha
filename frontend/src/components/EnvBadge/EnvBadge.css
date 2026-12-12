@@ -7,10 +7,10 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-1) var(--space-2) var(--space-1) var(--space-3);
-  border: 1px solid var(--c-grass-green-bright);
+  border: 1px solid var(--c-grass-green);
   border-radius: var(--radius-pill);
   background: var(--c-bg-pink-deep);
-  color: var(--c-text-light);
+  color: var(--c-ink);
   font-family: var(--f-lcd);
   font-size: var(--fs-xs);
   line-height: 1.2;
@@ -22,7 +22,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--c-grass-green-bright);
+  background: var(--c-grass-green-dark);
   flex-shrink: 0;
 }
 
@@ -31,7 +31,7 @@
 }
 
 .env-badge__branch {
-  color: var(--c-text-soft);
+  color: var(--c-ink-soft);
   max-width: 16ch;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -40,7 +40,7 @@
 
 .env-badge__branch::before {
   content: '· ';
-  color: var(--c-text-muted);
+  color: var(--c-ink-muted);
 }
 
 .env-badge__dismiss {
@@ -53,7 +53,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--c-text-muted);
+  color: var(--c-ink-muted);
   font-family: var(--f-body);
   font-size: 1rem;
   line-height: 1;
@@ -62,7 +62,7 @@
 
 .env-badge__dismiss:hover {
   background: var(--c-surface-veil-strong);
-  color: var(--c-text-light);
+  color: var(--c-ink);
 }
 
 .env-badge__dismiss:focus-visible {

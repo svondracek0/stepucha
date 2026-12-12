@@ -20,7 +20,7 @@
   display: grid;
   gap: var(--space-5);
   padding-top: var(--space-6);
-  border-top: 1.5px solid var(--c-border-strong);
+  border-top: 1px solid var(--c-border-strong);
   background: transparent;
 }
 
@@ -35,27 +35,56 @@
   justify-items: center;
   text-align: center;
   align-content: center;
-  gap: var(--space-2);
-  max-width: 36rem;
+  gap: var(--space-3);
+  max-width: 34rem;
   margin-inline: auto;
 }
 
-.practical-info__number {
-  color: var(--c-grass-green-bright);
-  font-family: var(--f-display);
-  font-size: var(--fs-lg);
-  letter-spacing: 0.04em;
+.practical-info__wheel-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-trail-blue);
+}
+
+.practical-info__wheel {
+  display: block;
+  width: 32px;
+  height: 32px;
+  animation: practical-wheel-spin 11s linear infinite;
+  transform-origin: center;
+}
+
+.practical-info__item:hover .practical-info__wheel {
+  animation-duration: 4.5s;
+}
+
+@keyframes practical-wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practical-info__wheel {
+    animation: none;
+  }
 }
 
 .practical-info__title {
+  font-family: var(--f-display);
   font-size: var(--fs-xl);
-  color: var(--c-text-light);
+  line-height: 1.05;
+  color: var(--c-ink);
 }
 
 .practical-info__text {
-  color: var(--c-text-soft);
+  color: var(--c-ink-soft);
   font-size: var(--fs-base);
-  line-height: 1.68;
+  line-height: 1.72;
 }
 
 .practical-info__link {
@@ -63,31 +92,93 @@
 }
 
 .practical-info__media {
+  position: relative;
   display: grid;
   justify-items: center;
   align-content: center;
   gap: var(--space-3);
   width: 100%;
-  max-width: 205px;
+  max-width: 215px;
   margin-inline: auto;
+  padding-block: 0.65rem;
 }
 
+/* Classic Instax Mini instant-film paper frame taped onto linen scrapbook paper */
 .practical-info__figure {
+  position: relative;
+  z-index: 2;
   margin: 0;
   width: 100%;
-  padding: 5px;
-  border: 1.5px solid var(--c-grass-green-bright);
-  border-radius: calc(var(--radius-md) + 4px);
-  background: var(--c-surface-veil);
-  box-shadow: 0 14px 30px -12px rgb(38 10 20 / 0.48);
+  padding: clamp(9px, 1.1vw, 11px) clamp(9px, 1.1vw, 11px) clamp(30px, 3.6vw, 38px);
+  border: 1px solid var(--c-instax-edge);
+  border-radius: 2px;
+  background: linear-gradient(
+    162deg,
+    #ffffff 0%,
+    var(--c-instax-paper) 58%,
+    var(--c-instax-paper-shade) 100%
+  );
+  box-shadow:
+    0 1px 2px rgb(47 36 30 / 0.12),
+    0 12px 26px -10px rgb(47 36 30 / 0.24),
+    0 4px 10px -4px rgb(47 36 30 / 0.14);
+}
+
+/* Angled tape holding each Instax print to the scrapbook paper */
+.practical-info__tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  z-index: 4;
+  width: 64px;
+  height: 20px;
+  pointer-events: none;
+  box-shadow: 0 1px 2px rgb(47 36 30 / 0.1);
+}
+
+.practical-info__tape--scotch {
+  background: var(--c-scotch-tape);
+  border-inline: 1px dashed rgb(156 138 118 / 0.22);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.practical-info__tape--kraft {
+  background: rgb(181 74 54 / 0.72);
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.practical-info__photo-window {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 1.5px;
+  background: var(--c-instax-paper-shade);
+}
+
+.practical-info__photo-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 3px rgb(40 24 18 / 0.22),
+    inset 0 0 0 1px rgb(47 36 30 / 0.08);
 }
 
 .practical-info__media--left .practical-info__figure {
-  transform: rotate(-2.2deg);
+  transform: rotate(-3deg);
 }
 
 .practical-info__media--right .practical-info__figure {
+  transform: rotate(2.8deg);
+}
+
+.practical-info__item:nth-child(even) .practical-info__media--left .practical-info__figure {
   transform: rotate(2.2deg);
+}
+
+.practical-info__item:nth-child(even) .practical-info__media--right .practical-info__figure {
+  transform: rotate(-2.5deg);
 }
 
 .practical-info__media--multi .practical-info__figure {
@@ -109,7 +200,66 @@
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  border-radius: var(--radius-md);
+  border-radius: 1px;
+}
+
+/* Pressed dried flowers & olive leaf sprigs tucked around Instax corners */
+.practical-info__botanical {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 3px 8px rgb(47 36 30 / 0.16));
+}
+
+.practical-info__botanical--leaf {
+  top: -1.2rem;
+  z-index: 1;
+  width: 78px;
+}
+
+.practical-info__botanical--leaf.practical-info__botanical--left {
+  left: -1.35rem;
+  transform: rotate(-22deg);
+}
+
+.practical-info__botanical--leaf.practical-info__botanical--right {
+  right: -1.35rem;
+  transform: rotate(24deg);
+}
+
+.practical-info__botanical--cream,
+.practical-info__botanical--crimson {
+  bottom: -0.55rem;
+  z-index: 3;
+  width: 62px;
+}
+
+.practical-info__botanical--cream.practical-info__botanical--left,
+.practical-info__botanical--crimson.practical-info__botanical--left {
+  left: -1rem;
+  transform: rotate(-14deg);
+}
+
+.practical-info__botanical--cream.practical-info__botanical--right,
+.practical-info__botanical--crimson.practical-info__botanical--right {
+  right: -1rem;
+  transform: rotate(16deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .practical-info__figure {
+    transition:
+      transform 0.35s var(--ease-out),
+      box-shadow 0.35s var(--ease-out);
+  }
+
+  .practical-info__figure:hover {
+    transform: translateY(-4px) rotate(0deg);
+    box-shadow:
+      0 2px 4px rgb(47 36 30 / 0.14),
+      0 18px 34px -10px rgb(47 36 30 / 0.28),
+      0 6px 14px -4px rgb(47 36 30 / 0.16);
+  }
 }
 
 @media (min-width: 780px) {
@@ -119,16 +269,16 @@
   }
 
   .practical-info__item--both {
-    grid-template-columns: minmax(150px, 200px) minmax(0, 1fr) minmax(150px, 200px);
+    grid-template-columns: minmax(160px, 215px) minmax(0, 1fr) minmax(160px, 215px);
     align-items: center;
     gap: var(--space-6);
   }
 
   .practical-info__item--left {
-    grid-template-columns: minmax(160px, 210px) minmax(0, 1fr);
+    grid-template-columns: minmax(170px, 220px) minmax(0, 1fr);
     align-items: center;
     gap: var(--space-6);
-    max-width: 760px;
+    max-width: 780px;
     width: 100%;
     margin-inline: auto;
   }
@@ -140,10 +290,10 @@
   }
 
   .practical-info__item--right {
-    grid-template-columns: minmax(0, 1fr) minmax(160px, 210px);
+    grid-template-columns: minmax(0, 1fr) minmax(170px, 220px);
     align-items: center;
     gap: var(--space-6);
-    max-width: 760px;
+    max-width: 780px;
     width: 100%;
     margin-inline: auto;
   }

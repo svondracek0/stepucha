@@ -7,10 +7,13 @@ export type EnvConfig = {
   readonly isProd: boolean;
   /** Optional Git branch name injected at build time (e.g. 'develop'). */
   readonly gitBranch: string;
-  /** Optional override for the embedded RSVP Google Form URL. */
-  readonly rsvpGoogleFormUrl: string;
+  /** Public Supabase project URL for RSVP submissions. */
+  readonly supabaseUrl: string;
+  /** Public Supabase Publishable / Anon key (safe in browser with INSERT-only RLS). */
+  readonly supabaseAnonKey: string;
 };
 
+const DEFAULT_SUPABASE_URL = 'https://dlexwyhyiruppuqwisky.supabase.co';
 const appEnv: AppEnv = import.meta.env.VITE_APP_ENV === 'dev' ? 'dev' : 'prod';
 
 export const env: EnvConfig = {
@@ -18,5 +21,6 @@ export const env: EnvConfig = {
   isDev: appEnv === 'dev',
   isProd: appEnv === 'prod',
   gitBranch: import.meta.env.VITE_GIT_BRANCH?.trim() ?? '',
-  rsvpGoogleFormUrl: import.meta.env.VITE_RSVP_GOOGLE_FORM_URL?.trim() ?? '',
+  supabaseUrl: (import.meta.env.VITE_SUPABASE_URL?.trim() || DEFAULT_SUPABASE_URL).replace(/\/+$/, ''),
+  supabaseAnonKey: import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() ?? '',
 };

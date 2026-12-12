@@ -2,150 +2,82 @@
   position: fixed;
   inset: 0;
   z-index: 0;
-  display: flex;
-  justify-content: space-between;
   overflow: hidden;
   pointer-events: none;
 }
 
 .floral-background__side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
   display: flex;
-  align-items: stretch;
-  width: clamp(5rem, 16vw, 14.5rem);
-  height: 100%;
-  opacity: 0.28;
+  opacity: 0.24;
   transition: opacity 0.3s var(--ease-out);
 }
 
 .floral-background__side--left {
-  margin-left: -2rem;
+  left: 0;
+  justify-content: flex-start;
+  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 55%, transparent 100%);
 }
 
 .floral-background__side--right {
-  margin-right: -2rem;
+  right: 0;
+  justify-content: flex-end;
+  -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 55%, transparent 100%);
 }
 
+/* Keep the custom B+Š=♡ tree unmirrored with natural unclipped ivy edges */
 .floral-background__trunk {
-  width: 100%;
   height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 10px 24px rgb(34 10 18 / 0.36));
+  width: auto;
+  max-width: none;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 18px rgb(52 28 36 / 0.16));
 }
 
-.floral-background__bark {
-  fill: var(--c-bark);
-  stroke: var(--c-bark-dark);
-  stroke-width: 2;
+/* Mobile: show only the soft outer ivy silhouettes without crowding narrow viewports */
+.floral-background__trunk--left {
+  transform: translateX(-68%);
 }
 
-.floral-background__bark-shadow {
-  fill: var(--c-bark-dark);
-  opacity: 0.55;
-}
-
-.floral-background__bark-highlight {
-  fill: var(--c-bark-light);
-  opacity: 0.45;
-}
-
-.floral-background__bark-grain {
-  fill: none;
-  stroke: var(--c-bark-dark);
-  stroke-linecap: round;
-  stroke-width: 2.2;
-  opacity: 0.72;
-}
-
-.floral-background__bark-knot {
-  fill: var(--c-bark-light);
-  stroke: var(--c-bark-dark);
-  stroke-width: 2;
-}
-
-.floral-background__bark-knot-core {
-  fill: var(--c-bark-dark);
-}
-
-.floral-background__blaze {
-  fill: var(--c-bark-blaze);
-  stroke: var(--c-bark-dark);
-  stroke-width: 2;
-}
-
-.floral-background__sign {
-  opacity: 0.94;
-}
-
-.floral-background__nail {
-  fill: var(--c-bark-dark);
-}
-
-.floral-background__ivy-vine {
-  fill: none;
-  stroke: var(--c-grass-green-dark);
-  stroke-linecap: round;
-  stroke-width: 4.4;
-}
-
-.floral-background__ivy-tendril {
-  fill: none;
-  stroke: var(--c-grass-green);
-  stroke-linecap: round;
-  stroke-width: 2.3;
-}
-
-.floral-background__ivy-leaf {
-  stroke-linejoin: round;
-  stroke-width: 1.4;
-}
-
-.floral-background__ivy-leaf--mid {
-  fill: var(--c-grass-green);
-  stroke: var(--c-grass-green-dark);
-}
-
-.floral-background__ivy-leaf--deep {
-  fill: var(--c-grass-green-dark);
-  stroke: var(--c-grass-green);
-}
-
-.floral-background__ivy-leaf--bright {
-  fill: var(--c-grass-green-bright);
-  stroke: var(--c-grass-green-dark);
-}
-
-.floral-background__ivy-vein {
-  fill: none;
-  stroke: var(--c-grass-green-bright);
-  stroke-linecap: round;
-  stroke-width: 0.9;
-  opacity: 0.78;
+.floral-background__trunk--right {
+  transform: translateX(68%);
 }
 
 @media (min-width: 768px) {
   .floral-background__side {
-    opacity: 0.68;
+    opacity: 0.52;
   }
 
-  .floral-background__side--left {
-    margin-left: -0.9rem;
-  }
-
+  .floral-background__side--left,
   .floral-background__side--right {
-    margin-right: -0.9rem;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .floral-background__trunk--left {
+    transform: translateX(-54%);
+  }
+
+  .floral-background__trunk--right {
+    transform: translateX(54%);
   }
 }
 
 @media (min-width: 1180px) {
   .floral-background__side {
-    opacity: 0.95;
+    opacity: 0.94;
   }
 
-  .floral-background__side--left {
-    margin-left: 0;
+  /* Reveals the full unmirrored B+Š=♡ sign (34%–64% of image width) while anchoring bark to viewport edges */
+  .floral-background__trunk--left {
+    transform: translateX(-32%);
   }
 
-  .floral-background__side--right {
-    margin-right: 0;
+  .floral-background__trunk--right {
+    transform: translateX(30%);
   }
 }
