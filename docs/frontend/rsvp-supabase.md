@@ -8,14 +8,14 @@ The `#rsvp` section ([`Rsvp.tsx`](../../frontend/src/sections/Rsvp/Rsvp.tsx)) re
 - **`VITE_SUPABASE_ANON_KEY`** is the public Supabase Publishable / Anon API key used by the browser.
 - Row Level Security (RLS) on `public.rsvp_responses_dev` and `public.rsvp_responses_prod` allows `anon` visitors to **`INSERT` only** (`Prefer: return=minimal`). Guests cannot `SELECT`, `UPDATE`, or `DELETE` other guests' submissions.
 
-## 1. Apply the database migration
+## 1. Apply the database migrations
 
-The SQL schema and RLS policy live in [`supabase/migrations/001_create_rsvp_responses.sql`](../../supabase/migrations/001_create_rsvp_responses.sql).
+The SQL schema and RLS policies live in [`supabase/migrations/001_create_rsvp_responses.sql`](../../supabase/migrations/001_create_rsvp_responses.sql) and [`supabase/migrations/002_split_contact_email_phone.sql`](../../supabase/migrations/002_split_contact_email_phone.sql).
 
 ### Option A – CLI via `psql` (recommended)
 
 1. Copy `.env.example` to `.env` in the repository root and set `SUPABASE_PASSWORD=...` (your Supabase database password).
-2. Run:
+2. Run (applies all `supabase/migrations/*.sql` in order):
 
 ```bash
 ./scripts/supabase/apply-migration.sh
@@ -25,7 +25,7 @@ The SQL schema and RLS policy live in [`supabase/migrations/001_create_rsvp_resp
 
 ### Option B – Supabase SQL Editor
 
-Paste [`supabase/migrations/001_create_rsvp_responses.sql`](../../supabase/migrations/001_create_rsvp_responses.sql) into **Supabase Dashboard → SQL Editor** and click **Run**.
+Paste [`supabase/migrations/001_create_rsvp_responses.sql`](../../supabase/migrations/001_create_rsvp_responses.sql) and [`supabase/migrations/002_split_contact_email_phone.sql`](../../supabase/migrations/002_split_contact_email_phone.sql) into **Supabase Dashboard → SQL Editor** and click **Run**.
 
 ## 2. Configure the frontend API key
 
@@ -49,7 +49,9 @@ VITE_SUPABASE_ANON_KEY=<your-publishable-or-anon-key>
 | `created_at` | `timestamptz` | Auto | Submission timestamp |
 | `attending` | `boolean` | Yes | `true` = Dorazím, `false` = Bohužel nedorazím |
 | `full_name` | `text` | Yes | Jméno a příjmení (+ případný doprovod) |
-| `contact` | `text` | Yes | Telefon (WhatsApp) a/nebo e-mail |
+| `email` | `text` | Yes | E-mail |
+| `phone` | `text` | Yes | Telefon (WhatsApp) |
+| `contact` | `text` | Auto | Kombinovaný kontakt (`email · phone`) pro zpětnou kompatibilitu |
 | `guests_count` | `integer` (`0`–`20`) | When attending | Počet dalších hostů |
 | `coming_day_before` | `text` | When attending | `yes_friday` / `no_saturday` / `undecided` (pátek 4. 6. 2027) |
 | `accommodation` | `text` | When attending | `jalovec_cabin` / `jalovec_tent_camper` / `own_accommodation` / `undecided` |

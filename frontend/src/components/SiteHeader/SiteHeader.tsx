@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import signLogo from '../../assets/sign-logo.webp';
+import signLogo from '../../assets/icon.jpeg';
 import { wedding } from '../../content/wedding';
 import { CountdownBar } from '../CountdownBar/CountdownBar';
 import './SiteHeader.css';
@@ -33,8 +33,8 @@ export function SiteHeader() {
             src={signLogo}
             alt=""
             className="site-header__logo-img"
-            width={26}
-            height={26}
+            width={44}
+            height={44}
           />
         </a>
 

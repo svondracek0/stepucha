@@ -212,7 +212,7 @@
   border-radius: 1px;
 }
 
-/* Pressed dried flowers & olive leaf sprigs tucked around Instax corners */
+/* Pressed Czech meadow botanicals (kopretina, kapradí, chrpa, jahodník, pryskyřník) tucked around Instax corners */
 .practical-info__botanical {
   position: absolute;
   pointer-events: none;
@@ -220,37 +220,43 @@
   filter: drop-shadow(0 3px 8px rgb(47 36 30 / 0.16));
 }
 
-.practical-info__botanical--leaf {
-  top: -1.2rem;
+.practical-info__botanical--kapradi,
+.practical-info__botanical--jahodnik {
+  top: -1.25rem;
   z-index: 1;
-  width: 78px;
+  width: 80px;
 }
 
-.practical-info__botanical--leaf.practical-info__botanical--left {
-  left: -1.35rem;
-  transform: rotate(-22deg);
+.practical-info__botanical--kapradi.practical-info__botanical--left,
+.practical-info__botanical--jahodnik.practical-info__botanical--left {
+  left: -1.4rem;
+  transform: rotate(-24deg);
 }
 
-.practical-info__botanical--leaf.practical-info__botanical--right {
-  right: -1.35rem;
-  transform: rotate(24deg);
+.practical-info__botanical--kapradi.practical-info__botanical--right,
+.practical-info__botanical--jahodnik.practical-info__botanical--right {
+  right: -1.4rem;
+  transform: rotate(22deg);
 }
 
-.practical-info__botanical--cream,
-.practical-info__botanical--crimson {
+.practical-info__botanical--kopretina,
+.practical-info__botanical--chrpa,
+.practical-info__botanical--pryskyrnik {
   bottom: -0.55rem;
   z-index: 3;
-  width: 62px;
+  width: 64px;
 }
 
-.practical-info__botanical--cream.practical-info__botanical--left,
-.practical-info__botanical--crimson.practical-info__botanical--left {
+.practical-info__botanical--kopretina.practical-info__botanical--left,
+.practical-info__botanical--chrpa.practical-info__botanical--left,
+.practical-info__botanical--pryskyrnik.practical-info__botanical--left {
   left: -1rem;
   transform: rotate(-14deg);
 }
 
-.practical-info__botanical--cream.practical-info__botanical--right,
-.practical-info__botanical--crimson.practical-info__botanical--right {
+.practical-info__botanical--kopretina.practical-info__botanical--right,
+.practical-info__botanical--chrpa.practical-info__botanical--right,
+.practical-info__botanical--pryskyrnik.practical-info__botanical--right {
   right: -1rem;
   transform: rotate(16deg);
 }

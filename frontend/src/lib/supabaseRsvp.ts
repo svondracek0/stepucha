@@ -3,65 +3,53 @@ import type { AppEnv } from '../config/env';
 export const COMING_DAY_BEFORE_OPTIONS = [
   {
     value: 'yes_friday',
-    label: 'Ano, dorazím už v pátek 4. 6. na přípravy a večerní grilování',
+    label: 'Ano, už v pátek 4. 6. na přípravy a gril',
   },
   {
     value: 'no_saturday',
-    label: 'Ne, přijedu až v sobotu 5. 6. na hlavní svatební den',
+    label: 'Ne, až v sobotu 5. 6.',
   },
   {
     value: 'undecided',
-    label: 'Zatím nevím, upřesním později',
+    label: 'Zatím nevím',
   },
 ] as const;
 
 export const ACCOMMODATION_OPTIONS = [
   {
     value: 'jalovec_cabin',
-    label: 'Chci ubytování na Jalovci (chatka s povlečením)',
+    label: 'Chatka na Jalovci (s povlečením)',
   },
   {
     value: 'jalovec_tent_camper',
-    label: 'Budu spát na Jalovci ve vlastním stanu / obytňáku na louce',
+    label: 'Vlastní stan / obytňák na louce',
   },
   {
     value: 'own_accommodation',
-    label: 'Mám vlastní ubytování (mimo areál / pojedu domů)',
+    label: 'Vlastní ubytování mimo areál / pojedu domů',
   },
   {
     value: 'undecided',
-    label: 'Zatím nevím, upřesním později',
+    label: 'Zatím nevím',
   },
 ] as const;
 
 export const COMMON_BUS_OPTIONS = [
   {
     value: 'both_ways',
-    label: 'Ano, oba směry (od Jalovce na obřad i zpět)',
-  },
-  {
-    value: 'to_ceremony',
-    label: 'Ano, pouze cestu na obřad',
-  },
-  {
-    value: 'from_ceremony',
-    label: 'Ano, pouze cestu zpět na Jalovec',
+    label: 'Ano',
   },
   {
     value: 'own_transport',
-    label: 'Ne, dopravím se po vlastní ose',
-  },
-  {
-    value: 'other',
-    label: 'Jiné (upřesním v poznámce níže)',
+    label: 'Ne',
   },
 ] as const;
 
 export const SPECIAL_DIET_OPTIONS = [
   { value: 'none', label: 'Bez omezení' },
-  { value: 'vegetarian', label: 'Vegetariánská strava' },
-  { value: 'vegan', label: 'Veganská strava' },
-  { value: 'gluten_free', label: 'Bezlepková dieta' },
+  { value: 'vegetarian', label: 'Vegetariánská' },
+  { value: 'vegan', label: 'Veganská' },
+  { value: 'gluten_free', label: 'Bez lepku' },
   { value: 'lactose_free', label: 'Bez laktózy' },
 ] as const;
 
@@ -73,7 +61,8 @@ export type SpecialDietChoice = (typeof SPECIAL_DIET_OPTIONS)[number]['value'];
 export type RsvpFormValues = {
   attending: boolean;
   fullName: string;
-  contact: string;
+  email: string;
+  phone: string;
   guestsCount: string;
   comingDayBefore: ComingDayBefore | '';
   accommodation: AccommodationChoice | '';
@@ -96,6 +85,8 @@ export type RsvpInsertRow = {
   attending: boolean;
   full_name: string;
   contact: string;
+  email?: string | null;
+  phone?: string | null;
   guests_count: number;
   coming_day_before: ComingDayBefore | null;
   accommodation: AccommodationChoice | null;
@@ -108,7 +99,7 @@ export type RsvpInsertRow = {
 
 export type RsvpFieldErrors = Partial<
   Record<
-    'fullName' | 'contact' | 'guestsCount' | 'comingDayBefore' | 'accommodation' | 'commonBus',
+    'fullName' | 'email' | 'phone' | 'guestsCount' | 'comingDayBefore' | 'accommodation' | 'commonBus',
     string
   >
 >;
@@ -121,12 +112,14 @@ export type SubmitRsvpConfig = {
 };
 
 const REQUEST_TIMEOUT_MS = 12_000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function createInitialRsvpValues(): RsvpFormValues {
   return {
     attending: true,
     fullName: '',
-    contact: '',
+    email: '',
+    phone: '',
     guestsCount: '0',
     comingDayBefore: '',
     accommodation: '',
@@ -143,30 +136,39 @@ export function validateRsvpForm(values: RsvpFormValues): RsvpFieldErrors {
   const errors: RsvpFieldErrors = {};
 
   if (!values.fullName.trim()) {
-    errors.fullName = 'Uveďte prosím své jméno a příjmení.';
+    errors.fullName = 'Vyplňte prosím jméno a příjmení.';
   } else if (values.fullName.trim().length > 200) {
     errors.fullName = 'Jméno může mít maximálně 200 znaků.';
   }
 
-  if (!values.contact.trim()) {
-    errors.contact = 'Uveďte prosím telefon (WhatsApp) nebo e-mail.';
-  } else if (values.contact.trim().length > 200) {
-    errors.contact = 'Kontakt může mít maximálně 200 znaků.';
+  const email = values.email.trim();
+  if (!email) {
+    errors.email = 'Vyplňte prosím e-mail.';
+  } else if (email.length > 200 || !EMAIL_PATTERN.test(email)) {
+    errors.email = 'Zadejte prosím platný e-mail.';
+  }
+
+  const phone = values.phone.trim();
+  const phoneDigits = phone.replace(/\D/g, '');
+  if (!phone) {
+    errors.phone = 'Vyplňte prosím telefonní číslo.';
+  } else if (phone.length > 50 || phoneDigits.length < 6) {
+    errors.phone = 'Zadejte prosím platné telefonní číslo.';
   }
 
   if (values.attending) {
     const guestsRaw = values.guestsCount.trim();
     if (!/^(?:[0-9]|1[0-9]|20)$/.test(guestsRaw)) {
-      errors.guestsCount = 'Zadejte prosím celé číslo od 0 do 20.';
+      errors.guestsCount = 'Zadejte celé číslo od 0 do 20.';
     }
     if (!values.comingDayBefore) {
-      errors.comingDayBefore = 'Vyberte prosím, zda dorazíte už v pátek 4. 6.';
+      errors.comingDayBefore = 'Vyberte prosím den příjezdu.';
     }
     if (!values.accommodation) {
-      errors.accommodation = 'Vyberte prosím preferovaný typ ubytování.';
+      errors.accommodation = 'Vyberte prosím ubytování.';
     }
     if (!values.commonBus) {
-      errors.commonBus = 'Vyberte prosím možnost dopravy na obřad.';
+      errors.commonBus = 'Vyberte prosím dopravu na obřad.';
     }
   }
 
@@ -179,11 +181,17 @@ export function buildRsvpPayload(values: RsvpFormValues): RsvpInsertRow {
     return trimmed ? trimmed.slice(0, maxLen) : null;
   };
 
+  const email = trimOrNull(values.email, 200);
+  const phone = trimOrNull(values.phone, 50);
+  const combinedContact = [email, phone].filter(Boolean).join(' · ').slice(0, 200);
+
   if (!values.attending) {
     return {
       attending: false,
       full_name: values.fullName.trim().slice(0, 200),
-      contact: values.contact.trim().slice(0, 200),
+      contact: combinedContact,
+      email,
+      phone,
       guests_count: 0,
       coming_day_before: null,
       accommodation: null,
@@ -200,7 +208,9 @@ export function buildRsvpPayload(values: RsvpFormValues): RsvpInsertRow {
   return {
     attending: true,
     full_name: values.fullName.trim().slice(0, 200),
-    contact: values.contact.trim().slice(0, 200),
+    contact: combinedContact,
+    email,
+    phone,
     guests_count: Number.isFinite(parsedGuests) ? Math.min(20, Math.max(0, parsedGuests)) : 0,
     coming_day_before: values.comingDayBefore || null,
     accommodation: values.accommodation || null,
@@ -249,12 +259,27 @@ export async function submitRsvpToSupabase(
 
   try {
     const fetchFn = config.fetchImpl ?? fetch;
-    const response = await fetchFn(`${url}/rest/v1/${tableName}`, {
+    const endpoint = `${url}/rest/v1/${tableName}`;
+    let response = await fetchFn(endpoint, {
       method: 'POST',
       headers,
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
+
+    // Graceful fallback if 002_split_contact_email_phone.sql has not been applied to the remote DB yet
+    if (response.status === 400) {
+      const errorText = await response.text().catch(() => '');
+      if (/PGRST204|email|phone/i.test(errorText)) {
+        const { email: _email, phone: _phone, ...legacyPayload } = payload;
+        response = await fetchFn(endpoint, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(legacyPayload),
+          signal: controller.signal,
+        });
+      }
+    }
 
     if (!response.ok) {
       throw new Error(

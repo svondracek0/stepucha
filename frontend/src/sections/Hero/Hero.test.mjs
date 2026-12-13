@@ -26,7 +26,7 @@ test('hero photo is prominent while the header favicon mark is scaled down to le
   const widthMatch = logoImgRule[1].match(/width:\s*(\d+)px/);
   assert.ok(widthMatch, 'Expected pixel width on .site-header__logo-img');
   assert.ok(
-    Number(widthMatch[1]) <= 30,
-    `Expected header favicon mark width <= 30px, got ${widthMatch[1]}px`,
+    Number(widthMatch[1]) <= 48,
+    `Expected header favicon mark width <= 48px, got ${widthMatch[1]}px`,
   );
 });

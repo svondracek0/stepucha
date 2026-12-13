@@ -88,6 +88,12 @@
   color: var(--c-ink);
 }
 
+.venue__subval {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
 .venue__map-frame {
   position: relative;
   display: block;
@@ -146,6 +152,10 @@
   fill: var(--c-vintage-pink-dark);
   stroke: var(--c-instax-paper);
   stroke-width: 2;
+}
+
+.venue__map-dot--ceremony {
+  fill: var(--c-trail-blue);
 }
 
 .venue__map-label {

@@ -1,6 +1,8 @@
-import botanicalCream from '../../assets/botanical-cream.webp';
-import botanicalCrimson from '../../assets/botanical-crimson.webp';
-import botanicalLeaf from '../../assets/botanical-leaf.webp';
+import botanicalChrpa from '../../assets/botanical-chrpa.webp';
+import botanicalJahodnik from '../../assets/botanical-jahodnik.webp';
+import botanicalKapradi from '../../assets/botanical-kapradi.webp';
+import botanicalKopretina from '../../assets/botanical-kopretina.webp';
+import botanicalPryskyrnik from '../../assets/botanical-pryskyrnik.webp';
 import { SectionHeading } from '../../components/SectionHeading/SectionHeading';
 import type { PracticalInfoImage } from '../../content/wedding';
 import { wedding } from '../../content/wedding';
@@ -12,18 +14,20 @@ type ResolvedImage = {
   alt: string;
 };
 
+type BotanicalVariant = 'kopretina' | 'kapradi' | 'chrpa' | 'jahodnik' | 'pryskyrnik';
+
 type BotanicalAccent = {
   src: string;
-  variant: 'cream' | 'crimson' | 'leaf';
+  variant: BotanicalVariant;
   side: 'left' | 'right';
 };
 
 const TOPIC_BOTANICALS: BotanicalAccent[] = [
-  { src: botanicalLeaf, variant: 'leaf', side: 'left' },
-  { src: botanicalCream, variant: 'cream', side: 'right' },
-  { src: botanicalCrimson, variant: 'crimson', side: 'left' },
-  { src: botanicalLeaf, variant: 'leaf', side: 'right' },
-  { src: botanicalCream, variant: 'cream', side: 'left' },
+  { src: botanicalKapradi, variant: 'kapradi', side: 'left' },
+  { src: botanicalJahodnik, variant: 'jahodnik', side: 'right' },
+  { src: botanicalKopretina, variant: 'kopretina', side: 'left' },
+  { src: botanicalChrpa, variant: 'chrpa', side: 'right' },
+  { src: botanicalPryskyrnik, variant: 'pryskyrnik', side: 'left' },
 ];
 
 const practicalImageModules = import.meta.glob<string>(

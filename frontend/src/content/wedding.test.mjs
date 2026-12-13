@@ -10,7 +10,7 @@ test('wedding content includes the five practical information topics without dup
 });
 
 test('wedding content uses the 2027 dates and RSVP deadline', () => {
-  assert.equal(wedding.dateLabel, '4.–5. 6. 2027');
+  assert.equal(wedding.dateLabel, '4.–6. 6. 2027');
   assert.equal(wedding.dateISO, '2027-06-05T13:00:00+02:00');
   assert.equal(wedding.rsvp.deadlineLabel, '31. března 2027');
 });

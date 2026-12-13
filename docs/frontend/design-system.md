@@ -55,15 +55,17 @@ colours or fonts in component CSS – use the variables.**
 ## Visual Components & Layout Conventions
 
 - **Scrapbook Hero Spread (`Hero`)** – two-column desktop spread pairing a
-  tilted scotch-taped Polaroid collage (tucked with pressed dried cream/crimson
-  flowers, olive sprig, and a vintage note scrap) alongside monoline script
-  couple names, a hand-drawn looping arrow, and kraft-taped date/venue strips.
+  tilted scotch-taped Polaroid collage (tucked with pressed Czech meadow/woodland
+  botanicals — *kapradí*, *kopretina*, *chrpa*, *jahodník* — and a vintage note
+  scrap) alongside brush script couple names, a hand-drawn looping arrow, and
+  kraft-taped date/venue strips.
 - **Ruled Editorial Venue (`Venue`)** – script heading with a trail-blue underline
   beside clean horizontal terracotta-ruled typewriter metadata rows.
 - **Taped Instax Collages (`PracticalInfo`)** – side-embedded topic photos in
   Instax Mini frames held by alternating matte scotch and terracotta tape strips
-  with curated pressed botanical accents (`botanical-cream.webp`,
-  `botanical-crimson.webp`, `botanical-leaf.webp`), topped by a smoothly
+  with pressed Czech botanical accents (`botanical-kopretina.webp`,
+  `botanical-kapradi.webp`, `botanical-chrpa.webp`, `botanical-jahodnik.webp`,
+  `botanical-pryskyrnik.webp`), topped by a smoothly
   rotating trail-sign blue (`--c-trail-blue`) bicycle wheel icon per topic.
 - **Custom Tree Trunk & Ivy Side Borders (`FloralBackground`)** – renders the
   custom unmirrored `stepucha_tree.png` (oak bark wrapped in ivy with the
