@@ -11,6 +11,7 @@ const REFERENCE_CITIES = [
 ] as const;
 
 const VENUE_PIN = { x: 232.0, y: 190.8 } as const;
+const CEREMONY_PIN = { x: 239.5, y: 189.3 } as const;
 
 export function Venue() {
   const { venue } = wedding;
@@ -27,7 +28,7 @@ export function Venue() {
               <span>Kde se potkáme</span>
             </p>
             <h2 id="venue-heading" className="venue__place">
-              {venue.name}
+              Místo konání
             </h2>
           </div>
 
@@ -38,8 +39,15 @@ export function Venue() {
                 <dd className="venue__val">{wedding.dateLabel}</dd>
               </div>
               <div className="venue__row">
-                <dt className="venue__term">Adresa</dt>
-                <dd className="venue__val">{venue.address}</dd>
+                <dt className="venue__term">Obřad</dt>
+                <dd className="venue__val">{venue.ceremony.name}</dd>
+              </div>
+              <div className="venue__row">
+                <dt className="venue__term">Hostina</dt>
+                <dd className="venue__val">
+                  {venue.name}
+                  <span className="venue__subval">{venue.address}</span>
+                </dd>
               </div>
             </dl>
           </div>
@@ -77,7 +85,14 @@ export function Venue() {
                 <circle className="venue__map-pulse" cx="0" cy="0" r="14" />
                 <circle className="venue__map-dot" cx="0" cy="0" r="5.5" />
                 <text className="venue__map-label" x="0" y="-13" textAnchor="middle">
-                  Jalovec · Číchov
+                  Jalovec
+                </text>
+              </g>
+
+              <g className="venue__map-pin venue__map-pin--ceremony" transform={`translate(${CEREMONY_PIN.x}, ${CEREMONY_PIN.y})`}>
+                <circle className="venue__map-dot venue__map-dot--ceremony" cx="0" cy="0" r="4.5" />
+                <text className="venue__map-label" x="-6" y="16" textAnchor="end">
+                  Horní Vilémovice
                 </text>
               </g>
             </svg>

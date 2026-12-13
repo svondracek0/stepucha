@@ -46,7 +46,8 @@ export function Rsvp() {
     if (!attending) {
       setFieldErrors((prev) => ({
         fullName: prev.fullName,
-        contact: prev.contact,
+        email: prev.email,
+        phone: prev.phone,
       }));
     }
     if (submitError) {
@@ -167,7 +168,7 @@ export function Rsvp() {
 
             {/* Attendance toggle */}
             <fieldset className="rsvp__fieldset">
-              <legend className="rsvp__legend">Dorazíte na naši svatbu?</legend>
+              <legend className="rsvp__legend">Dorazíte?</legend>
               <div className="rsvp__toggle-grid">
                 <label
                   className={`rsvp__choice rsvp__choice--pill${values.attending ? ' is-selected' : ''}`}
@@ -201,64 +202,97 @@ export function Rsvp() {
               </div>
             </fieldset>
 
-            {/* Name & contact */}
+            {/* Full name */}
+            <div className="rsvp__field">
+              <label className="rsvp__label" htmlFor="rsvp-full-name">
+                Jméno a příjmení&nbsp;<span className="rsvp__req" aria-hidden="true">*</span>
+              </label>
+              <p id="rsvp-full-name-help" className="rsvp__help">
+                Klidně připište i jména doprovodu.
+              </p>
+              <input
+                id="rsvp-full-name"
+                className={`rsvp__input${fieldErrors.fullName ? ' is-invalid' : ''}`}
+                type="text"
+                name="fullName"
+                autoComplete="name"
+                required
+                maxLength={200}
+                placeholder="Jan a Jana Novákovi"
+                value={values.fullName}
+                aria-invalid={Boolean(fieldErrors.fullName)}
+                aria-describedby={
+                  fieldErrors.fullName ? 'rsvp-full-name-help rsvp-full-name-error' : 'rsvp-full-name-help'
+                }
+                onChange={(e) => updateField('fullName', e.target.value)}
+              />
+              {fieldErrors.fullName && (
+                <p id="rsvp-full-name-error" className="rsvp__error" role="alert">
+                  {fieldErrors.fullName}
+                </p>
+              )}
+            </div>
+
+            {/* Separate Email & Phone */}
             <div className="rsvp__row">
               <div className="rsvp__field">
-                <label className="rsvp__label" htmlFor="rsvp-full-name">
-                  Jméno a příjmení&nbsp;<span className="rsvp__req" aria-hidden="true">*</span>
+                <label className="rsvp__label" htmlFor="rsvp-email">
+                  E-mail&nbsp;<span className="rsvp__req" aria-hidden="true">*</span>
                 </label>
-                <p id="rsvp-full-name-help" className="rsvp__help">
-                  Pokud vyplňujete za pár nebo rodinu, můžete uvést i jména doprovodu.
+                <p id="rsvp-email-help" className="rsvp__help">
+                  Pro důležité info před svatbou.
                 </p>
                 <input
-                  id="rsvp-full-name"
-                  className={`rsvp__input${fieldErrors.fullName ? ' is-invalid' : ''}`}
-                  type="text"
-                  name="fullName"
-                  autoComplete="name"
+                  id="rsvp-email"
+                  className={`rsvp__input${fieldErrors.email ? ' is-invalid' : ''}`}
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  inputMode="email"
                   required
                   maxLength={200}
-                  placeholder="Např. Jan a Jana Novákovi"
-                  value={values.fullName}
-                  aria-invalid={Boolean(fieldErrors.fullName)}
+                  placeholder="jmeno@example.cz"
+                  value={values.email}
+                  aria-invalid={Boolean(fieldErrors.email)}
                   aria-describedby={
-                    fieldErrors.fullName ? 'rsvp-full-name-help rsvp-full-name-error' : 'rsvp-full-name-help'
+                    fieldErrors.email ? 'rsvp-email-help rsvp-email-error' : 'rsvp-email-help'
                   }
-                  onChange={(e) => updateField('fullName', e.target.value)}
+                  onChange={(e) => updateField('email', e.target.value)}
                 />
-                {fieldErrors.fullName && (
-                  <p id="rsvp-full-name-error" className="rsvp__error" role="alert">
-                    {fieldErrors.fullName}
+                {fieldErrors.email && (
+                  <p id="rsvp-email-error" className="rsvp__error" role="alert">
+                    {fieldErrors.email}
                   </p>
                 )}
               </div>
 
               <div className="rsvp__field">
-                <label className="rsvp__label" htmlFor="rsvp-contact">
-                  Telefon (WhatsApp) a/nebo e-mail&nbsp;<span className="rsvp__req" aria-hidden="true">*</span>
+                <label className="rsvp__label" htmlFor="rsvp-phone">
+                  Telefon&nbsp;<span className="rsvp__req" aria-hidden="true">*</span>
                 </label>
-                <p id="rsvp-contact-help" className="rsvp__help">
-                  Pro WhatsApp skupinu a důležité organizační novinky před svatbou.
+                <p id="rsvp-phone-help" className="rsvp__help">
+                  Pro svatební WhatsApp skupinu.
                 </p>
                 <input
-                  id="rsvp-contact"
-                  className={`rsvp__input${fieldErrors.contact ? ' is-invalid' : ''}`}
-                  type="text"
-                  name="contact"
-                  autoComplete="email"
+                  id="rsvp-phone"
+                  className={`rsvp__input${fieldErrors.phone ? ' is-invalid' : ''}`}
+                  type="tel"
+                  name="phone"
+                  autoComplete="tel"
+                  inputMode="tel"
                   required
-                  maxLength={200}
-                  placeholder="+420 777 123 456, jmeno@example.cz"
-                  value={values.contact}
-                  aria-invalid={Boolean(fieldErrors.contact)}
+                  maxLength={50}
+                  placeholder="+420 777 123 456"
+                  value={values.phone}
+                  aria-invalid={Boolean(fieldErrors.phone)}
                   aria-describedby={
-                    fieldErrors.contact ? 'rsvp-contact-help rsvp-contact-error' : 'rsvp-contact-help'
+                    fieldErrors.phone ? 'rsvp-phone-help rsvp-phone-error' : 'rsvp-phone-help'
                   }
-                  onChange={(e) => updateField('contact', e.target.value)}
+                  onChange={(e) => updateField('phone', e.target.value)}
                 />
-                {fieldErrors.contact && (
-                  <p id="rsvp-contact-error" className="rsvp__error" role="alert">
-                    {fieldErrors.contact}
+                {fieldErrors.phone && (
+                  <p id="rsvp-phone-error" className="rsvp__error" role="alert">
+                    {fieldErrors.phone}
                   </p>
                 )}
               </div>
@@ -269,10 +303,10 @@ export function Rsvp() {
                 {/* Number of additional guests */}
                 <div className="rsvp__field rsvp__field--compact">
                   <label className="rsvp__label" htmlFor="rsvp-guests-count">
-                    Počet hostů, které berete s sebou&nbsp;<span className="rsvp__req" aria-hidden="true">*</span>
+                    Počet dalších hostů&nbsp;<span className="rsvp__req" aria-hidden="true">*</span>
                   </label>
                   <p id="rsvp-guests-count-help" className="rsvp__help">
-                    Kolik dalších osob dorazí s Vámi (partner/ka, děti apod.)? Zadejte 0, pokud přijedete sami.
+                    Partner/ka, děti apod. (0 = dorazím sám/sama).
                   </p>
                   <input
                     id="rsvp-guests-count"
@@ -306,11 +340,11 @@ export function Rsvp() {
                   aria-describedby={fieldErrors.comingDayBefore ? 'rsvp-day-before-error' : undefined}
                 >
                   <legend className="rsvp__legend">
-                    Dorazíte už v pátek 4. 6. 2027 na přípravy a večerní grilování?&nbsp;
+                    Dorazíte už v pátek 4. 6.?&nbsp;
                     <span className="rsvp__req" aria-hidden="true">*</span>
                   </legend>
                   <p className="rsvp__help">
-                    V pátek chystáme areál a večer společně grilujeme. Nocleh v chatkách je zajištěn i z pátku na sobotu.
+                    Chystání areálu, večerní gril a nocleh zajištěn.
                   </p>
                   <div className="rsvp__options">
                     {COMING_DAY_BEFORE_OPTIONS.map((option) => {
@@ -349,10 +383,10 @@ export function Rsvp() {
                   aria-describedby={fieldErrors.accommodation ? 'rsvp-accommodation-error' : undefined}
                 >
                   <legend className="rsvp__legend">
-                    Ubytování na Jalovci nebo vlastní?&nbsp;<span className="rsvp__req" aria-hidden="true">*</span>
+                    Ubytování&nbsp;<span className="rsvp__req" aria-hidden="true">*</span>
                   </legend>
                   <p className="rsvp__help">
-                    Přímo v areálu jsou chatky s povlečenými lůžkovinami i louka pro vlastní stany a obytňáky.
+                    Chatky s povlečením jsou již zajištěné pro všechny svatebčany.
                   </p>
                   <div className="rsvp__options">
                     {ACCOMMODATION_OPTIONS.map((option) => {
@@ -391,11 +425,11 @@ export function Rsvp() {
                   aria-describedby={fieldErrors.commonBus ? 'rsvp-bus-error' : undefined}
                 >
                   <legend className="rsvp__legend">
-                    Máte zájem o společnou autobusovou dopravu?&nbsp;
+                    Společný autobus na obřad&nbsp;
                     <span className="rsvp__req" aria-hidden="true">*</span>
                   </legend>
                   <p className="rsvp__help">
-                    Společný autobus vyráží ve 13:00 od Turistického střediska Jalovec na obřad a po obřadu zpět.
+                    Odjezd ve 13:00 z Jalovce ke kostelu a po obřadu zpět.
                   </p>
                   <div className="rsvp__options">
                     {COMMON_BUS_OPTIONS.map((option) => {
@@ -436,7 +470,7 @@ export function Rsvp() {
                       type="text"
                       name="commonBusNote"
                       maxLength={300}
-                      placeholder="Např. místo nástupu, kolik míst potřebujete v autobusu…"
+                      placeholder="Např. počet míst, nástup po cestě…"
                       value={values.commonBusNote}
                       onChange={(e) => updateField('commonBusNote', e.target.value)}
                     />
@@ -445,9 +479,9 @@ export function Rsvp() {
 
                 {/* Special diets */}
                 <fieldset className="rsvp__fieldset">
-                  <legend className="rsvp__legend">Speciální diety a potravinové alergie</legend>
+                  <legend className="rsvp__legend">Strava a alergie</legend>
                   <p className="rsvp__help">
-                    Zaškrtněte vše, co platí pro Vás či Váš doprovod (nepovinné).
+                    Zaškrtněte, pokud se týká Vás nebo doprovodu.
                   </p>
                   <div className="rsvp__diet-grid">
                     {SPECIAL_DIET_OPTIONS.map((option) => {
@@ -475,7 +509,7 @@ export function Rsvp() {
                   </div>
                   <div className="rsvp__sub-field">
                     <label className="rsvp__sub-label" htmlFor="rsvp-diet-other">
-                      Jiné alergie nebo upřesnění počtu porcí (nepovinné)
+                      Upřesnění alergií nebo počtu porcí (nepovinné)
                     </label>
                     <input
                       id="rsvp-diet-other"
@@ -483,7 +517,7 @@ export function Rsvp() {
                       type="text"
                       name="specialDietsOther"
                       maxLength={300}
-                      placeholder="Např. alergie na ořechy, 1× vegetariánská porce…"
+                      placeholder="Např. alergie na ořechy, 1× vege…"
                       value={values.specialDietsOther}
                       onChange={(e) => updateField('specialDietsOther', e.target.value)}
                     />
@@ -495,12 +529,12 @@ export function Rsvp() {
             {/* Special requirements / message */}
             <div className="rsvp__field">
               <label className="rsvp__label" htmlFor="rsvp-requirements">
-                {values.attending ? 'Speciální požadavky nebo vzkaz' : 'Vzkaz pro nás (nepovinné)'}
+                {values.attending ? 'Vzkaz nebo přání' : 'Vzkaz pro nás (nepovinné)'}
               </label>
               <p id="rsvp-requirements-help" className="rsvp__help">
                 {values.attending
-                  ? 'Cokoliv dalšího, na co bychom měli myslet – dětská postýlka, místo na kolo, hudební přání apod. (nepovinné).'
-                  : 'Chcete nám zanechat krátkou zprávu nebo přání?'}
+                  ? 'Postýlka, místo na kolo, písnička na přání…'
+                  : 'Chcete nám nechat krátký vzkaz?'}
               </p>
               <textarea
                 id="rsvp-requirements"
@@ -510,8 +544,8 @@ export function Rsvp() {
                 maxLength={1000}
                 placeholder={
                   values.attending
-                    ? 'Napište nám cokoliv důležitého…'
-                    : 'Moc na vás budeme myslet…'
+                    ? 'Cokoliv dalšího…'
+                    : 'Moc na Vás budeme myslet…'
                 }
                 value={values.specialRequirements}
                 aria-describedby="rsvp-requirements-help"
@@ -538,7 +572,7 @@ export function Rsvp() {
                     ? 'Odeslat potvrzení účasti'
                     : 'Odeslat odpověď'}
               </button>
-              <p className="rsvp__deadline">Prosíme o vyplnění do {rsvp.deadlineLabel}</p>
+              <p className="rsvp__deadline">Do {rsvp.deadlineLabel}</p>
             </div>
 
             {env.isDev && !isDatabaseConfigured && (

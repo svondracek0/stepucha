@@ -8,18 +8,23 @@ const rsvpClient = readFileSync(new URL('../../lib/supabaseRsvp.ts', dir), 'utf8
 const envConfig = readFileSync(new URL('../../config/env.ts', dir), 'utf8');
 const migrationUrl = new URL('../../../../supabase/migrations/001_create_rsvp_responses.sql', dir);
 const migrationSql = readFileSync(migrationUrl, 'utf8');
+const splitContactMigrationUrl = new URL('../../../../supabase/migrations/002_split_contact_email_phone.sql', dir);
+const splitContactMigrationSql = readFileSync(splitContactMigrationUrl, 'utf8');
 
-test('RSVP section renders a native Czech form backed by Supabase instead of a Google Form iframe', () => {
+test('RSVP section renders a native Czech form with separate email and phone inputs backed by Supabase', () => {
   assert.match(rsvpComponent, /<form[\s\S]*id="rsvp-form"/);
   assert.match(rsvpComponent, /id="rsvp-attending-yes"/);
   assert.match(rsvpComponent, /id="rsvp-attending-no"/);
   assert.match(rsvpComponent, /id="rsvp-full-name"/);
-  assert.match(rsvpComponent, /id="rsvp-contact"/);
+  assert.match(rsvpComponent, /id="rsvp-email"/);
+  assert.match(rsvpComponent, /id="rsvp-phone"/);
+  assert.doesNotMatch(rsvpComponent, /id="rsvp-contact"/);
   assert.match(rsvpComponent, /id="rsvp-guests-count"/);
   assert.match(rsvpComponent, /id="rsvp-bus-note"/);
   assert.match(rsvpComponent, /id="rsvp-diet-other"/);
   assert.match(rsvpComponent, /id="rsvp-requirements"/);
   assert.match(rsvpComponent, /id="rsvp-submit"/);
+  assert.match(rsvpComponent, /jdou za námi/);
   assert.match(rsvpComponent, /submitRsvpToSupabase/);
   assert.doesNotMatch(rsvpComponent, /<iframe/);
   assert.doesNotMatch(rsvpComponent, /googleFormUrl/);
@@ -46,4 +51,7 @@ test('SQL migration creates public.rsvp_responses_dev and public.rsvp_responses_
   }
   assert.match(migrationSql, /for insert/i);
   assert.doesNotMatch(migrationSql, /for select\s+to\s+anon/i);
+  assert.equal(existsSync(splitContactMigrationUrl), true);
+  assert.match(splitContactMigrationSql, /add column if not exists email text/i);
+  assert.match(splitContactMigrationSql, /add column if not exists phone text/i);
 });

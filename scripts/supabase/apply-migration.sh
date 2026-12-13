@@ -6,15 +6,26 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-MIGRATION_FILE="${1:-$ROOT_DIR/supabase/migrations/001_create_rsvp_responses.sql}"
+if [[ $# -gt 0 ]]; then
+  MIGRATION_FILES=("$1")
+else
+  mapfile -t MIGRATION_FILES < <(find "$ROOT_DIR/supabase/migrations" -maxdepth 1 -name '*.sql' | sort)
+fi
 
-if [[ ! -f "$MIGRATION_FILE" ]]; then
-  echo "Migration file not found: $MIGRATION_FILE" >&2
+if [[ ${#MIGRATION_FILES[@]} -eq 0 ]]; then
+  echo "No migration files found in $ROOT_DIR/supabase/migrations" >&2
   exit 1
 fi
 
+for mf in "${MIGRATION_FILES[@]}"; do
+  if [[ ! -f "$mf" ]]; then
+    echo "Migration file not found: $mf" >&2
+    exit 1
+  fi
+done
+
 if ! command -v psql >/dev/null 2>&1; then
-  echo "psql is required. Install postgresql-client or paste $MIGRATION_FILE into the Supabase SQL Editor." >&2
+  echo "psql is required. Install postgresql-client or paste the SQL files in supabase/migrations/ into the Supabase SQL Editor." >&2
   exit 1
 fi
 
@@ -34,22 +45,25 @@ SUPABASE_DB_PORT="${SUPABASE_DB_PORT:-5432}"
 SUPABASE_DB_NAME="${SUPABASE_DB_NAME:-postgres}"
 SUPABASE_DB_USER="${SUPABASE_DB_USER:-postgres.${SUPABASE_PROJECT_REF}}"
 
-if [[ -n "${SUPABASE_DB_URL:-}" ]]; then
-  echo "Applying $(basename "$MIGRATION_FILE") via SUPABASE_DB_URL..."
-  psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f "$MIGRATION_FILE"
-else
-  if [[ -z "${SUPABASE_PASSWORD:-}" ]]; then
-    echo "SUPABASE_PASSWORD is not set. Add SUPABASE_PASSWORD=... to $ROOT_DIR/.env (git-ignored) and re-run." >&2
-    exit 1
-  fi
-  echo "Applying $(basename "$MIGRATION_FILE") to $SUPABASE_DB_HOST..."
-  PGPASSWORD="$SUPABASE_PASSWORD" PGSSLMODE=require psql \
-    -h "$SUPABASE_DB_HOST" \
-    -p "$SUPABASE_DB_PORT" \
-    -U "$SUPABASE_DB_USER" \
-    -d "$SUPABASE_DB_NAME" \
-    -v ON_ERROR_STOP=1 \
-    -f "$MIGRATION_FILE"
+if [[ -z "${SUPABASE_DB_URL:-}" && -z "${SUPABASE_PASSWORD:-}" ]]; then
+  echo "SUPABASE_PASSWORD is not set. Add SUPABASE_PASSWORD=... to $ROOT_DIR/.env (git-ignored) and re-run." >&2
+  exit 1
 fi
 
-echo "Migration applied successfully."
+for mf in "${MIGRATION_FILES[@]}"; do
+  if [[ -n "${SUPABASE_DB_URL:-}" ]]; then
+    echo "Applying $(basename "$mf") via SUPABASE_DB_URL..."
+    psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f "$mf"
+  else
+    echo "Applying $(basename "$mf") to $SUPABASE_DB_HOST..."
+    PGPASSWORD="$SUPABASE_PASSWORD" PGSSLMODE=require psql \
+      -h "$SUPABASE_DB_HOST" \
+      -p "$SUPABASE_DB_PORT" \
+      -U "$SUPABASE_DB_USER" \
+      -d "$SUPABASE_DB_NAME" \
+      -v ON_ERROR_STOP=1 \
+      -f "$mf"
+  fi
+done
+
+echo "Migrations applied successfully."

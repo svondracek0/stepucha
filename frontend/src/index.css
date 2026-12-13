@@ -95,7 +95,7 @@
   --focus-ring: 0 0 0 2px var(--c-bg-pink), 0 0 0 4px var(--c-vintage-pink-dark);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  --tdf-bar-h: 36px;
+  --tdf-bar-h: 42px;
   --header-h: 64px;
   --header-total-h: calc(var(--header-h) + var(--tdf-bar-h));
   --container: 980px;

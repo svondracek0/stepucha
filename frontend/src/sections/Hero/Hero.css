@@ -111,29 +111,38 @@
   filter: drop-shadow(0 4px 10px rgb(47 36 30 / 0.16));
 }
 
-.hero__botanical--leaf {
-  top: -0.6rem;
-  left: -0.5rem;
+.hero__botanical--kapradi {
+  top: -0.9rem;
+  left: -0.8rem;
   z-index: 1;
   width: clamp(92px, 24%, 126px);
-  transform: rotate(-28deg);
-  opacity: 0.94;
+  transform: rotate(-30deg);
+  opacity: 0.95;
 }
 
-.hero__botanical--cream {
+.hero__botanical--kopretina {
   top: -0.9rem;
-  right: 0.1rem;
+  right: -0.15rem;
   z-index: 3;
-  width: clamp(72px, 20%, 102px);
+  width: clamp(70px, 19%, 98px);
   transform: rotate(16deg);
 }
 
-.hero__botanical--crimson {
-  bottom: 0.1rem;
-  left: -0.35rem;
+.hero__botanical--chrpa {
+  bottom: -0.1rem;
+  left: -0.45rem;
   z-index: 3;
-  width: clamp(70px, 19%, 98px);
+  width: clamp(66px, 18%, 92px);
   transform: rotate(-12deg);
+}
+
+.hero__botanical--jahodnik {
+  bottom: -0.75rem;
+  right: -0.85rem;
+  z-index: 1;
+  width: clamp(84px, 22%, 114px);
+  transform: rotate(20deg);
+  opacity: 0.95;
 }
 
 /* Right editorial invitation column */

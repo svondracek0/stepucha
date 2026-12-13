@@ -1,6 +1,7 @@
-import botanicalCream from '../../assets/botanical-cream.webp';
-import botanicalCrimson from '../../assets/botanical-crimson.webp';
-import botanicalLeaf from '../../assets/botanical-leaf.webp';
+import botanicalChrpa from '../../assets/botanical-chrpa.webp';
+import botanicalJahodnik from '../../assets/botanical-jahodnik.webp';
+import botanicalKapradi from '../../assets/botanical-kapradi.webp';
+import botanicalKopretina from '../../assets/botanical-kopretina.webp';
 import mainPhoto from '../../assets/main.jpeg';
 import { wedding } from '../../content/wedding';
 import './Hero.css';
@@ -10,19 +11,19 @@ export function Hero() {
     <section id="top" className="hero" aria-labelledby="hero-heading">
       <div className="container hero__outer">
         <div className="hero__poster print-frame">
-          {/* Left column: tilted Polaroid/Instax collage with pressed botanicals & tape */}
+          {/* Left column: tilted Polaroid/Instax collage with pressed Czech meadow botanicals & tape */}
           <div className="hero__collage">
             <img
-              src={botanicalLeaf}
+              src={botanicalKapradi}
               alt=""
               aria-hidden="true"
-              className="hero__botanical hero__botanical--leaf"
+              className="hero__botanical hero__botanical--kapradi"
             />
             <img
-              src={botanicalCream}
+              src={botanicalKopretina}
               alt=""
               aria-hidden="true"
-              className="hero__botanical hero__botanical--cream"
+              className="hero__botanical hero__botanical--kopretina"
             />
             <span className="hero__note-scrap" aria-hidden="true" />
 
@@ -41,10 +42,16 @@ export function Hero() {
             </figure>
 
             <img
-              src={botanicalCrimson}
+              src={botanicalChrpa}
               alt=""
               aria-hidden="true"
-              className="hero__botanical hero__botanical--crimson"
+              className="hero__botanical hero__botanical--chrpa"
+            />
+            <img
+              src={botanicalJahodnik}
+              alt=""
+              aria-hidden="true"
+              className="hero__botanical hero__botanical--jahodnik"
             />
           </div>
 
@@ -82,7 +89,7 @@ export function Hero() {
             </svg>
 
             <div className="hero__details">
-              <p className="hero__invite-line">Oslavte s námi začátek nové kapitoly</p>
+              <p className="hero__invite-line">Postavte se s námi na start nové etapy</p>
               <p className="hero__date tape-tag">{wedding.dateLabel}</p>
               <p className="hero__venue tape-tag">{wedding.venue.name}</p>
             </div>
